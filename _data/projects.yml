@@ -1,0 +1,82 @@
+# Projects shown on the Open Source page (/code).
+#
+# Fields:
+#   name         display name (required)
+#   repo         GitHub "owner/name" (required; drives the Code link and live badges)
+#   category     key from `categories` below (required)
+#   tagline      short bold lead-in (optional)
+#   description  markdown (required)
+#   image        card image; replace the placeholder file with a real screenshot
+#   docs         documentation URL (optional)
+#   demo         live demo URL (optional)
+#   pypi         PyPI package name, adds a version badge (optional)
+#   paper        slug of a file in _publications, e.g. birky2026alabi (optional)
+#   tags         list of keywords
+
+categories:
+  - key: research
+    title: Research Software
+  - key: tools
+    title: Other Open Source Projects
+
+items:
+  - name: alabi
+    repo: jbirky/alabi
+    category: research
+    tagline: Active Learning Accelerated Bayesian Inference
+    description: >-
+      An open-source Python package for performing Bayesian inference with computationally
+      expensive forward models using Gaussian processes and active learning.
+    image: /assets/images/projects/alabi.png
+    docs: https://alabi.readthedocs.io
+    paper: birky2026alabi
+    tags: [Python, Bayesian Inference, Gaussian Processes, MCMC, Active Learning]
+
+  - name: spotgp
+    repo: jbirky/spotgp
+    category: research
+    description: >-
+      Physically motivated Gaussian process kernels for modeling stellar starspot
+      variability, implemented in `JAX`.
+    image: /assets/images/projects/spotgp.png
+    docs: https://spotgp.readthedocs.io
+    tags: [Python, JAX, Gaussian Processes, Stellar Variability]
+
+  - name: vplanet_inference
+    repo: jbirky/vplanet_inference
+    category: research
+    description: >-
+      Python tools for statistical inference and model sensitivity analysis with
+      [VPLanet](https://github.com/VirtualPlanetaryLaboratory/vplanet), a framework
+      for simulating planetary system evolution.
+    image: /assets/images/projects/vplanet_inference.png
+    docs: https://vplanet-inference.readthedocs.io
+    tags: [Python, VPLanet, Planetary Evolution, Bayesian Inference]
+
+  - name: apogee_tools
+    repo: jbirky/apogee_tools
+    category: research
+    description: >-
+      Modeling tools for SDSS/APOGEE spectra: utilities for downloading, processing,
+      and fitting stellar spectra from the Apache Point Observatory Galactic Evolution
+      Experiment.
+    image: /assets/images/projects/apogee_tools.png
+    tags: [Python, APOGEE, Spectroscopy, Stellar Models]
+
+  - name: parallax-presentations
+    repo: jbirky/parallax-presentations
+    category: tools
+    description: >-
+      A self-hostable presentation editor for building interactive slideshows with
+      [reveal.js](https://revealjs.com/).
+    image: /assets/images/projects/parallax-presentations.png
+    tags: [JavaScript, reveal.js, WYSIWYG Editor, Presentations]
+
+  - name: tikz_editor
+    repo: jbirky/tikz_editor
+    category: tools
+    description: >-
+      A graphical interface for creating and editing LaTeX TikZ diagrams.
+    image: /assets/images/projects/tikz_editor.png
+    demo: https://jessicabirky.com/tikz_editor/
+    tags: [HTML, LaTeX, TikZ]

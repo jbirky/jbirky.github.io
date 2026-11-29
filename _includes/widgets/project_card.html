@@ -1,0 +1,46 @@
+{% assign p = include.project %}
+{% assign repo_url = "https://github.com/" | append: p.repo %}
+{% if p.demo %}{% assign image_url = p.demo %}{% else %}{% assign image_url = repo_url %}{% endif %}
+{% assign paper = nil %}
+{% if p.paper %}{% assign paper = site.publications | where: "slug", p.paper | first %}{% endif %}
+<div class="card h-100 shadow-sm border-0 project-card">
+    {%- if p.image -%}
+    <a href="{{ image_url }}" target="_blank">
+        <img data-src="{{ p.image | relative_url }}" alt="{{ p.name }}" class="lazy card-img-top project-card-img" src="{{ '/assets/images/empty_300x200.png' | relative_url }}">
+    </a>
+    {%- endif -%}
+    <div class="card-body d-flex flex-column">
+        <h5 class="card-title mb-1">
+            <a href="{{ repo_url }}" target="_blank"><i class="fab fa-github"></i> {{ p.name }}</a>
+        </h5>
+        <p class="mb-2 project-badges">
+            <img src="https://img.shields.io/github/stars/{{ p.repo }}?style=flat-square&logo=github&label=stars" alt="GitHub stars" loading="lazy">
+            <img src="https://img.shields.io/github/last-commit/{{ p.repo }}?style=flat-square&label=updated" alt="Last commit" loading="lazy">
+            {%- if p.pypi %}
+            <img src="https://img.shields.io/pypi/v/{{ p.pypi }}?style=flat-square&logo=pypi&logoColor=white" alt="PyPI version" loading="lazy">
+            {%- endif %}
+        </p>
+        <div class="card-text mb-2">
+            {%- if p.tagline %}<p class="mb-1"><strong>{{ p.tagline }}</strong></p>{% endif -%}
+            {{ p.description | markdownify }}
+        </div>
+        <p class="small mb-3">
+            {%- for tag in p.tags %}
+            <span class="badge badge-light border">{{ tag }}</span>
+            {%- endfor %}
+        </p>
+        <div class="mt-auto">
+            <a class="btn btn-sm btn-outline-primary" href="{{ repo_url }}" target="_blank"><i class="fab fa-github"></i> Code</a>
+            {%- if p.docs %}
+            <a class="btn btn-sm btn-outline-primary" href="{{ p.docs }}" target="_blank"><i class="fas fa-book"></i> Docs</a>
+            {%- endif %}
+            {%- if p.demo %}
+            <a class="btn btn-sm btn-primary" href="{{ p.demo }}" target="_blank"><i class="fas fa-play"></i> Try it</a>
+            {%- endif %}
+            {%- if paper %}
+            {% assign paper_url = paper.links.Paper | default: paper.links.arXiv | default: paper.links.ADS %}
+            <a class="btn btn-sm btn-outline-primary" href="{{ paper_url }}" target="_blank" title="{{ paper.title | escape }}"><i class="fas fa-file-alt"></i> Paper</a>
+            {%- endif %}
+        </div>
+    </div>
+</div>
