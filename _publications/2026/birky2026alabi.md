@@ -1,7 +1,7 @@
 ---
 title:          "ALABI: Active Learning for Accelerated Bayesian Inference"
 date:           2026-01-01 00:00:00 +0000
-selected:       true
+selected:       false
 first_author:   true
 pub:            ""
 pub_date:       "2026"

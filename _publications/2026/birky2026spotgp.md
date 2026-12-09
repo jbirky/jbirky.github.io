@@ -1,7 +1,7 @@
 ---
 title:          "Physically Motivated Gaussian Processes for Stellar Variability I: A Starspot Kernel with Differential Rotation"
 date:           2026-12-04 00:00:00 +0000
-selected:       false
+selected:       true
 first_author:   true
 pub:            "Submitted to AAS Journals, arXiv:2612.08333"
 pub_date:       "2026"
