@@ -5,6 +5,7 @@ selected:       false
 first_author:   true
 pub:            "Submitted to AAS Journals, arXiv:2612.08333"
 pub_date:       "2026"
+cover:          /assets/images/covers/spotgp_fig5.png
 authors:
   - "Jessica Birky"
   - "Eric Agol"
