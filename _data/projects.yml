@@ -20,6 +20,26 @@ categories:
     title: Other Open Source Projects
 
 items:
+  - name: spotgp
+    repo: jbirky/spotgp
+    category: research
+    description: >-
+      Physically motivated Gaussian process kernels for modeling stellar starspot
+      variability, implemented in `JAX`.
+    image: /assets/images/projects/spotgp.png
+    docs: https://spotgp.readthedocs.io
+    tags: [Python, JAX, Gaussian Processes, Stellar Variability]
+
+  - name: parallax-presentations
+    repo: jbirky/parallax-presentations
+    category: tools
+    description: >-
+      A self-hostable presentation editor for building interactive slideshows with
+      [reveal.js](https://revealjs.com/).
+    image: /assets/images/projects/parallax-presentations.png
+    demo: https://parallax-presentations.com/
+    tags: [JavaScript, reveal.js, WYSIWYG Editor, Presentations]
+
   - name: alabi
     repo: jbirky/alabi
     category: research
@@ -31,16 +51,6 @@ items:
     docs: https://alabi.readthedocs.io
     paper: birky2026alabi
     tags: [Python, Bayesian Inference, Gaussian Processes, MCMC, Active Learning]
-
-  - name: spotgp
-    repo: jbirky/spotgp
-    category: research
-    description: >-
-      Physically motivated Gaussian process kernels for modeling stellar starspot
-      variability, implemented in `JAX`.
-    image: /assets/images/projects/spotgp.png
-    docs: https://spotgp.readthedocs.io
-    tags: [Python, JAX, Gaussian Processes, Stellar Variability]
 
   - name: vplanet_inference
     repo: jbirky/vplanet_inference
@@ -63,20 +73,11 @@ items:
     image: /assets/images/projects/apogee_tools.png
     tags: [Python, APOGEE, Spectroscopy, Stellar Models]
 
-  - name: parallax-presentations
-    repo: jbirky/parallax-presentations
-    category: tools
-    description: >-
-      A self-hostable presentation editor for building interactive slideshows with
-      [reveal.js](https://revealjs.com/).
-    image: /assets/images/projects/parallax-presentations.png
-    tags: [JavaScript, reveal.js, WYSIWYG Editor, Presentations]
-
   - name: tikz_editor
     repo: jbirky/tikz_editor
     category: tools
     description: >-
       A graphical interface for creating and editing LaTeX TikZ diagrams.
     image: /assets/images/projects/tikz_editor.png
-    demo: https://jessicabirky.com/tikz_editor/
+    demo: https://birky.net/tikz_editor/
     tags: [HTML, LaTeX, TikZ]

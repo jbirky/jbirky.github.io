@@ -1,561 +1,445 @@
 <!DOCTYPE html>
-<html lang="en">
-<!-- Template: https://github.com/luost26/academic-homepage -->
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Homepage - Jess Birky</title>
-
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/css/bootstrap.min.css" integrity="sha512-P5MgMn1jBN01asBgU0z60Qk4QxiXo86+wlFahKrsQf37c9cro517WzVSPPV1tDKzhku2iJ2FVgL67wG03SGnNA==" crossorigin="anonymous" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.1/css/academicons.min.css" integrity="sha512-b1ASx0WHgVFL5ZQhTgiPWX+68KjS38Jk87jg7pe+qC7q9YkEtFq0z7xCglv7qGIs/68d3mAp+StfC8WKC5SSAg==" crossorigin="anonymous" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400;1,500;1,700;1,900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
-    <link rel="stylesheet" href="/assets/css/global.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jess Birky</title>
+<meta name="description" content="Jess Birky: postdoctoral researcher in computational astrophysics and data science at the University of Oklahoma. Research, publications, open source software and CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  quiet, technical, confident: a lab instrument more than a brochure
+   IDEA   an instrument front panel: one fixed screen, labelled switches (tabs) select the readout
+   PICTURE on the first tab, the bio beside a ruled column of selected papers, each tagged by theme
+   COLOUR matte black ground, white ink, one solid red field (the rail) and red for the active state only
+   TYPE   JetBrains Mono throughout; weight 800 for names, 300 for long text; vertical text on rail and side
+   LAYOUT rail | tabs over panel | vertical section label; under 820px the rail becomes a top strip */
+:root{color-scheme:dark;--spot:#121212;--bg:#1d1d1d;--panel:#262626;--ink:#efede8;--dim:#929089;--rule:#363635;--red:#c4433c;--on-red:#fff}
+:root[data-theme=light]{color-scheme:light;--bg:#f2f1ed;--panel:#e8e6e1;--ink:#151515;--dim:#66645f;--rule:#d3d1cb;--red:#205e93}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;overflow:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
+a:hover{color:var(--red);border-color:var(--red)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-columns:72px minmax(0,1fr) 92px;grid-template-rows:60px minmax(0,1fr) 46px;grid-template-areas:"rail top top" "rail main side" "rail foot side"}
+.rail{grid-area:rail;background:var(--red);color:var(--on-red);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:22px 0}
+.rail .nm{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.rail .af{writing-mode:vertical-rl;transform:rotate(180deg);font-size:16px;font-weight:500;opacity:.9;white-space:nowrap}
+.rail .dot{width:14px;height:14px;border-radius:50%;background:var(--on-red)}
+.top{grid-area:top;display:flex;align-items:stretch;justify-content:space-between;border-bottom:1px solid var(--rule)}
+.tabs{display:flex}
+.tab{font:inherit;font-size:14px;color:var(--dim);background:none;border:0;border-right:1px solid var(--rule);padding:0 22px;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px}
+.tab kbd{font:inherit;font-size:12px;color:var(--dim);opacity:.7}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{background:var(--red);color:var(--on-red)}
+.tab[aria-selected=true] kbd{color:var(--on-red)}
+.links{display:flex;align-items:center;gap:18px;padding:0 24px;font-size:13px;color:var(--dim)}
+.links a{border:0}
+.mode{font:inherit;font-size:13px;color:var(--dim);background:none;border:0;border-left:1px solid var(--rule);padding:0 20px;min-width:44px;cursor:pointer;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.mode:hover{color:var(--ink)}
+.mode i{width:14px;height:14px;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.tr{display:flex;align-items:stretch}
+main{grid-area:main;position:relative;overflow:hidden}
+.panel{position:absolute;inset:0;padding:clamp(20px,3.2vh,36px) clamp(20px,3vw,44px);display:grid;gap:clamp(14px,2.4vh,28px)}
+.panel[hidden]{display:none}
+.panel.on{animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.side{grid-area:side;border-left:1px solid var(--rule);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0}
+.side .lbl{writing-mode:vertical-rl;font-weight:800;font-size:clamp(34px,7.4vh,64px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.side .pg{writing-mode:vertical-rl;font-size:12px;color:var(--dim);white-space:nowrap}
+.foot{grid-area:foot;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(20px,3vw,44px);font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden}
+h1{font-size:clamp(34px,6.4vh,52px);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:0}
+h2{font-size:clamp(18px,2.6vh,22px);line-height:1.2;letter-spacing:-.02em;font-weight:700;margin:0}
+p{margin:0}
+.dim{color:var(--dim)}
+.red{color:var(--red)}
+.lt{font-weight:300}
+/* about */
+#p-about{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,4vw,64px)}
+.intro{display:flex;flex-direction:column;gap:clamp(10px,1.8vh,18px);align-self:center}
+.intro .role{font-size:17px;color:var(--red);font-weight:500}
+.intro p.lt{max-width:60ch;font-size:17px}
+.intro .cvl{align-self:start;font-size:16px;color:var(--red);border:0}
+.intro .cvl:hover{color:var(--ink)}
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.kw span{border:1px solid var(--rule);padding:3px 10px;font-size:14px;color:var(--dim)}
+.feat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(12px,1.6vw,22px);border-left:1px solid var(--rule);padding-left:clamp(14px,2vw,28px);align-self:center}
+.feat .v{writing-mode:vertical-rl;transform:rotate(180deg);font-size:16px;font-weight:500;color:var(--red);white-space:nowrap;align-self:start}
+.fl{list-style:none;margin:0;padding:0}
+.fl li{padding:clamp(6px,1.3vh,12px) 0;border-top:1px solid var(--rule)}
+.fl li:first-child{border-top:0;padding-top:0}
+.fl .th{font-size:13px;color:var(--red)}
+.fl .t{font-weight:500;font-size:15px;line-height:1.35;margin:0 0 3px}
+.fl .t a{border:0}
+.fl .m{font-size:13px;color:var(--dim)}
+.feat{row-gap:0}
+.feat .all{grid-column:2;justify-self:start;font-size:16px;font-weight:500;color:var(--red);border:0;padding:10px 0;border-top:1px solid var(--rule);width:100%}
+.feat .all:hover{color:var(--ink)}
+svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
+/* publications */
+#p-publications{grid-template-rows:auto minmax(0,1fr)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.seg{display:flex;border:1px solid var(--rule)}
+.seg button{font:inherit;font-size:13px;background:none;color:var(--dim);border:0;border-right:1px solid var(--rule);padding:0 14px;min-height:36px;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pubs{list-style:none;margin:0;padding:0 12px 0 0;display:grid;align-content:start;overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:var(--red) var(--panel)}
+.pubs::-webkit-scrollbar{width:8px}
+.pubs::-webkit-scrollbar-track{background:var(--panel)}
+.pubs::-webkit-scrollbar-thumb{background:var(--red)}
+.pubs li{display:grid;grid-template-columns:4.5em minmax(0,1fr) minmax(0,15em);gap:16px;padding:clamp(10px,2.4vh,22px) 0;border-top:1px solid var(--rule)}
+.pubs .yr{color:var(--red);font-weight:700}
+.pubs .t{font-weight:500}
+.pubs .t a{border:0}
+.pubs .au{color:var(--dim);font-size:13px;font-weight:300;margin-top:2px}
+.pubs .j{font-size:13px;text-align:right;color:var(--dim)}
+.pubs .j a{color:var(--ink)}
+.empty{color:var(--dim);padding:20px 0;border-top:1px solid var(--rule)}
+/* software */
+#p-software{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,44px)}
+#p-software>.lede{grid-column:1/-1}
+.sw{border-top:1px solid var(--rule);padding-top:clamp(10px,1.8vh,16px);display:flex;flex-direction:column;gap:6px}
+.sw h2{font-size:clamp(18px,2.8vh,24px)}
+.sw .k{font-size:12px;color:var(--red)}
+.sw p{font-weight:300;font-size:14px;flex:1}
+.sw .go{display:flex;gap:16px;font-size:13px}
+.lede{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+/* talks */
+#p-talks{grid-template-rows:auto minmax(0,1fr)}
+.talks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(16px,2.4vw,32px);align-content:start;overflow-y:auto;min-height:0;padding-right:12px;scrollbar-width:thin;scrollbar-color:var(--red) var(--panel)}
+.talks::-webkit-scrollbar{width:8px}
+.talks::-webkit-scrollbar-track{background:var(--panel)}
+.talks::-webkit-scrollbar-thumb{background:var(--red)}
+.tk{display:flex;flex-direction:column;gap:6px;border:0}
+.tk .shot{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--panel);border:1px solid var(--rule);margin-bottom:6px}
+.tk .shot iframe{position:absolute;top:0;left:0;width:960px;height:540px;border:0;transform-origin:0 0;pointer-events:none}
+.tk:hover .shot{border-color:var(--red)}
+.tk h2{font-size:18px}
+.tk .m{font-size:12px;color:var(--dim)}
+/* cv */
+#p-cv{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:clamp(24px,3.5vw,52px)}
+#p-cv>.lede{grid-column:1/-1}
+.tl{display:grid;gap:clamp(8px,2vh,18px);align-content:start}
+.tl .row{display:grid;grid-template-columns:190px minmax(0,1fr);gap:14px;align-items:center}
+.tl .nm{font-size:13px}
+.tl .nm b{font-weight:500;display:block}
+.tl .nm span{color:var(--dim);font-weight:300}
+.track{position:relative;height:18px;background:var(--panel)}
+.track i{position:absolute;top:0;bottom:0;background:var(--ink)}
+.track i.now{background:var(--red)}
+.axis{position:relative;height:16px;margin-left:204px;font-size:12px;color:var(--dim)}
+.axis span{position:absolute;transform:translateX(-50%)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:clamp(10px,2vh,22px)}
+.figs b{display:block;font-size:clamp(28px,5vh,42px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.figs span{font-size:12px;color:var(--dim)}
+.figs{margin-bottom:6px}
+.src{font-size:12px;color:var(--dim);margin-bottom:clamp(10px,2vh,22px)}
+.src a{color:var(--dim)}
+.aw{list-style:none;margin:0;padding:0;font-size:13px}
+.aw li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--rule)}
+.aw li span:last-child{color:var(--dim);white-space:nowrap}
+@media(max-height:700px){.sw p{font-size:13px}.fl .au{display:none}}
+@media(max-width:820px){
+ .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) 40px;grid-template-areas:"rail" "top" "main" "foot"}
+ .rail{flex-direction:row;padding:12px 16px}
+ .rail .nm,.rail .af{writing-mode:horizontal-tb;transform:none}
+ .rail .nm{font-size:22px}
+ .side,.links,.rail .af{display:none}
+ .tabs{overflow-x:auto;flex:1}
+ .mode span{display:none}.mode{padding:0 15px}
+ .tab{padding:0 14px;flex:none}.tab kbd{display:none}
+ main{overflow-y:auto}
+ .panel{position:static;min-height:100%}
+ #p-about,#p-software,#p-talks,#p-cv{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+ .feat{border-left:0;padding-left:0}
+ .pubs li{grid-template-columns:minmax(0,1fr)}.pubs .j{text-align:left}
+ .foot{padding:0 16px}.foot .hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){.panel.on{animation:none}}
+</style>
 </head>
-<body class="bg-light" >
-    <nav class="navbar navbar-expand-sm navbar-dark bg-dark fixed-top mb-5 shadow-sm">
-    <div class="container-lg">
-        <a class="navbar-brand" href="/">Jess Birky</a>
-        <button class="navbar-toggler" style="font-size: 1em; padding: 0.5em;" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-            <i class="fas fa-map"></i> Menu
-        </button>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="nm">Jess Birky</div>
+    <div class="af">Astrophysicist · Data Scientist</div>
+    <div class="dot" aria-hidden="true"></div>
+  </aside>
 
-        <div class="collapse navbar-collapse" id="navbarResponsive">
-            <ul class="navbar-nav ml-auto">
-                
-                <li class="nav-item active">
-                    
-                    <a class="nav-link" href="/">Home</a>
-                    
-                </li>
-                
-                <li class="nav-item ">
-                    
-                    <a class="nav-link" href="/publications">Publications</a>
-                    
-                </li>
-                
-                <li class="nav-item ">
-                    
-                    <a class="nav-link" href="/code">Open Source</a>
-                    
-                </li>
-                
-                <li class="nav-item ">
-                    
-                    <a class="nav-link" href="/talks">Talks</a>
-                    
-                </li>
-                
-                <li class="nav-item ">
-                    
-                    <a class="nav-link" href="/cv">CV</a>
-                    
-                </li>
-                
-            </ul>
-        </div>
+  <header class="top">
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" id="t-about" aria-controls="p-about">about <kbd>1</kbd></button>
+      <button class="tab" role="tab" id="t-publications" aria-controls="p-publications">papers <kbd>2</kbd></button>
+      <button class="tab" role="tab" id="t-software" aria-controls="p-software">software <kbd>3</kbd></button>
+      <button class="tab" role="tab" id="t-talks" aria-controls="p-talks">talks <kbd>4</kbd></button>
+      <button class="tab" role="tab" id="t-cv" aria-controls="p-cv">cv <kbd>5</kbd></button>
+    </nav>
+    <div class="tr">
+    <div class="links">
+      <a href="https://github.com/jbirky">github</a>
+      <a href="https://ui.adsabs.harvard.edu/search/q=author%3A%22Birky%2C%20Jessica%22&amp;sort=date%20desc">ads</a>
+      <a href="https://scholar.google.com/citations?user=rq4yu_UAAAAJ&amp;hl=en">scholar</a>
+      <a href="https://orcid.org/0000-0002-7961-6881">orcid</a>
     </div>
-</nav>
-
-    <div class="container-lg">
-        <div class="row">
-    <div class="col-lg-3 col-md-4">
-        <div class="row sticky-top" style="top: 80px">
-    <div class="col">
-        <div class="card border-0 shadow-sm bg-white">
-            <div class="card-body px-4 pt-4 pb-3">
-                <div class="row">
-                    <div class="col">
-                        
-                        <!-- When the screen is wider than md, float the portrait on the right -->
-                        <div class="figure d-none d-md-block">
-                            <img
-                                src="/assets/images/photos/portrait.jpg"
-                                class="figure-img img-fluid"
-                                data-toggle="tooltip"
-                                data-placement="top"
-                                title="">
-                        </div>
-                        <div class="mb-3 d-md-none text-center">
-                            <img src="/assets/images/photos/portrait.jpg" class="rounded-circle" style="max-width: 50%;" alt="Portrait">
-                        </div>
-                        
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col text-center h4">
-                        Jess Birky
-                    </div>
-                </div>
-
-                <div class="row small">
-                    <div class="col text-center">
-                        
-                        Postdoctoral Researcher<br/>
-                        
-                        <a href="https://www.ou.edu/cas/physics-astronomy" target="_blank">OU Department of Physics and Astronomy</a><br/>
-                        
-                    </div>
-                </div>
-
-                <div class="row small">
-                    <div class="col text-center">
-                        <a class="email-text" href="mailto:%6A%65%73%73@%62%69%72%6B%79.%6E%65%74">
-                            jess[at]birky.net
-                        </a>
-                    </div>
-                </div>
-
-                <div class="row pt-2">
-                    <div class="col text-center h4">
-                        <a class="px-1 no-break" target="_blank" href="https://scholar.google.com/citations?user=rq4yu_UAAAAJ&hl=en">
-                            <i class="fab fa-google-scholar"></i>
-                        </a>
-                        
-
-                        
-                        <a class="px-1 no-break" target="_blank" href="https://github.com/jbirky">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        
-
-                        
-                        <a class="px-1 no-break" target="_blank" href="https://ui.adsabs.harvard.edu/search/q=author%3A%22Birky%2C%20Jessica%22&sort=date%20desc%2C%20bibcode%20desc&p_=0">
-                            <i class="ai ai-ads"></i>
-                        </a>
-                        
-
-                        
-
-                        
-
-                        
-
-                        
-                        <a class="px-1 no-break" target="_blank" href="https://orcid.org/0000-0002-7961-6881">
-                            <i class="fab fa-orcid"></i>
-                        </a>
-                        
-                    </div>
-                </div>
-            </div>
-        </div>
+    <button class="mode" id="mode" type="button" aria-label="Switch colour mode"><i aria-hidden="true"></i><span>light</span></button>
     </div>
+  </header>
+
+  <main>
+    <section class="panel" role="tabpanel" id="p-about" aria-labelledby="t-about">
+      <div class="intro">
+        <h1>Jess Birky</h1>
+        <div class="role">Postdoctoral researcher · University of Oklahoma</div>
+        <p class="lt">Computational astrophysics, data science and open source code. I look for new ways to use large surveys, probabilistic inference and machine learning to measure the fundamental properties of stars.</p>
+        <p class="lt dim">I also build <a href="https://parallax-presentations.com/">Parallax</a>, open-source software for data-driven, interactive slides for research and teaching.</p>
+        <a class="cvl" href="/assets/jbirky_cv.pdf">&gt;&gt; download cv (pdf)</a>
+        <div class="kw"><span>stellar variability</span><span>dynamics</span><span>bayesian inference</span><span>data visualization</span></div>
+      </div>
+      <div class="feat"><span class="v">selected papers</span><ol class="fl" id="feat"></ol><a class="all" href="#publications">&gt;&gt; see all papers</a></div>
+    </section>
+
+    <section class="panel" role="tabpanel" id="p-publications" aria-labelledby="t-publications" hidden>
+      <div class="bar">
+        <div class="seg" id="yrs" aria-label="Years"></div>
+        <div class="seg" id="who" aria-label="Authorship">
+          <button data-w="all" aria-pressed="true">all</button>
+          <button data-w="first" aria-pressed="false">first author</button>
+        </div>
+      </div>
+      <ol class="pubs" id="pubs"></ol>
+    </section>
+
+    <section class="panel" role="tabpanel" id="p-software" aria-labelledby="t-software" hidden>
+      <div class="lede"><h1>Software</h1><a href="https://github.com/jbirky" class="dim">github.com/jbirky</a></div>
+      <div id="sw" style="display:contents"></div>
+    </section>
+
+    <section class="panel" role="tabpanel" id="p-talks" aria-labelledby="t-talks" hidden>
+      <div class="lede"><h1>Talks</h1><span class="dim">slides made with <a href="https://github.com/jbirky/parallax-presentations">parallax</a> · <a href="https://github.com/jbirky/presentations">source ↗</a></span></div>
+      <div class="talks" id="talks"></div>
+    </section>
+
+    <section class="panel" role="tabpanel" id="p-cv" aria-labelledby="t-cv" hidden>
+      <div class="lede"><h1>Curriculum vitae</h1><a href="/assets/jbirky_cv.pdf">full cv (pdf) ↗</a></div>
+      <div>
+        <div class="tl" id="tl"></div>
+        <div class="axis" id="axis"></div>
+      </div>
+      <div>
+        <div class="figs"><div><b id="s-h">7</b><span>h-index</span></div><div><b id="s-c">269</b><span>citations</span></div><div><b id="s-f">120</b><span>as first author</span></div></div>
+        <div class="src" id="s-src">Google Scholar · Dec 2026</div>
+        <ul class="aw">
+          <li><span>Wallerstein Dissertation Fellowship</span><span>2025</span></li>
+          <li><span>Washington Space Grant Fellowship</span><span>2024</span></li>
+          <li><span>UW Astronomy Excellence in Teaching</span><span>2024</span></li>
+          <li><span>NSF Graduate Research Fellowship</span><span>2019–24</span></li>
+          <li><span>Max Planck Institute Fellowship</span><span>2017</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <aside class="side" aria-hidden="true">
+    <div class="lbl" id="lbl">about</div>
+    <div class="pg" id="pg">1 / 5</div>
+  </aside>
+
+  <footer class="foot">
+    <span><a href="mailto:jess@birky.net">jess@birky.net</a></span>
+    <span class="hint">← → or 1–5 to switch · L for light/dark</span>
+    <span>updated Dec 2026</span>
+  </footer>
 </div>
 
-
-
-
-    </div>
-    <div class="col-lg-9 col-md-8">
-
-        <div class="mt-3 d-md-none"></div>
-<div class="row">
-    <div class="col">
-        <div class="card border-0 shadow-sm bg-white">
-            <div class="card-body p-4">
-                <div class="row px-3 pt-3">
-                    <div class="col h3">
-                        About Me
-                    </div>
-                </div>
-                <div class="row p-3">
-                    <div class="col">
-                        <div class="text-profile-bio mt-0" >
-                            <p>
-  I'm a postdoc at OU interested in computational astrophysics, data science, and open source code. 
-  I work on finding novel ways to use large-scale surveys, probabilistic inference, and machine learning to understand the fundamental properties of stars. 
-  
-  I'm also the creator of <a href="https://parallax-presentations.com/" target="_blank">Parallax-Presentations</a>, an open-source slide deck software for creating data-driven, interactive slides for research, teaching, or technical presentations. Check out <a href="https://jessicabirky.com/talks" target="_blank">my research talks</a> using parallax or try out the software here <a href="https://parallax-presentations.com/" target="_blank">https://parallax-presentations.com</a>!
-</p>
-                        </div>
-                        
-                            <a target="_blank" href="/assets/jbirky_cv.pdf"><i class="fas fa-file-alt"></i> Curriculum Vitae</a> <br/>
-                        
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-        <!-- Debugging widgets -->
-        <div id="ghpages-domain-debug-message" class="row mt-3 d-none">
-    <div class="col">
-        <div class="alert alert-warning my-0" role="alert">
-            <h5><i class="fas fa-exclamation-triangle"></i> Warning</h5>
-            <strong>Problem:</strong>
-            The current name of your GitHub Pages repository ("<code class="repo-name-text"></code>") does not match the recommended repository name for your site ("<code class="domain-name-text"></code>").
-            <br>
-            <strong>Solution:</strong> Please consider renaming the repository to "<code class="domain-name-text"></code>", so that your site can be accessed directly at "<code>http://<span class="domain-name-text"></span></code>".
-            However, if the current repository name is intended, you can ignore this message by removing "<code>{% include widgets/debug_repo_name.html %}</code>" in <code>index.html</code>.
-        </div>
-    </div>
-</div>
-
-<script>
-striped_pathname = location.pathname.replace(/\/+$/, "");
-document.querySelectorAll(".repo-name-text").forEach(function(element){
-    element.textContent = striped_pathname.replace("/", "");
-});
-document.querySelectorAll(".domain-name-text").forEach(function(element){
-    element.textContent = location.hostname;
-});
-
-if (location.hostname.search("github.io") != -1 && striped_pathname != ""){
-    document.getElementById("ghpages-domain-debug-message").classList.remove('d-none');
+<script type="application/json" id="site-data">
+{
+"pubs":[
+ {"slug":"birky2026spotgp","t":"Physically Motivated Gaussian Processes for Stellar Variability I: A Starspot Kernel with Differential Rotation","a":["Jessica Birky","Eric Agol","Rory K. Barnes"],"j":"Submitted to AAS Journals, arXiv:2612.08333","y":"2026","u":"https://arxiv.org/abs/2612.08333","f":true},
+ {"slug":"barnes2026gj1132b","t":"The Range of Cumulative XUV Flux on GJ 1132 b","a":["Rory Barnes","Laura N. R. do Amaral","Jessica Birky","James R. A. Davenport","Scott Engle","Megan Gialluca","Evgenya L. Shkolnik"],"j":"arXiv e-prints, arXiv:2605.03939","y":"2026","u":"https://arxiv.org/abs/2605.03939","f":false},
+ {"slug":"2026arxiv260202267g","t":"A whole-planet model of the Earth without life for terrestrial exoplanet studies","a":["Samantha Gilbert-Janizek","Rory K. Barnes","Peter E. Driscoll","Nicholas F. Wogan","Avi M. Mandell","Jessica L. Birky","Ludmila Carone","Rodolfo Garcia"],"j":"arXiv e-prints, arXiv:2602.02267","y":"2026","u":"https://arxiv.org/abs/2602.02267","f":false},
+ {"slug":"birky2026alabi","t":"ALABI: Active Learning for Accelerated Bayesian Inference","a":["Jessica Birky","Rory K. Barnes"],"j":"","y":"2026","u":"https://arxiv.org/abs/2603.18259","f":true},
+ {"slug":"2025apj-992-133b","t":"Prospects of Constraining Equilibrium Tides in Low-mass Binary Stars","a":["Jessica Birky","Rory Barnes","James R. A. Davenport"],"j":"ApJ, 992, 133","y":"2025","u":"https://arxiv.org/abs/2507.12639","f":true},
+ {"slug":"2025apj-990-124h","t":"Tidal Synchronization of TESS Eclipsing Binaries","a":["Marshall Hobson-Ritz","Jessica Birky","Leah Peterson","Peter Gwartney","Rachel Wong","John Delker","Tyler Gordon","Samantha Gilbert","James R. A. Davenport","Rory Barnes"],"j":"ApJ, 990, 124","y":"2025","u":"https://arxiv.org/abs/2501.04082","f":true},
+ {"slug":"2025arxiv250805862d","t":"Automated Spectroscopic Wavelength Calibration using Dynamic Time Warping","a":["James R. A. Davenport","Francisca Chabour Barra","K. Azalee Bostroem","Sarah Tuttle","Josue Torres","Jessica Birky","Anastasios Tzanidakis","Kal Kadlec","Yuankun Wang","Suzanne L. Hawley","Trevor Z. Dorn-Wallenstein","William Ketzeback","Julene Elias","Abdullah Korra","Anna Panova","Kathryn Devine","Kevin R. Covey"],"j":"arXiv e-prints, arXiv:2508.05862","y":"2025","u":"https://arxiv.org/abs/2508.05862","f":false},
+ {"slug":"2025psj-6-25b","t":"History and Habitability of the LP 890-9 Planetary System","a":["Rory Barnes","Laura N. R. do Amaral","Jessica Birky","Ludmila Carone","Peter Driscoll","Joseph R. Livesey","David Graham","Juliette Becker","Kaiming Cui","Martin Schlecker","Rodolfo Garcia","Megan Gialluca","Arthur Adams","MD Redyan Ahmed","Paul Bonney","Wynter Broussard","Chetan Chawla","Mario Damasso","William C. Danchi","Russell Deitrick","Elsa Ducrot","Emeline F. Fromont","Brandt A. L. Gaches","Sakshi Gupta","Michelle L. Hill","James A. G. Jackman","Estelle M. Janin","Miko Karawacki","Matheus Daniel Koren","Roberto La Greca","Michaela Leung","Arturo Miranda-Rosete","Michael Kent A. Olohoy","Cecelia Ngo","Daria Paul","Chandan Kumar Sahu","Debajyoti Basu Sarkar","Mohammad Afzal Shadab","Edward W. Schwieterman","Melissa Sedler","Katie Texeira","Allona Vazan","Karen N. Delgado Vega","Rohit Vijayakumar","Jonathan T. Wojack"],"j":"PSJ, 6, 25","y":"2025","u":"https://arxiv.org/abs/2412.02743","f":false},
+ {"slug":"2024apjs-274-40h","t":"The Brown Dwarf Kinematics Project (BDKP). VI. Ultracool Dwarf Radial and Rotational Velocities from SDSS/APOGEE High-resolution Spectroscopy","a":["Chih-Chun Hsu","Adam J. Burgasser","Christopher A. Theissen","Jessica L. Birky","Christian Aganze","Roman Gerasimov","Sarah J. Schmidt","Cullen H. Blake","Kevin R. Covey","Elizabeth Moreno-Hilario","Christopher R. Gelino","Javier Serna","Joel R. Brownstein","Katia Cunha"],"j":"ApJS, 274, 40","y":"2024","u":"https://arxiv.org/abs/2403.13760","f":false},
+ {"slug":"2024psj-5-137g","t":"The Implications of Thermal Hydrodynamic Atmospheric Escape on the TRAPPIST-1 Planets","a":["Megan T. Gialluca","Rory Barnes","Victoria S. Meadows","Rodolfo Garcia","Jessica Birky","Eric Agol"],"j":"PSJ, 5, 137","y":"2024","u":"https://arxiv.org/abs/2405.02401","f":false},
+ {"slug":"2021apjs-257-45h","t":"The Brown Dwarf Kinematics Project (BDKP). V. Radial and Rotational Velocities of T Dwarfs from Keck/NIRSPEC High-resolution Spectroscopy","a":["Chih-Chun Hsu","Adam J. Burgasser","Christopher A. Theissen","Christopher R. Gelino","Jessica L. Birky","Sharon J. M. Diamant","Daniella C. Bardalez Gagliuffi","Christian Aganze","Cullen H. Blake","Jacqueline K. Faherty"],"j":"ApJS, 257, 45","y":"2021","u":"https://arxiv.org/abs/2107.01222","f":false},
+ {"slug":"2021mnras-507-4132m","t":"TOI-1259Ab - a gas giant planet with 2.7 per cent deep transits and a bound white dwarf companion","a":[""],"j":"MNRAS, 507, 4132-4148","y":"2021","u":"https://arxiv.org/abs/2101.02707","f":false},
+ {"slug":"2021aj-162-189d","t":"The Rise and Fall of the Eclipsing Binary HS Hydrae","a":["James. R. A. Davenport","Diana Windemuth","Karen Warmbein","Erin L. Howard","Courtney Klein","Jessica Birky"],"j":"AJ, 162, 189","y":"2021","u":"https://arxiv.org/abs/2107.10954","f":false},
+ {"slug":"2020apj-892-31b","t":"Temperatures and Metallicities of M Dwarfs in the APOGEE Survey","a":["Jessica Birky","David W. Hogg","Andrew W. Mann","Adam Burgasser"],"j":"ApJ, 892, 31","y":"2020","u":"https://arxiv.org/abs/2001.04962","f":true}
+],
+"sw":[
+ {"n":"spotgp","c":"research","tag":"Python","d":"Physically motivated Gaussian process kernels for modeling stellar starspot variability, implemented in JAX.","repo":"jbirky/spotgp","docs":"https://spotgp.readthedocs.io","demo":null},
+ {"n":"parallax-presentations","c":"tools","tag":"JavaScript","d":"A self-hostable presentation editor for building interactive slideshows with reveal.js.","repo":"jbirky/parallax-presentations","docs":null,"demo":"https://parallax-presentations.com/"},
+ {"n":"alabi","c":"research","tag":"Python","d":"An open-source Python package for performing Bayesian inference with computationally expensive forward models using Gaussian processes and active learning.","repo":"jbirky/alabi","docs":"https://alabi.readthedocs.io","demo":null},
+ {"n":"vplanet_inference","c":"research","tag":"Python","d":"Python tools for statistical inference and model sensitivity analysis with VPLanet, a framework for simulating planetary system evolution.","repo":"jbirky/vplanet_inference","docs":"https://vplanet-inference.readthedocs.io","demo":null},
+ {"n":"apogee_tools","c":"research","tag":"Python","d":"Modeling tools for SDSS/APOGEE spectra: utilities for downloading, processing, and fitting stellar spectra from the Apache Point Observatory Galactic Evolution Experiment.","repo":"jbirky/apogee_tools","docs":null,"demo":null},
+ {"n":"tikz_editor","c":"tools","tag":"HTML","d":"A graphical interface for creating and editing LaTeX TikZ diagrams.","repo":"jbirky/tikz_editor","docs":null,"demo":"https://birky.net/tikz_editor/"}
+],
+"featured":[{"theme":"starspots","paper":"birky2026spotgp"},{"theme":"tides","paper":"2025apj-992-133b"},{"theme":"tides","paper":"2025apj-990-124h"},{"theme":"inference","paper":"birky2026alabi"},{"theme":"habitability","title":"Improved Constraints for TRAPPIST-1 XUV Luminosity Evolution","authors":["Jessica Birky","Rory Barnes","David P. Fleming"],"pub":"RNAAS, 5, 122","year":2021,"url":"https://arxiv.org/abs/2105.12562"},{"theme":"habitability","paper":"2025psj-6-25b"}],
+"talks":{"repo":"jbirky/presentations","branch":"main","pages":"https://birky.net/presentations/","items":[{"folder":"astro_seminar_9_22"},{"folder":"thesis"}]}
 }
 </script>
-
-        <div id="url-debug-message" class="row mt-3 d-none">
-    <div class="col">
-        <div class="alert alert-warning my-0" role="alert">
-            <h5><i class="fas fa-exclamation-triangle"></i> Action required</h5>
-            <strong>Problem:</strong>
-            The current root path of this site is "<code class="root-path-text"></code>",
-            which does not match the <code>baseurl</code> ("<code></code>") configured in <code>_config.yml</code>.
-            <br>
-
-            <strong>Solution:</strong>
-            Please set the <code>baseurl</code> in <code>_config.yml</code> to "<code class="root-path-text"></code>".
-        </div>
-    </div>
-</div>
-
 <script>
-striped_pathname = location.pathname.replace(/\/+$/, "");
-if(striped_pathname != ""){
-    document.getElementById("url-debug-message").classList.remove('d-none');
+{
+const $=s=>document.querySelector(s);
+
+/* ---------- data ---------- */
+const DATA=JSON.parse(document.getElementById('site-data').textContent);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SELF=/Birky/;
+/* author list: first three, plus Birky if further down, then et al. */
+const fmtAu=a=>{
+  a=Array.isArray(a)?a:[];
+  const si=a.findIndex(n=>SELF.test(n));
+  let out=a.slice(0,3);
+  if(si>=3)out=out.concat(['…',a[si]]);
+  const more=a.length>Math.max(3,si+1);
+  return out.map(n=>SELF.test(n)?`<b class="red">${esc(n)}</b>`:esc(n)).join(', ')+(more?', et al.':'');
+};
+const journal=p=>{
+  let j=String(p.j||'').replace(/^arXiv e-prints,\s*/,'');
+  if(!j&&p.u)j=String(p.u).replace(/^.*arxiv\.org\/abs\//,'arXiv:');
+  return j;
+};
+const PUBS=(DATA.pubs||[]).map(p=>({...p,y:+p.y,f:p.f===true,j:journal(p)}));
+const YEARS=[...new Set(PUBS.map(p=>p.y))].sort((a,b)=>b-a);
+const GROUPS=[['all years',()=>true],...YEARS.map(y=>[String(y),p=>p.y===y])];
+const SW=(DATA.sw||[]).map(x=>({
+  n:x.n,
+  k:(x.c==='research'?'research':'tool')+(x.tag?' · '+String(x.tag).toLowerCase():''),
+  d:x.d,
+  r:x.repo?'https://github.com/'+x.repo:'',
+  docs:x.docs,demo:x.demo
+}));
+const TL=[
+ {b:'BS Physics',s:'UC San Diego',from:2015,to:2019},
+ {b:'Research intern',s:'MPIA Heidelberg',seg:[[2017.45,2017.7],[2018.45,2018.7]]},
+ {b:'MS Astronomy',s:'Univ. of Washington',from:2019.6,to:2021.5},
+ {b:'PhD Astronomy',s:'Univ. of Washington',from:2021.5,to:2026.5},
+ {b:'Postdoctoral researcher',s:'Univ. of Oklahoma',from:2026.5,to:2027,now:1}
+];
+
+/* ---------- render lists ---------- */
+$('#sw').innerHTML=SW.map(s=>`<div class="sw"><span class="k">${esc(s.k)}</span><h2>${esc(s.n)}</h2><p>${esc(s.d)}</p><div class="go">${s.r?`<a href="${esc(s.r)}">repo ↗</a>`:''}${s.docs?`<a href="${esc(s.docs)}">docs ↗</a>`:''}${s.demo?`<a href="${esc(s.demo)}">site ↗</a>`:''}</div></div>`).join('');
+
+const Y0=2015,Y1=2027,pct=y=>((y-Y0)/(Y1-Y0)*100).toFixed(2)+'%';
+$('#tl').innerHTML=TL.slice().reverse().map(r=>{
+  const segs=r.seg||[[r.from,r.to]];
+  return `<div class="row"><div class="nm"><b>${r.b}</b><span>${r.s}</span></div><div class="track">${segs.map(([a,b])=>`<i class="${r.now?'now':''}" style="left:${pct(a)};width:calc(${pct(b)} - ${pct(a)})"></i>`).join('')}</div></div>`;
+}).join('');
+$('#axis').innerHTML=[2015,2017,2019,2021,2023,2025,2027].map(y=>`<span style="left:${pct(y)}">${y}</span>`).join('');
+
+let grp=0,who='all';
+const yrs=$('#yrs');
+yrs.innerHTML=GROUPS.map((g,i)=>`<button data-g="${i}" aria-pressed="${i===0}">${esc(g[0])}</button>`).join('');
+function renderPubs(){
+  const list=PUBS.filter(GROUPS[grp][1]).filter(p=>who==='all'||p.f);
+  $('#pubs').innerHTML=list.length?list.map(p=>`<li><span class="yr">${p.y}</span><div><div class="t"><a href="${esc(p.u)}">${esc(p.t)}</a></div><div class="au">${fmtAu(p.a)}</div></div><div class="j">${esc(p.j)}</div></li>`).join(''):'<li class="empty">No first-author papers in this year.</li>';
+  $('#pubs').scrollTop=0;
+  yrs.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===grp));
+  $('#who').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===who));
 }
-document.querySelectorAll(".root-path-text").forEach(function(element){
-    element.textContent = striped_pathname;
+yrs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){grp=+b.dataset.g;renderPubs()}});
+$('#who').addEventListener('click',e=>{const b=e.target.closest('button');if(b){who=b.dataset.w;renderPubs()}});
+renderPubs();
+
+/* ---------- citation stats from stats.json (written by scripts/update_stats.py) ---------- */
+fetch('/stats.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{
+  const n=v=>Number.isFinite(+v)&&v!==null&&v!==''?(+v).toLocaleString('en-US'):null;
+  [['#s-h',d.h_index],['#s-c',d.citations],['#s-f',d.first_author_citations]].forEach(([id,v])=>{const t=n(v);if(t)$(id).textContent=t});
+  const [y,m,day]=String(d.updated||'').split('-').map(Number);
+  const when=y?new Date(y,(m||1)-1,day||1).toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'}):'';
+  const el=$('#s-src');el.textContent='';
+  const a=document.createElement(d.url?'a':'span');
+  if(d.url)a.href=String(d.url);
+  a.textContent=String(d.source||'citations');
+  el.append(a,when?' · updated '+when:'');
+}).catch(()=>{});
+
+/* selected papers: _data/featured.yml, each entry either `paper: <publication file name>` or its own title/authors/pub/year/url */
+$('#feat').innerHTML=(DATA.featured||[]).map(f=>{
+  const p=f.paper?PUBS.find(q=>q.slug===f.paper):{t:f.title,a:f.authors,j:f.pub,y:f.year,u:f.url};
+  if(!p||!p.t)return '';
+  return `<li><div class="t"><a href="${esc(p.u)}">${esc(p.t)}</a></div><div class="m"><span class="th">${esc(f.theme)}</span> · <span class="au">${fmtAu(p.a)} · </span>${esc(p.j)}, ${esc(p.y)}</div></li>`;
+}).join('');
+
+/* ---------- talks: folders from _data/talks.yml, details from each presentation.json ---------- */
+const talkRO=new ResizeObserver(es=>es.forEach(e=>{const f=e.target.querySelector('iframe');if(f)f.style.transform=`scale(${e.target.clientWidth/960})`}));
+const pretty=n=>String(n).replace(/[_-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+let talksLoaded=false;
+function loadTalks(){
+  if(talksLoaded)return;talksLoaded=true;
+  const T=DATA.talks||{},box=$('#talks'),items=T.items||[];
+  if(!items.length){box.innerHTML='<p class="dim">No talks yet.</p>';return}
+  box.innerHTML='<p class="dim">Loading talks…</p>';
+  Promise.all(items.map(it=>fetch(`https://raw.githubusercontent.com/${T.repo}/${T.branch||'main'}/${it.folder}/presentation.json`)
+    .then(r=>r.ok?r.json():{}).catch(()=>({}))
+    .then(j=>{
+      const d=it.date?new Date(String(it.date).slice(0,10)+'T00:00'):(j.createdAt?new Date(j.createdAt):null);
+      return{folder:it.folder,title:it.title||(j.title&&j.title!==it.folder?j.title:pretty(it.folder)),event:it.event||'',
+        date:d&&!isNaN(d)?d.toLocaleDateString('en-US',{month:'short',year:'numeric'}):'',n:Array.isArray(j.slides)?j.slides.length:0};
+    })))
+  .then(ts=>{
+    box.innerHTML=ts.map(t=>{
+      const u=T.pages+t.folder+'/presentation.html';
+      const meta=[t.event,t.date,t.n?t.n+' slides':''].filter(Boolean).map(esc).join(' · ');
+      return `<a class="tk" href="${esc(u)}"><div class="shot"><iframe src="${esc(u)}" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div><h2>${esc(t.title)}</h2><div class="m">${meta}</div></a>`;
+    }).join('');
+    box.querySelectorAll('.shot').forEach(el=>talkRO.observe(el));
+  });
+}
+
+/* ---------- tabs ---------- */
+const IDS=['about','publications','software','talks','cv'];
+const tabs=IDS.map(id=>$('#t-'+id));
+function show(id,focus){
+  if(!IDS.includes(id))id='about';
+  IDS.forEach((k,i)=>{
+    const on=k===id,p=$('#p-'+k);
+    tabs[i].setAttribute('aria-selected',on);tabs[i].tabIndex=on?0:-1;
+    p.hidden=!on;p.classList.toggle('on',on);
+  });
+  const i=IDS.indexOf(id);
+  $('#lbl').textContent=id==='publications'?'papers':id;
+  $('#pg').textContent=(i+1)+' / '+IDS.length;
+  if(focus)tabs[i].focus();
+  if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);
+  if(id==='talks')loadTalks();
+}
+tabs.forEach((t,i)=>t.addEventListener('click',()=>show(IDS[i])));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  const cur=IDS.indexOf(location.hash.slice(1)||'about');
+  if(e.key>='1'&&e.key<=String(IDS.length)){show(IDS[+e.key-1]);return}
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+    const n=(cur+(e.key==='ArrowRight'?1:-1)+IDS.length)%IDS.length;
+    show(IDS[n],document.activeElement.getAttribute('role')==='tab');e.preventDefault();
+  }
 });
+
+
+/* ---------- colour mode ---------- */
+const root=document.documentElement,mb=$('#mode');
+const cur=()=>root.dataset.theme==='light'?'light':'dark';
+function setMode(m,save){
+  root.dataset.theme=m;
+  mb.querySelector('span').textContent=m==='light'?'dark':'light';
+  mb.setAttribute('aria-label','Switch to '+(m==='light'?'dark':'light')+' mode');
+  if(save)try{localStorage.setItem('jb-mode',m)}catch(e){}
+}
+let saved=null;try{saved=localStorage.getItem('jb-mode')}catch(e){}
+setMode(saved==='light'?'light':'dark',false);
+mb.addEventListener('click',()=>setMode(cur()==='light'?'dark':'light',true));
+addEventListener('keydown',e=>{if((e.key==='l'||e.key==='L')&&!e.ctrlKey&&!e.metaKey&&!e.altKey)mb.click()});
+
+show(location.hash.slice(1)||'about');
+}
 </script>
-
-
-        
-
-        
-
-        
-        
-        
-<div class="my-3 p-0 bg-white shadow-sm rounded-xl">
-    <h6 class="border-bottom border-gray p-3 mb-0">
-        <i class="fas fa-star"></i> Selected Publications
-        <a href="/publications">(view all <i class="fas fa-angle-double-right"></i>)</a>
-    </h6>
-    
-        
-
-<div class="pub-item" data-author-role="first">
-<div class="d-none d-md-block">
-    <div class="row no-gutters border-bottom border-gray">
-        <div class="col-md-3 col-xl-2 mb-md-0 p-md-3"><img data-src="/assets/images/covers/alabi_initial_gp_fit.png" alt="ALABI: Active Learning for Accelerated Bayesian Inference" class="lazy w-100 rounded-sm" src="/assets/images/empty_300x200.png"></div>
-        <div class="col-md-9 col-xl-10 p-3 pl-md-0">
-            <h5 class="mt-0 mb-1 font-weight-normal">ALABI: Active Learning for Accelerated Bayesian Inference</h5>
-            <p class="mt-0 mb-0 small"><span class="text-body"><strong>Jessica Birky</strong>, </span><span class="text-body">Rory K. Barnes</span></p>
-            <p class="mt-0 mb-0 small"><i></i> 2026  <span data-semantic-scholar-id=""></span></p>
-            <p class="mt-0 mb-0 small text-muted"></p>
-
-            <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
-                
-                
-                <a target="_blank" href="https://arxiv.org/abs/2603.18259">[arXiv]</a>
-                
-                
-            </p>
-
-        </div>
-    </div>
-</div>
-
-<div class="row no-gutters d-md-none border-bottom border-gray   lazy" data-src="/assets/images/covers/alabi_initial_gp_fit.png">
-    <div class="w-100  " style="background-color: rgba(255,255,255,0.9);">
-        <div class="d-flex align-items-start flex-column py-3 px-4">
-            <div class="mb-auto"></div>
-            <div>
-                <h5 class="mt-0 mb-1 font-weight-normal">ALABI: Active Learning for Accelerated Bayesian Inference</h5>
-                <p class="mt-0 mb-0 small"><span class="text-body"><strong>Jessica Birky</strong>, </span><span class="text-body">Rory K. Barnes</span></p>
-                <p class="mt-0 mb-0 small"><i></i> 2026  <span data-semantic-scholar-id=""></span></p>
-                <p class="mt-0 mb-0 small text-muted"></p>
-
-                <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
-                    
-                    
-                    <a target="_blank" href="https://arxiv.org/abs/2603.18259">[arXiv]</a>
-                    
-                    
-                </p>
-            </div>
-        </div>
-    </div>
-
-</div>
-</div>
-
-    
-        
-
-<div class="pub-item" data-author-role="first">
-<div class="d-none d-md-block">
-    <div class="row no-gutters border-bottom border-gray">
-        <div class="col-md-3 col-xl-2 mb-md-0 p-md-3"><img data-src="/assets/images/covers/2025apj-992-133b.png" alt="Prospects of Constraining Equilibrium Tides in Low-mass Binary Stars" class="lazy w-100 rounded-sm" src="/assets/images/empty_300x200.png"></div>
-        <div class="col-md-9 col-xl-10 p-3 pl-md-0">
-            <h5 class="mt-0 mb-1 font-weight-normal">Prospects of Constraining Equilibrium Tides in Low-mass Binary Stars</h5>
-            <p class="mt-0 mb-0 small"><span class="text-body"><strong>Jessica Birky</strong>, </span><a class="text-body" target="_blank" href="https://depts.washington.edu/astron/profile/barnes-rory/">Rory Barnes</a>, <a class="text-body" target="_blank" href="https://jradavenport.github.io/">James R. A. Davenport</a></p>
-            <p class="mt-0 mb-0 small"><i>ApJ, 992, 133</i> 2025  <span data-semantic-scholar-id=""></span></p>
-            <p class="mt-0 mb-0 small text-muted"></p>
-
-            <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
-                
-                
-                <a target="_blank" href="https://doi.org/10.3847/1538-4357/adf4cf">[Paper]</a>
-                
-                
-                
-                <a target="_blank" href="https://arxiv.org/abs/2507.12639">[arXiv]</a>
-                
-                
-                
-                <a target="_blank" href="https://ui.adsabs.harvard.edu/abs/2025ApJ...992..133B">[ADS]</a>
-                
-                
-            </p>
-
-        </div>
-    </div>
-</div>
-
-<div class="row no-gutters d-md-none border-bottom border-gray   lazy" data-src="/assets/images/covers/2025apj-992-133b.png">
-    <div class="w-100  " style="background-color: rgba(255,255,255,0.9);">
-        <div class="d-flex align-items-start flex-column py-3 px-4">
-            <div class="mb-auto"></div>
-            <div>
-                <h5 class="mt-0 mb-1 font-weight-normal">Prospects of Constraining Equilibrium Tides in Low-mass Binary Stars</h5>
-                <p class="mt-0 mb-0 small"><span class="text-body"><strong>Jessica Birky</strong>, </span><a class="text-body" target="_blank" href="https://depts.washington.edu/astron/profile/barnes-rory/">Rory Barnes</a>, <a class="text-body" target="_blank" href="https://jradavenport.github.io/">James R. A. Davenport</a></p>
-                <p class="mt-0 mb-0 small"><i>ApJ, 992, 133</i> 2025  <span data-semantic-scholar-id=""></span></p>
-                <p class="mt-0 mb-0 small text-muted"></p>
-
-                <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
-                    
-                    
-                    <a target="_blank" href="https://doi.org/10.3847/1538-4357/adf4cf">[Paper]</a>
-                    
-                    
-                    
-                    <a target="_blank" href="https://arxiv.org/abs/2507.12639">[arXiv]</a>
-                    
-                    
-                    
-                    <a target="_blank" href="https://ui.adsabs.harvard.edu/abs/2025ApJ...992..133B">[ADS]</a>
-                    
-                    
-                </p>
-            </div>
-        </div>
-    </div>
-
-</div>
-</div>
-
-    
-        
-
-<div class="pub-item" data-author-role="first">
-<div class="d-none d-md-block">
-    <div class="row no-gutters border-bottom border-gray">
-        <div class="col-md-3 col-xl-2 mb-md-0 p-md-3"><img data-src="/assets/images/covers/mc_results_tau_-1_resize2.png" alt="Tidal Synchronization of TESS Eclipsing Binaries" class="lazy w-100 rounded-sm" src="/assets/images/empty_300x200.png"></div>
-        <div class="col-md-9 col-xl-10 p-3 pl-md-0">
-            <h5 class="mt-0 mb-1 font-weight-normal">Tidal Synchronization of TESS Eclipsing Binaries</h5>
-            <p class="mt-0 mb-0 small"><span class="text-body">Marshall Hobson-Ritz, </span><span class="text-body"><strong>Jessica Birky</strong>, </span><span class="text-body">Leah Peterson, </span><span class="text-body">Peter Gwartney, </span><span class="text-body">Rachel Wong, </span><span class="text-body">John Delker, </span><span class="text-body">Tyler Gordon, </span><span class="text-body">Samantha Gilbert, </span><a class="text-body" target="_blank" href="https://jradavenport.github.io/">James R. A. Davenport</a>, <a class="text-body" target="_blank" href="https://depts.washington.edu/astron/profile/barnes-rory/">Rory Barnes</a></p>
-            <p class="mt-0 mb-0 small"><i>ApJ, 990, 124</i> 2025  <span data-semantic-scholar-id=""></span></p>
-            <p class="mt-0 mb-0 small text-muted"></p>
-
-            <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
-                
-                
-                <a target="_blank" href="https://doi.org/10.3847/1538-4357/adf10d">[Paper]</a>
-                
-                
-                
-                <a target="_blank" href="https://arxiv.org/abs/2501.04082">[arXiv]</a>
-                
-                
-                
-                <a target="_blank" href="https://ui.adsabs.harvard.edu/abs/2025ApJ...990..124H">[ADS]</a>
-                
-                
-            </p>
-
-        </div>
-    </div>
-</div>
-
-<div class="row no-gutters d-md-none border-bottom border-gray   lazy" data-src="/assets/images/covers/mc_results_tau_-1_resize2.png">
-    <div class="w-100  " style="background-color: rgba(255,255,255,0.9);">
-        <div class="d-flex align-items-start flex-column py-3 px-4">
-            <div class="mb-auto"></div>
-            <div>
-                <h5 class="mt-0 mb-1 font-weight-normal">Tidal Synchronization of TESS Eclipsing Binaries</h5>
-                <p class="mt-0 mb-0 small"><span class="text-body">Marshall Hobson-Ritz, </span><span class="text-body"><strong>Jessica Birky</strong>, </span><span class="text-body">Leah Peterson, </span><span class="text-body">Peter Gwartney, </span><span class="text-body">Rachel Wong, </span><span class="text-body">John Delker, </span><span class="text-body">Tyler Gordon, </span><span class="text-body">Samantha Gilbert, </span><a class="text-body" target="_blank" href="https://jradavenport.github.io/">James R. A. Davenport</a>, <a class="text-body" target="_blank" href="https://depts.washington.edu/astron/profile/barnes-rory/">Rory Barnes</a></p>
-                <p class="mt-0 mb-0 small"><i>ApJ, 990, 124</i> 2025  <span data-semantic-scholar-id=""></span></p>
-                <p class="mt-0 mb-0 small text-muted"></p>
-
-                <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
-                    
-                    
-                    <a target="_blank" href="https://doi.org/10.3847/1538-4357/adf10d">[Paper]</a>
-                    
-                    
-                    
-                    <a target="_blank" href="https://arxiv.org/abs/2501.04082">[arXiv]</a>
-                    
-                    
-                    
-                    <a target="_blank" href="https://ui.adsabs.harvard.edu/abs/2025ApJ...990..124H">[ADS]</a>
-                    
-                    
-                </p>
-            </div>
-        </div>
-    </div>
-
-</div>
-</div>
-
-    
-        
-
-<div class="pub-item" data-author-role="first">
-<div class="d-none d-md-block">
-    <div class="row no-gutters border-bottom border-gray">
-        <div class="col-md-3 col-xl-2 mb-md-0 p-md-3"><img data-src="/assets/images/covers/demo_derivatives_teff1.png" alt="Temperatures and Metallicities of M Dwarfs in the APOGEE Survey" class="lazy w-100 rounded-sm" src="/assets/images/empty_300x200.png"></div>
-        <div class="col-md-9 col-xl-10 p-3 pl-md-0">
-            <h5 class="mt-0 mb-1 font-weight-normal">Temperatures and Metallicities of M Dwarfs in the APOGEE Survey</h5>
-            <p class="mt-0 mb-0 small"><span class="text-body"><strong>Jessica Birky</strong>, </span><a class="text-body" target="_blank" href="https://cosmo.nyu.edu/hogg/">David W. Hogg</a>, <a class="text-body" target="_blank" href="https://astro.unc.edu/~amann/">Andrew W. Mann</a>, <a class="text-body" target="_blank" href="http://pono.ucsd.edu/~adam/wordpress/">Adam Burgasser</a></p>
-            <p class="mt-0 mb-0 small"><i>ApJ, 892, 31</i> 2020  <span data-semantic-scholar-id=""></span></p>
-            <p class="mt-0 mb-0 small text-muted"></p>
-
-            <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
-                
-                
-                <a target="_blank" href="https://doi.org/10.3847/1538-4357/ab7004">[Paper]</a>
-                
-                
-                
-                <a target="_blank" href="https://arxiv.org/abs/2001.04962">[arXiv]</a>
-                
-                
-                
-                <a target="_blank" href="https://ui.adsabs.harvard.edu/abs/2020ApJ...892...31B">[ADS]</a>
-                
-                
-                
-                <a target="_blank" href="https://github.com/jbirky/Mdwarf_project">[Code]</a>
-                
-                
-            </p>
-
-        </div>
-    </div>
-</div>
-
-<div class="row no-gutters d-md-none border-bottom border-gray   lazy" data-src="/assets/images/covers/demo_derivatives_teff1.png">
-    <div class="w-100  " style="background-color: rgba(255,255,255,0.9);">
-        <div class="d-flex align-items-start flex-column py-3 px-4">
-            <div class="mb-auto"></div>
-            <div>
-                <h5 class="mt-0 mb-1 font-weight-normal">Temperatures and Metallicities of M Dwarfs in the APOGEE Survey</h5>
-                <p class="mt-0 mb-0 small"><span class="text-body"><strong>Jessica Birky</strong>, </span><a class="text-body" target="_blank" href="https://cosmo.nyu.edu/hogg/">David W. Hogg</a>, <a class="text-body" target="_blank" href="https://astro.unc.edu/~amann/">Andrew W. Mann</a>, <a class="text-body" target="_blank" href="http://pono.ucsd.edu/~adam/wordpress/">Adam Burgasser</a></p>
-                <p class="mt-0 mb-0 small"><i>ApJ, 892, 31</i> 2020  <span data-semantic-scholar-id=""></span></p>
-                <p class="mt-0 mb-0 small text-muted"></p>
-
-                <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
-                    
-                    
-                    <a target="_blank" href="https://doi.org/10.3847/1538-4357/ab7004">[Paper]</a>
-                    
-                    
-                    
-                    <a target="_blank" href="https://arxiv.org/abs/2001.04962">[arXiv]</a>
-                    
-                    
-                    
-                    <a target="_blank" href="https://ui.adsabs.harvard.edu/abs/2020ApJ...892...31B">[ADS]</a>
-                    
-                    
-                    
-                    <a target="_blank" href="https://github.com/jbirky/Mdwarf_project">[Code]</a>
-                    
-                    
-                </p>
-            </div>
-        </div>
-    </div>
-
-</div>
-</div>
-
-    
-    <h6 class="d-block p-3 mt-0 text-right">
-        <a href="/publications">All publications <i class="fas fa-angle-double-right"></i></a>
-    </h6>
-</div>
-
-        
-    </div>
-</div>
-
-    </div>
-    <footer class="footer border-top py-2 mt-5 bg-white small">
-    <div class="container-lg">
-        <div class="row my-3">
-            <div class="col-6">
-                <div class="text-muted">
-                    <i>Last updated: Nov 2026</i>
-                </div>
-            </div>
-            <div class="col-6">
-                <div class="text-right text-muted">
-                    <a href="https://github.com/luost26/academic-homepage" target="_blank"><i class="fas fa-pencil-ruler"></i> academic-homepage</a>
-                </div>
-            </div>
-        </div>
-    </div>
-</footer>
-
-
-    <!-- Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery.lazy/1.7.9/jquery.lazy.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/js/bootstrap.min.js" integrity="sha512-XKa9Hemdy1Ui3KSGgJdgMyYlUg1gM+QhL6cnlyTe2qzMCYm4nAZ1PsVerQzTTXzonUR+dmswHqgJPuwCq1MaAg==" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/github-buttons/2.14.2/buttons.min.js" integrity="sha512-OYwZx04hKFeFNYrWxIyo3atgGpb+cxU0ENWBZs72X7T9U+NoHPM1ftUn/Mfw7dRDXrqWA6M1wBg6z6fGE32aeA==" crossorigin="anonymous"></script>
-    <script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
-    <script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            renderMathInElement(document.body, {
-              delimiters: [
-                  {left: '$$', right: '$$', display: true},
-                  {left: '$', right: '$', display: false}
-              ],
-              throwOnError : false
-            });
-        });
-    </script>
-    <script src="/assets/js/common.js"></script>
-    <script src="/assets/js/bubble_visual_hash.js"></script>
-    <script src="/assets/js/semantic_scholar_citation_count.js"></script>
 </body>
 </html>

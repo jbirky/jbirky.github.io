@@ -1,0 +1,17 @@
+# Talks shown on the talks tab of the homepage, in this order.
+#
+# Each item is a folder in the presentations repo. Title, date and slide count are read
+# from that folder's presentation.json; set title, event or date here to override them.
+#
+#   - folder: thesis
+#     title: "PhD thesis defense"       (optional)
+#     event: "University of Washington" (optional)
+#     date: 2026-05-20                  (optional)
+
+repo: jbirky/presentations
+branch: main
+pages: https://birky.net/presentations/
+
+items:
+  - folder: astro_seminar_9_22
+  - folder: thesis

@@ -1,39 +1,431 @@
 ---
-layout: default
-title : Homepage
-navbar_title: Home
+layout: null
+title: Jess Birky
 ---
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jess Birky</title>
+<meta name="description" content="Jess Birky: postdoctoral researcher in computational astrophysics and data science at the University of Oklahoma. Research, publications, open source software and CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  quiet, technical, confident: a lab instrument more than a brochure
+   IDEA   an instrument front panel: one fixed screen, labelled switches (tabs) select the readout
+   PICTURE on the first tab, the bio beside a ruled column of selected papers, each tagged by theme
+   COLOUR matte black ground, white ink, one solid red field (the rail) and red for the active state only
+   TYPE   JetBrains Mono throughout; weight 800 for names, 300 for long text; vertical text on rail and side
+   LAYOUT rail | tabs over panel | vertical section label; under 820px the rail becomes a top strip */
+:root{color-scheme:dark;--spot:#121212;--bg:#1d1d1d;--panel:#262626;--ink:#efede8;--dim:#929089;--rule:#363635;--red:#c4433c;--on-red:#fff}
+:root[data-theme=light]{color-scheme:light;--bg:#f2f1ed;--panel:#e8e6e1;--ink:#151515;--dim:#66645f;--rule:#d3d1cb;--red:#205e93}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;overflow:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
+a:hover{color:var(--red);border-color:var(--red)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-columns:72px minmax(0,1fr) 92px;grid-template-rows:60px minmax(0,1fr) 46px;grid-template-areas:"rail top top" "rail main side" "rail foot side"}
+.rail{grid-area:rail;background:var(--red);color:var(--on-red);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:22px 0}
+.rail .nm{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.rail .af{writing-mode:vertical-rl;transform:rotate(180deg);font-size:16px;font-weight:500;opacity:.9;white-space:nowrap}
+.rail .dot{width:14px;height:14px;border-radius:50%;background:var(--on-red)}
+.top{grid-area:top;display:flex;align-items:stretch;justify-content:space-between;border-bottom:1px solid var(--rule)}
+.tabs{display:flex}
+.tab{font:inherit;font-size:14px;color:var(--dim);background:none;border:0;border-right:1px solid var(--rule);padding:0 22px;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px}
+.tab kbd{font:inherit;font-size:12px;color:var(--dim);opacity:.7}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{background:var(--red);color:var(--on-red)}
+.tab[aria-selected=true] kbd{color:var(--on-red)}
+.links{display:flex;align-items:center;gap:18px;padding:0 24px;font-size:13px;color:var(--dim)}
+.links a{border:0}
+.mode{font:inherit;font-size:13px;color:var(--dim);background:none;border:0;border-left:1px solid var(--rule);padding:0 20px;min-width:44px;cursor:pointer;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.mode:hover{color:var(--ink)}
+.mode i{width:14px;height:14px;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.tr{display:flex;align-items:stretch}
+main{grid-area:main;position:relative;overflow:hidden}
+.panel{position:absolute;inset:0;padding:clamp(20px,3.2vh,36px) clamp(20px,3vw,44px);display:grid;gap:clamp(14px,2.4vh,28px)}
+.panel[hidden]{display:none}
+.panel.on{animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.side{grid-area:side;border-left:1px solid var(--rule);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0}
+.side .lbl{writing-mode:vertical-rl;font-weight:800;font-size:clamp(34px,7.4vh,64px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.side .pg{writing-mode:vertical-rl;font-size:12px;color:var(--dim);white-space:nowrap}
+.foot{grid-area:foot;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(20px,3vw,44px);font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden}
+h1{font-size:clamp(34px,6.4vh,52px);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:0}
+h2{font-size:clamp(18px,2.6vh,22px);line-height:1.2;letter-spacing:-.02em;font-weight:700;margin:0}
+p{margin:0}
+.dim{color:var(--dim)}
+.red{color:var(--red)}
+.lt{font-weight:300}
+/* about */
+#p-about{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,4vw,64px)}
+.intro{display:flex;flex-direction:column;gap:clamp(10px,1.8vh,18px);align-self:center}
+.intro .role{font-size:17px;color:var(--red);font-weight:500}
+.intro p.lt{max-width:60ch;font-size:17px}
+.intro .cvl{align-self:start;font-size:16px;color:var(--red);border:0}
+.intro .cvl:hover{color:var(--ink)}
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.kw span{border:1px solid var(--rule);padding:3px 10px;font-size:14px;color:var(--dim)}
+.feat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(12px,1.6vw,22px);border-left:1px solid var(--rule);padding-left:clamp(14px,2vw,28px);align-self:center}
+.feat .v{writing-mode:vertical-rl;transform:rotate(180deg);font-size:16px;font-weight:500;color:var(--red);white-space:nowrap;align-self:start}
+.fl{list-style:none;margin:0;padding:0}
+.fl li{padding:clamp(6px,1.3vh,12px) 0;border-top:1px solid var(--rule)}
+.fl li:first-child{border-top:0;padding-top:0}
+.fl .th{font-size:13px;color:var(--red)}
+.fl .t{font-weight:500;font-size:15px;line-height:1.35;margin:0 0 3px}
+.fl .t a{border:0}
+.fl .m{font-size:13px;color:var(--dim)}
+.feat{row-gap:0}
+.feat .all{grid-column:2;justify-self:start;font-size:16px;font-weight:500;color:var(--red);border:0;padding:10px 0;border-top:1px solid var(--rule);width:100%}
+.feat .all:hover{color:var(--ink)}
+svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
+/* publications */
+#p-publications{grid-template-rows:auto minmax(0,1fr)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.seg{display:flex;border:1px solid var(--rule)}
+.seg button{font:inherit;font-size:13px;background:none;color:var(--dim);border:0;border-right:1px solid var(--rule);padding:0 14px;min-height:36px;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pubs{list-style:none;margin:0;padding:0 12px 0 0;display:grid;align-content:start;overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:var(--red) var(--panel)}
+.pubs::-webkit-scrollbar{width:8px}
+.pubs::-webkit-scrollbar-track{background:var(--panel)}
+.pubs::-webkit-scrollbar-thumb{background:var(--red)}
+.pubs li{display:grid;grid-template-columns:4.5em minmax(0,1fr) minmax(0,15em);gap:16px;padding:clamp(10px,2.4vh,22px) 0;border-top:1px solid var(--rule)}
+.pubs .yr{color:var(--red);font-weight:700}
+.pubs .t{font-weight:500}
+.pubs .t a{border:0}
+.pubs .au{color:var(--dim);font-size:13px;font-weight:300;margin-top:2px}
+.pubs .j{font-size:13px;text-align:right;color:var(--dim)}
+.pubs .j a{color:var(--ink)}
+.empty{color:var(--dim);padding:20px 0;border-top:1px solid var(--rule)}
+/* software */
+#p-software{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,44px)}
+#p-software>.lede{grid-column:1/-1}
+.sw{border-top:1px solid var(--rule);padding-top:clamp(10px,1.8vh,16px);display:flex;flex-direction:column;gap:6px}
+.sw h2{font-size:clamp(18px,2.8vh,24px)}
+.sw .k{font-size:12px;color:var(--red)}
+.sw p{font-weight:300;font-size:14px;flex:1}
+.sw .go{display:flex;gap:16px;font-size:13px}
+.lede{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+/* talks */
+#p-talks{grid-template-rows:auto minmax(0,1fr)}
+.talks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(16px,2.4vw,32px);align-content:start;overflow-y:auto;min-height:0;padding-right:12px;scrollbar-width:thin;scrollbar-color:var(--red) var(--panel)}
+.talks::-webkit-scrollbar{width:8px}
+.talks::-webkit-scrollbar-track{background:var(--panel)}
+.talks::-webkit-scrollbar-thumb{background:var(--red)}
+.tk{display:flex;flex-direction:column;gap:6px;border:0}
+.tk .shot{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--panel);border:1px solid var(--rule);margin-bottom:6px}
+.tk .shot iframe{position:absolute;top:0;left:0;width:960px;height:540px;border:0;transform-origin:0 0;pointer-events:none}
+.tk:hover .shot{border-color:var(--red)}
+.tk h2{font-size:18px}
+.tk .m{font-size:12px;color:var(--dim)}
+/* cv */
+#p-cv{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:clamp(24px,3.5vw,52px)}
+#p-cv>.lede{grid-column:1/-1}
+.tl{display:grid;gap:clamp(8px,2vh,18px);align-content:start}
+.tl .row{display:grid;grid-template-columns:190px minmax(0,1fr);gap:14px;align-items:center}
+.tl .nm{font-size:13px}
+.tl .nm b{font-weight:500;display:block}
+.tl .nm span{color:var(--dim);font-weight:300}
+.track{position:relative;height:18px;background:var(--panel)}
+.track i{position:absolute;top:0;bottom:0;background:var(--ink)}
+.track i.now{background:var(--red)}
+.axis{position:relative;height:16px;margin-left:204px;font-size:12px;color:var(--dim)}
+.axis span{position:absolute;transform:translateX(-50%)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:clamp(10px,2vh,22px)}
+.figs b{display:block;font-size:clamp(28px,5vh,42px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.figs span{font-size:12px;color:var(--dim)}
+.figs{margin-bottom:6px}
+.src{font-size:12px;color:var(--dim);margin-bottom:clamp(10px,2vh,22px)}
+.src a{color:var(--dim)}
+.aw{list-style:none;margin:0;padding:0;font-size:13px}
+.aw li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--rule)}
+.aw li span:last-child{color:var(--dim);white-space:nowrap}
+@media(max-height:700px){.sw p{font-size:13px}.fl .au{display:none}}
+@media(max-width:820px){
+ .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) 40px;grid-template-areas:"rail" "top" "main" "foot"}
+ .rail{flex-direction:row;padding:12px 16px}
+ .rail .nm,.rail .af{writing-mode:horizontal-tb;transform:none}
+ .rail .nm{font-size:22px}
+ .side,.links,.rail .af{display:none}
+ .tabs{overflow-x:auto;flex:1}
+ .mode span{display:none}.mode{padding:0 15px}
+ .tab{padding:0 14px;flex:none}.tab kbd{display:none}
+ main{overflow-y:auto}
+ .panel{position:static;min-height:100%}
+ #p-about,#p-software,#p-talks,#p-cv{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+ .feat{border-left:0;padding-left:0}
+ .pubs li{grid-template-columns:minmax(0,1fr)}.pubs .j{text-align:left}
+ .foot{padding:0 16px}.foot .hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){.panel.on{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="nm">Jess Birky</div>
+    <div class="af">Astrophysicist · Data Scientist</div>
+    <div class="dot" aria-hidden="true"></div>
+  </aside>
 
-<div class="row">
-    <div class="col-lg-3 col-md-4">
-        {% include widgets/profile_card_mini.html %}
+  <header class="top">
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" id="t-about" aria-controls="p-about">about <kbd>1</kbd></button>
+      <button class="tab" role="tab" id="t-publications" aria-controls="p-publications">papers <kbd>2</kbd></button>
+      <button class="tab" role="tab" id="t-software" aria-controls="p-software">software <kbd>3</kbd></button>
+      <button class="tab" role="tab" id="t-talks" aria-controls="p-talks">talks <kbd>4</kbd></button>
+      <button class="tab" role="tab" id="t-cv" aria-controls="p-cv">cv <kbd>5</kbd></button>
+    </nav>
+    <div class="tr">
+    <div class="links">
+      <a href="https://github.com/jbirky">github</a>
+      <a href="https://ui.adsabs.harvard.edu/search/q=author%3A%22Birky%2C%20Jessica%22&amp;sort=date%20desc">ads</a>
+      <a href="https://scholar.google.com/citations?user=rq4yu_UAAAAJ&amp;hl=en">scholar</a>
+      <a href="https://orcid.org/0000-0002-7961-6881">orcid</a>
     </div>
-    <div class="col-lg-9 col-md-8">
-
-        {% include widgets/profile_card_bio_only.html %}
-
-        <!-- Debugging widgets -->
-        {% include widgets/debug_repo_name.html %}
-        {% include widgets/debug_url.html %}
-
-        {% if site.data.display.homepage.show_experience %}
-            {% include widgets/experience_card.html %}
-        {% endif %}
-
-        {% if site.data.display.homepage.show_news %}
-        {% assign count_news = site.news | size %}
-        {% if count_news > 0 %}
-        {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
-        {% endif %}
-        {% endif %}
-
-        {% if site.data.display.homepage.show_selected_publications %}
-        {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
-        {%
-        include widgets/publication_card.html
-        publications=pubs
-        title='<i class="fas fa-star"></i> Selected Publications'
-        %}
-        {% endif %}
+    <button class="mode" id="mode" type="button" aria-label="Switch colour mode"><i aria-hidden="true"></i><span>light</span></button>
     </div>
+  </header>
+
+  <main>
+    <section class="panel" role="tabpanel" id="p-about" aria-labelledby="t-about">
+      <div class="intro">
+        <h1>Jess Birky</h1>
+        <div class="role">Postdoctoral researcher · University of Oklahoma</div>
+        <p class="lt">Computational astrophysics, data science and open source code. I look for new ways to use large surveys, probabilistic inference and machine learning to measure the fundamental properties of stars.</p>
+        <p class="lt dim">I also build <a href="https://parallax-presentations.com/">Parallax</a>, open-source software for data-driven, interactive slides for research and teaching.</p>
+        <a class="cvl" href="{{ '/assets/jbirky_cv.pdf' | relative_url }}">&gt;&gt; download cv (pdf)</a>
+        <div class="kw"><span>stellar variability</span><span>dynamics</span><span>bayesian inference</span><span>data visualization</span></div>
+      </div>
+      <div class="feat"><span class="v">selected papers</span><ol class="fl" id="feat"></ol><a class="all" href="#publications">&gt;&gt; see all papers</a></div>
+    </section>
+
+    <section class="panel" role="tabpanel" id="p-publications" aria-labelledby="t-publications" hidden>
+      <div class="bar">
+        <div class="seg" id="yrs" aria-label="Years"></div>
+        <div class="seg" id="who" aria-label="Authorship">
+          <button data-w="all" aria-pressed="true">all</button>
+          <button data-w="first" aria-pressed="false">first author</button>
+        </div>
+      </div>
+      <ol class="pubs" id="pubs"></ol>
+    </section>
+
+    <section class="panel" role="tabpanel" id="p-software" aria-labelledby="t-software" hidden>
+      <div class="lede"><h1>Software</h1><a href="https://github.com/jbirky" class="dim">github.com/jbirky</a></div>
+      <div id="sw" style="display:contents"></div>
+    </section>
+
+    <section class="panel" role="tabpanel" id="p-talks" aria-labelledby="t-talks" hidden>
+      <div class="lede"><h1>Talks</h1><span class="dim">slides made with <a href="https://github.com/jbirky/parallax-presentations">parallax</a> · <a href="https://github.com/{{ site.data.talks.repo }}">source ↗</a></span></div>
+      <div class="talks" id="talks"></div>
+    </section>
+
+    <section class="panel" role="tabpanel" id="p-cv" aria-labelledby="t-cv" hidden>
+      <div class="lede"><h1>Curriculum vitae</h1><a href="{{ '/assets/jbirky_cv.pdf' | relative_url }}">full cv (pdf) ↗</a></div>
+      <div>
+        <div class="tl" id="tl"></div>
+        <div class="axis" id="axis"></div>
+      </div>
+      <div>
+        <div class="figs"><div><b id="s-h">7</b><span>h-index</span></div><div><b id="s-c">269</b><span>citations</span></div><div><b id="s-f">120</b><span>as first author</span></div></div>
+        <div class="src" id="s-src">Google Scholar · Dec 2026</div>
+        <ul class="aw">
+          <li><span>Wallerstein Dissertation Fellowship</span><span>2025</span></li>
+          <li><span>Washington Space Grant Fellowship</span><span>2024</span></li>
+          <li><span>UW Astronomy Excellence in Teaching</span><span>2024</span></li>
+          <li><span>NSF Graduate Research Fellowship</span><span>2019–24</span></li>
+          <li><span>Max Planck Institute Fellowship</span><span>2017</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <aside class="side" aria-hidden="true">
+    <div class="lbl" id="lbl">about</div>
+    <div class="pg" id="pg">1 / 5</div>
+  </aside>
+
+  <footer class="foot">
+    <span><a href="mailto:jess@birky.net">jess@birky.net</a></span>
+    <span class="hint">← → or 1–5 to switch · L for light/dark</span>
+    <span>updated {{ site.time | date: "%b %Y" }}</span>
+  </footer>
 </div>
+
+<script type="application/json" id="site-data">
+{
+"pubs":[{% assign pubs = site.publications | sort: "date" | reverse %}{% for p in pubs %}
+ {"slug":{{ p.slug | jsonify }},"t":{{ p.title | jsonify }},"a":{{ p.authors | jsonify }},"j":{{ p.pub | jsonify }},"y":{{ p.date | date: "%Y" | jsonify }},"u":{{ p.links.arXiv | default: p.links.Paper | jsonify }},"f":{{ p.first_author | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+],
+"sw":[{% for x in site.data.projects.items %}
+ {"n":{{ x.name | jsonify }},"c":{{ x.category | jsonify }},"tag":{{ x.tags | first | jsonify }},"d":{{ x.description | markdownify | strip_html | strip | jsonify }},"repo":{{ x.repo | jsonify }},"docs":{{ x.docs | jsonify }},"demo":{{ x.demo | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+],
+"featured":{{ site.data.featured | jsonify }},
+"talks":{{ site.data.talks | jsonify }}
+}
+</script>
+<script>{% raw %}
+{
+const $=s=>document.querySelector(s);
+
+/* ---------- data ---------- */
+const DATA=JSON.parse(document.getElementById('site-data').textContent);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SELF=/Birky/;
+/* author list: first three, plus Birky if further down, then et al. */
+const fmtAu=a=>{
+  a=Array.isArray(a)?a:[];
+  const si=a.findIndex(n=>SELF.test(n));
+  let out=a.slice(0,3);
+  if(si>=3)out=out.concat(['…',a[si]]);
+  const more=a.length>Math.max(3,si+1);
+  return out.map(n=>SELF.test(n)?`<b class="red">${esc(n)}</b>`:esc(n)).join(', ')+(more?', et al.':'');
+};
+const journal=p=>{
+  let j=String(p.j||'').replace(/^arXiv e-prints,\s*/,'');
+  if(!j&&p.u)j=String(p.u).replace(/^.*arxiv\.org\/abs\//,'arXiv:');
+  return j;
+};
+const PUBS=(DATA.pubs||[]).map(p=>({...p,y:+p.y,f:p.f===true,j:journal(p)}));
+const YEARS=[...new Set(PUBS.map(p=>p.y))].sort((a,b)=>b-a);
+const GROUPS=[['all years',()=>true],...YEARS.map(y=>[String(y),p=>p.y===y])];
+const SW=(DATA.sw||[]).map(x=>({
+  n:x.n,
+  k:(x.c==='research'?'research':'tool')+(x.tag?' · '+String(x.tag).toLowerCase():''),
+  d:x.d,
+  r:x.repo?'https://github.com/'+x.repo:'',
+  docs:x.docs,demo:x.demo
+}));
+const TL=[
+ {b:'BS Physics',s:'UC San Diego',from:2015,to:2019},
+ {b:'Research intern',s:'MPIA Heidelberg',seg:[[2017.45,2017.7],[2018.45,2018.7]]},
+ {b:'MS Astronomy',s:'Univ. of Washington',from:2019.6,to:2021.5},
+ {b:'PhD Astronomy',s:'Univ. of Washington',from:2021.5,to:2026.5},
+ {b:'Postdoctoral researcher',s:'Univ. of Oklahoma',from:2026.5,to:2027,now:1}
+];
+
+/* ---------- render lists ---------- */
+$('#sw').innerHTML=SW.map(s=>`<div class="sw"><span class="k">${esc(s.k)}</span><h2>${esc(s.n)}</h2><p>${esc(s.d)}</p><div class="go">${s.r?`<a href="${esc(s.r)}">repo ↗</a>`:''}${s.docs?`<a href="${esc(s.docs)}">docs ↗</a>`:''}${s.demo?`<a href="${esc(s.demo)}">site ↗</a>`:''}</div></div>`).join('');
+
+const Y0=2015,Y1=2027,pct=y=>((y-Y0)/(Y1-Y0)*100).toFixed(2)+'%';
+$('#tl').innerHTML=TL.slice().reverse().map(r=>{
+  const segs=r.seg||[[r.from,r.to]];
+  return `<div class="row"><div class="nm"><b>${r.b}</b><span>${r.s}</span></div><div class="track">${segs.map(([a,b])=>`<i class="${r.now?'now':''}" style="left:${pct(a)};width:calc(${pct(b)} - ${pct(a)})"></i>`).join('')}</div></div>`;
+}).join('');
+$('#axis').innerHTML=[2015,2017,2019,2021,2023,2025,2027].map(y=>`<span style="left:${pct(y)}">${y}</span>`).join('');
+
+let grp=0,who='all';
+const yrs=$('#yrs');
+yrs.innerHTML=GROUPS.map((g,i)=>`<button data-g="${i}" aria-pressed="${i===0}">${esc(g[0])}</button>`).join('');
+function renderPubs(){
+  const list=PUBS.filter(GROUPS[grp][1]).filter(p=>who==='all'||p.f);
+  $('#pubs').innerHTML=list.length?list.map(p=>`<li><span class="yr">${p.y}</span><div><div class="t"><a href="${esc(p.u)}">${esc(p.t)}</a></div><div class="au">${fmtAu(p.a)}</div></div><div class="j">${esc(p.j)}</div></li>`).join(''):'<li class="empty">No first-author papers in this year.</li>';
+  $('#pubs').scrollTop=0;
+  yrs.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===grp));
+  $('#who').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===who));
+}
+yrs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){grp=+b.dataset.g;renderPubs()}});
+$('#who').addEventListener('click',e=>{const b=e.target.closest('button');if(b){who=b.dataset.w;renderPubs()}});
+renderPubs();
+
+/* ---------- citation stats from stats.json (written by scripts/update_stats.py) ---------- */
+fetch('/stats.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{
+  const n=v=>Number.isFinite(+v)&&v!==null&&v!==''?(+v).toLocaleString('en-US'):null;
+  [['#s-h',d.h_index],['#s-c',d.citations],['#s-f',d.first_author_citations]].forEach(([id,v])=>{const t=n(v);if(t)$(id).textContent=t});
+  const [y,m,day]=String(d.updated||'').split('-').map(Number);
+  const when=y?new Date(y,(m||1)-1,day||1).toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'}):'';
+  const el=$('#s-src');el.textContent='';
+  const a=document.createElement(d.url?'a':'span');
+  if(d.url)a.href=String(d.url);
+  a.textContent=String(d.source||'citations');
+  el.append(a,when?' · updated '+when:'');
+}).catch(()=>{});
+
+/* selected papers: _data/featured.yml, each entry either `paper: <publication file name>` or its own title/authors/pub/year/url */
+$('#feat').innerHTML=(DATA.featured||[]).map(f=>{
+  const p=f.paper?PUBS.find(q=>q.slug===f.paper):{t:f.title,a:f.authors,j:f.pub,y:f.year,u:f.url};
+  if(!p||!p.t)return '';
+  return `<li><div class="t"><a href="${esc(p.u)}">${esc(p.t)}</a></div><div class="m"><span class="th">${esc(f.theme)}</span> · <span class="au">${fmtAu(p.a)} · </span>${esc(p.j)}, ${esc(p.y)}</div></li>`;
+}).join('');
+
+/* ---------- talks: folders from _data/talks.yml, details from each presentation.json ---------- */
+const talkRO=new ResizeObserver(es=>es.forEach(e=>{const f=e.target.querySelector('iframe');if(f)f.style.transform=`scale(${e.target.clientWidth/960})`}));
+const pretty=n=>String(n).replace(/[_-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+let talksLoaded=false;
+function loadTalks(){
+  if(talksLoaded)return;talksLoaded=true;
+  const T=DATA.talks||{},box=$('#talks'),items=T.items||[];
+  if(!items.length){box.innerHTML='<p class="dim">No talks yet.</p>';return}
+  box.innerHTML='<p class="dim">Loading talks…</p>';
+  Promise.all(items.map(it=>fetch(`https://raw.githubusercontent.com/${T.repo}/${T.branch||'main'}/${it.folder}/presentation.json`)
+    .then(r=>r.ok?r.json():{}).catch(()=>({}))
+    .then(j=>{
+      const d=it.date?new Date(String(it.date).slice(0,10)+'T00:00'):(j.createdAt?new Date(j.createdAt):null);
+      return{folder:it.folder,title:it.title||(j.title&&j.title!==it.folder?j.title:pretty(it.folder)),event:it.event||'',
+        date:d&&!isNaN(d)?d.toLocaleDateString('en-US',{month:'short',year:'numeric'}):'',n:Array.isArray(j.slides)?j.slides.length:0};
+    })))
+  .then(ts=>{
+    box.innerHTML=ts.map(t=>{
+      const u=T.pages+t.folder+'/presentation.html';
+      const meta=[t.event,t.date,t.n?t.n+' slides':''].filter(Boolean).map(esc).join(' · ');
+      return `<a class="tk" href="${esc(u)}"><div class="shot"><iframe src="${esc(u)}" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div><h2>${esc(t.title)}</h2><div class="m">${meta}</div></a>`;
+    }).join('');
+    box.querySelectorAll('.shot').forEach(el=>talkRO.observe(el));
+  });
+}
+
+/* ---------- tabs ---------- */
+const IDS=['about','publications','software','talks','cv'];
+const tabs=IDS.map(id=>$('#t-'+id));
+function show(id,focus){
+  if(!IDS.includes(id))id='about';
+  IDS.forEach((k,i)=>{
+    const on=k===id,p=$('#p-'+k);
+    tabs[i].setAttribute('aria-selected',on);tabs[i].tabIndex=on?0:-1;
+    p.hidden=!on;p.classList.toggle('on',on);
+  });
+  const i=IDS.indexOf(id);
+  $('#lbl').textContent=id==='publications'?'papers':id;
+  $('#pg').textContent=(i+1)+' / '+IDS.length;
+  if(focus)tabs[i].focus();
+  if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);
+  if(id==='talks')loadTalks();
+}
+tabs.forEach((t,i)=>t.addEventListener('click',()=>show(IDS[i])));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  const cur=IDS.indexOf(location.hash.slice(1)||'about');
+  if(e.key>='1'&&e.key<=String(IDS.length)){show(IDS[+e.key-1]);return}
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+    const n=(cur+(e.key==='ArrowRight'?1:-1)+IDS.length)%IDS.length;
+    show(IDS[n],document.activeElement.getAttribute('role')==='tab');e.preventDefault();
+  }
+});
+
+
+/* ---------- colour mode ---------- */
+const root=document.documentElement,mb=$('#mode');
+const cur=()=>root.dataset.theme==='light'?'light':'dark';
+function setMode(m,save){
+  root.dataset.theme=m;
+  mb.querySelector('span').textContent=m==='light'?'dark':'light';
+  mb.setAttribute('aria-label','Switch to '+(m==='light'?'dark':'light')+' mode');
+  if(save)try{localStorage.setItem('jb-mode',m)}catch(e){}
+}
+let saved=null;try{saved=localStorage.getItem('jb-mode')}catch(e){}
+setMode(saved==='light'?'light':'dark',false);
+mb.addEventListener('click',()=>setMode(cur()==='light'?'dark':'light',true));
+addEventListener('keydown',e=>{if((e.key==='l'||e.key==='L')&&!e.ctrlKey&&!e.metaKey&&!e.altKey)mb.click()});
+
+show(location.hash.slice(1)||'about');
+}
+{% endraw %}</script>
+</body>
+</html>

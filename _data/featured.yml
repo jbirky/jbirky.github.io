@@ -1,0 +1,27 @@
+# Selected papers shown on the about tab of the homepage, in this order.
+#
+# Each entry needs a `theme` (the short tag shown beside it) and either:
+#   paper:  the file name of a publication in _publications/ (without .md), or
+#   title, authors, pub, year, url: for a paper that is not in _publications/
+
+- theme: starspots
+  paper: birky2026spotgp
+
+- theme: tides
+  paper: 2025apj-992-133b
+
+- theme: tides
+  paper: 2025apj-990-124h
+
+- theme: inference
+  paper: birky2026alabi
+
+- theme: habitability
+  title: "Improved Constraints for TRAPPIST-1 XUV Luminosity Evolution"
+  authors: ["Jessica Birky", "Rory Barnes", "David P. Fleming"]
+  pub: "RNAAS, 5, 122"
+  year: 2021
+  url: https://arxiv.org/abs/2105.12562
+
+- theme: habitability
+  paper: 2025psj-6-25b
