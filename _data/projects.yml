@@ -81,3 +81,19 @@ items:
     image: /assets/images/projects/tikz_editor.png
     demo: https://birky.net/tikz_editor/
     tags: [HTML, LaTeX, TikZ]
+
+  - name: litreview
+    repo: jbirky/litreview
+    category: research
+    description: >-
+      Turns a research question into a literature review written only from NASA ADS
+      papers it has read, with every citation checked against the source.
+    tags: [Python, NASA ADS, LLMs, Literature Review]
+
+  - name: almanac
+    repo: jbirky/almanac
+    category: tools
+    description: >-
+      A self-hosted, local-first journal and to-do list that syncs across devices and
+      works offline, with LaTeX equations, linked notes and calendar events.
+    tags: [JavaScript, Notes, Local-first, Self-hosted]

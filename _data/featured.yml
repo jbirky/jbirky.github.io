@@ -17,11 +17,7 @@
   paper: birky2026alabi
 
 - theme: habitability
-  title: "Improved Constraints for TRAPPIST-1 XUV Luminosity Evolution"
-  authors: ["Jessica Birky", "Rory Barnes", "David P. Fleming"]
-  pub: "RNAAS, 5, 122"
-  year: 2021
-  url: https://arxiv.org/abs/2105.12562
+  paper: 2021rnaas-5-122b
 
-- theme: habitability
-  paper: 2025psj-6-25b
+- theme: spectroscopy
+  paper: 2020apj-892-31b

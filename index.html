@@ -84,6 +84,21 @@ p{margin:0}
 svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
 /* publications */
 #p-publications{grid-template-rows:auto minmax(0,1fr)}
+/* research: rendered from _includes/research.md */
+#p-research{grid-template-rows:auto minmax(0,1fr)}
+.prose{overflow-y:auto;min-height:0;padding-right:12px;counter-reset:sec;scrollbar-width:thin;scrollbar-color:var(--red) var(--panel)}
+.prose::-webkit-scrollbar{width:8px}
+.prose::-webkit-scrollbar-track{background:var(--panel)}
+.prose::-webkit-scrollbar-thumb{background:var(--red)}
+.prose>*{max-width:76ch}
+.prose>p:first-child{font-size:17px;font-weight:300;margin-bottom:clamp(14px,2.6vh,28px)}
+.prose h2{counter-increment:sec;border-top:1px solid var(--rule);padding-top:clamp(12px,2vh,20px);margin:clamp(14px,2.6vh,28px) 0 10px}
+.prose h2::before{content:counter(sec,decimal-leading-zero);display:block;font-size:13px;font-weight:500;color:var(--red);margin-bottom:4px}
+.prose h3{font-size:15px;margin:18px 0 6px}
+.prose p,.prose ul,.prose ol{margin:0 0 10px;font-size:15px}
+.prose ul,.prose ol{padding-left:1.4em}
+.prose img{max-width:100%;height:auto;display:block;margin:8px 0;border:1px solid var(--rule)}
+.prose code{font:inherit;color:var(--red)}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
 .seg{display:flex;border:1px solid var(--rule)}
 .seg button{font:inherit;font-size:13px;background:none;color:var(--dim);border:0;border-right:1px solid var(--rule);padding:0 14px;min-height:36px;cursor:pointer}
@@ -97,12 +112,12 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
 .pubs .yr{color:var(--red);font-weight:700}
 .pubs .t{font-weight:500}
 .pubs .t a{border:0}
-.pubs .au{color:var(--dim);font-size:13px;font-weight:300;margin-top:2px}
+.pubs .au{color:var(--dim);font-size:15px;font-weight:300;margin-top:2px}
 .pubs .j{font-size:13px;text-align:right;color:var(--dim)}
 .pubs .j a{color:var(--ink)}
 .empty{color:var(--dim);padding:20px 0;border-top:1px solid var(--rule)}
 /* software */
-#p-software{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,44px)}
+#p-software{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,44px)}
 #p-software>.lede{grid-column:1/-1}
 .sw{border-top:1px solid var(--rule);padding-top:clamp(10px,1.8vh,16px);display:flex;flex-direction:column;gap:6px}
 .sw h2{font-size:clamp(18px,2.8vh,24px)}
@@ -175,10 +190,11 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
   <header class="top">
     <nav class="tabs" role="tablist" aria-label="Sections">
       <button class="tab" role="tab" id="t-about" aria-controls="p-about">about <kbd>1</kbd></button>
-      <button class="tab" role="tab" id="t-publications" aria-controls="p-publications">papers <kbd>2</kbd></button>
-      <button class="tab" role="tab" id="t-software" aria-controls="p-software">software <kbd>3</kbd></button>
-      <button class="tab" role="tab" id="t-talks" aria-controls="p-talks">talks <kbd>4</kbd></button>
-      <button class="tab" role="tab" id="t-cv" aria-controls="p-cv">cv <kbd>5</kbd></button>
+      {% if site.show_research %}<button class="tab" role="tab" id="t-research" aria-controls="p-research">research <kbd>2</kbd></button>{% endif %}
+      <button class="tab" role="tab" id="t-publications" aria-controls="p-publications">papers <kbd>3</kbd></button>
+      <button class="tab" role="tab" id="t-software" aria-controls="p-software">software <kbd>4</kbd></button>
+      <button class="tab" role="tab" id="t-talks" aria-controls="p-talks">talks <kbd>5</kbd></button>
+      <button class="tab" role="tab" id="t-cv" aria-controls="p-cv">cv <kbd>6</kbd></button>
     </nav>
     <div class="tr">
     <div class="links">
@@ -196,13 +212,21 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
       <div class="intro">
         <h1>Jess Birky</h1>
         <div class="role">Postdoctoral researcher · University of Oklahoma</div>
-        <p class="lt">Computational astrophysics, data science and open source code. I look for new ways to use large surveys, probabilistic inference and machine learning to measure the fundamental properties of stars.</p>
-        <p class="lt dim">I also build <a href="https://parallax-presentations.com/">Parallax</a>, open-source software for data-driven, interactive slides for research and teaching.</p>
+        <p class="lt">I completed my PhD in Astronomy at UW in 2026, and BS in physics at UCSD in 2019. I work at the intersection of theory and observation, looking for new ways to use simulations, large surveys, and probabilistic inference to measure the fundamental properties of stars.</p>
+        <p class="lt dim">I also build <a href="https://parallax-presentations.com/">Parallax</a>, open-source software for creating interactive slides for research and teaching. Check out the talks I've built with it <a href="https://birky.net/#talks">here</a>.</p>
         <a class="cvl" href="{{ '/assets/jbirky_cv.pdf' | relative_url }}">&gt;&gt; download cv (pdf)</a>
-        <div class="kw"><span>stellar variability</span><span>dynamics</span><span>bayesian inference</span><span>data visualization</span></div>
+        <div class="kw"><span>stellar variability</span><span>nonlinear dynamics</span><span>bayesian inference</span><span>data visualization</span></div>
       </div>
       <div class="feat"><span class="v">selected papers</span><ol class="fl" id="feat"></ol><a class="all" href="#publications">&gt;&gt; see all papers</a></div>
     </section>
+
+    {% if site.show_research %}
+    <section class="panel" role="tabpanel" id="p-research" aria-labelledby="t-research" hidden>
+      <div class="lede"><h1>Research</h1><a href="#publications" class="dim">&gt;&gt; papers</a></div>
+      {% capture research %}{% include research.md %}{% endcapture %}
+      <div class="prose">{{ research | markdownify }}</div>
+    </section>
+    {% endif %}
 
     <section class="panel" role="tabpanel" id="p-publications" aria-labelledby="t-publications" hidden>
       <div class="bar">
@@ -247,12 +271,12 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
 
   <aside class="side" aria-hidden="true">
     <div class="lbl" id="lbl">about</div>
-    <div class="pg" id="pg">1 / 5</div>
+    <div class="pg" id="pg">1 / 6</div>
   </aside>
 
   <footer class="foot">
     <span><a href="mailto:jess@birky.net">jess@birky.net</a></span>
-    <span class="hint">← → or 1–5 to switch · L for light/dark</span>
+    <span class="hint">← → or <span id="nk">1–6</span> to switch · L for light/dark</span>
     <span>updated {{ site.time | date: "%b %Y" }}</span>
   </footer>
 </div>
@@ -277,9 +301,18 @@ const $=s=>document.querySelector(s);
 const DATA=JSON.parse(document.getElementById('site-data').textContent);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SELF=/Birky/;
+/* "James R. A. Davenport" -> "J. R. A. Davenport". Words after the last initial are kept as the
+   surname, so compound surnames survive ("Daniella C. Bardalez Gagliuffi" -> "D. C. Bardalez Gagliuffi"). */
+const ini=w=>w.replace(/\.+$/,'').split('-').map(x=>x[0]+'.').join('-');
+const abbr=n=>{
+  const w=String(n).trim().split(/\s+/);
+  if(w.length<2||/^[A-Z]\.$/.test(w[0]))return w.join(' ');
+  let k=0;w.forEach((x,i)=>{if(i<w.length-1&&/^[A-Z]{1,2}\.?$|\.$/.test(x))k=i});
+  return [ini(w[0])].concat(w.slice(1,k+1).map(ini),w.slice(k+1)).join(' ');
+};
 /* author list: first three, plus Birky if further down, then et al. */
 const fmtAu=a=>{
-  a=Array.isArray(a)?a:[];
+  a=(Array.isArray(a)?a:[]).filter(Boolean).map(abbr);
   const si=a.findIndex(n=>SELF.test(n));
   let out=a.slice(0,3);
   if(si>=3)out=out.concat(['…',a[si]]);
@@ -380,8 +413,11 @@ function loadTalks(){
 }
 
 /* ---------- tabs ---------- */
-const IDS=['about','publications','software','talks','cv'];
+/* tabs come from the page, so a tab left out by Liquid (e.g. research) drops out of the keys too */
+const IDS=[...document.querySelectorAll('[role=tab]')].map(t=>t.id.slice(2));
 const tabs=IDS.map(id=>$('#t-'+id));
+tabs.forEach((t,i)=>t.querySelector('kbd').textContent=i+1);
+$('#nk').textContent='1–'+IDS.length;
 function show(id,focus){
   if(!IDS.includes(id))id='about';
   IDS.forEach((k,i)=>{

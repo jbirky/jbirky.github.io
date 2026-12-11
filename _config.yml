@@ -4,6 +4,9 @@
 baseurl: ""
 timezone: UTC
 
+# Show the research tab on the homepage (its text is in _includes/research.md)
+show_research: false
+
 # Build settings
 markdown: kramdown
 plugins:

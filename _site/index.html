@@ -80,6 +80,21 @@ p{margin:0}
 svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
 /* publications */
 #p-publications{grid-template-rows:auto minmax(0,1fr)}
+/* research: rendered from _includes/research.md */
+#p-research{grid-template-rows:auto minmax(0,1fr)}
+.prose{overflow-y:auto;min-height:0;padding-right:12px;counter-reset:sec;scrollbar-width:thin;scrollbar-color:var(--red) var(--panel)}
+.prose::-webkit-scrollbar{width:8px}
+.prose::-webkit-scrollbar-track{background:var(--panel)}
+.prose::-webkit-scrollbar-thumb{background:var(--red)}
+.prose>*{max-width:76ch}
+.prose>p:first-child{font-size:17px;font-weight:300;margin-bottom:clamp(14px,2.6vh,28px)}
+.prose h2{counter-increment:sec;border-top:1px solid var(--rule);padding-top:clamp(12px,2vh,20px);margin:clamp(14px,2.6vh,28px) 0 10px}
+.prose h2::before{content:counter(sec,decimal-leading-zero);display:block;font-size:13px;font-weight:500;color:var(--red);margin-bottom:4px}
+.prose h3{font-size:15px;margin:18px 0 6px}
+.prose p,.prose ul,.prose ol{margin:0 0 10px;font-size:15px}
+.prose ul,.prose ol{padding-left:1.4em}
+.prose img{max-width:100%;height:auto;display:block;margin:8px 0;border:1px solid var(--rule)}
+.prose code{font:inherit;color:var(--red)}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
 .seg{display:flex;border:1px solid var(--rule)}
 .seg button{font:inherit;font-size:13px;background:none;color:var(--dim);border:0;border-right:1px solid var(--rule);padding:0 14px;min-height:36px;cursor:pointer}
@@ -93,12 +108,12 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
 .pubs .yr{color:var(--red);font-weight:700}
 .pubs .t{font-weight:500}
 .pubs .t a{border:0}
-.pubs .au{color:var(--dim);font-size:13px;font-weight:300;margin-top:2px}
+.pubs .au{color:var(--dim);font-size:15px;font-weight:300;margin-top:2px}
 .pubs .j{font-size:13px;text-align:right;color:var(--dim)}
 .pubs .j a{color:var(--ink)}
 .empty{color:var(--dim);padding:20px 0;border-top:1px solid var(--rule)}
 /* software */
-#p-software{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,44px)}
+#p-software{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,44px)}
 #p-software>.lede{grid-column:1/-1}
 .sw{border-top:1px solid var(--rule);padding-top:clamp(10px,1.8vh,16px);display:flex;flex-direction:column;gap:6px}
 .sw h2{font-size:clamp(18px,2.8vh,24px)}
@@ -171,10 +186,11 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
   <header class="top">
     <nav class="tabs" role="tablist" aria-label="Sections">
       <button class="tab" role="tab" id="t-about" aria-controls="p-about">about <kbd>1</kbd></button>
-      <button class="tab" role="tab" id="t-publications" aria-controls="p-publications">papers <kbd>2</kbd></button>
-      <button class="tab" role="tab" id="t-software" aria-controls="p-software">software <kbd>3</kbd></button>
-      <button class="tab" role="tab" id="t-talks" aria-controls="p-talks">talks <kbd>4</kbd></button>
-      <button class="tab" role="tab" id="t-cv" aria-controls="p-cv">cv <kbd>5</kbd></button>
+      
+      <button class="tab" role="tab" id="t-publications" aria-controls="p-publications">papers <kbd>3</kbd></button>
+      <button class="tab" role="tab" id="t-software" aria-controls="p-software">software <kbd>4</kbd></button>
+      <button class="tab" role="tab" id="t-talks" aria-controls="p-talks">talks <kbd>5</kbd></button>
+      <button class="tab" role="tab" id="t-cv" aria-controls="p-cv">cv <kbd>6</kbd></button>
     </nav>
     <div class="tr">
     <div class="links">
@@ -192,13 +208,15 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
       <div class="intro">
         <h1>Jess Birky</h1>
         <div class="role">Postdoctoral researcher · University of Oklahoma</div>
-        <p class="lt">Computational astrophysics, data science and open source code. I look for new ways to use large surveys, probabilistic inference and machine learning to measure the fundamental properties of stars.</p>
-        <p class="lt dim">I also build <a href="https://parallax-presentations.com/">Parallax</a>, open-source software for data-driven, interactive slides for research and teaching.</p>
+        <p class="lt">I completed my PhD in Astronomy at UW in 2026, and BS in physics at UCSD in 2019. I work at the intersection of theory and observation, looking for new ways to use simulations, large surveys, and probabilistic inference to measure the fundamental properties of stars.</p>
+        <p class="lt dim">I also build <a href="https://parallax-presentations.com/">Parallax</a>, open-source software for creating interactive slides for research and teaching. Check out the talks I've built with it <a href="https://birky.net/#talks">here</a>.</p>
         <a class="cvl" href="/assets/jbirky_cv.pdf">&gt;&gt; download cv (pdf)</a>
-        <div class="kw"><span>stellar variability</span><span>dynamics</span><span>bayesian inference</span><span>data visualization</span></div>
+        <div class="kw"><span>stellar variability</span><span>nonlinear dynamics</span><span>bayesian inference</span><span>data visualization</span></div>
       </div>
       <div class="feat"><span class="v">selected papers</span><ol class="fl" id="feat"></ol><a class="all" href="#publications">&gt;&gt; see all papers</a></div>
     </section>
+
+    
 
     <section class="panel" role="tabpanel" id="p-publications" aria-labelledby="t-publications" hidden>
       <div class="bar">
@@ -243,12 +261,12 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
 
   <aside class="side" aria-hidden="true">
     <div class="lbl" id="lbl">about</div>
-    <div class="pg" id="pg">1 / 5</div>
+    <div class="pg" id="pg">1 / 6</div>
   </aside>
 
   <footer class="foot">
     <span><a href="mailto:jess@birky.net">jess@birky.net</a></span>
-    <span class="hint">← → or 1–5 to switch · L for light/dark</span>
+    <span class="hint">← → or <span id="nk">1–6</span> to switch · L for light/dark</span>
     <span>updated Dec 2026</span>
   </footer>
 </div>
@@ -257,11 +275,12 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
 {
 "pubs":[
  {"slug":"birky2026spotgp","t":"Physically Motivated Gaussian Processes for Stellar Variability I: A Starspot Kernel with Differential Rotation","a":["Jessica Birky","Eric Agol","Rory K. Barnes"],"j":"Submitted to AAS Journals, arXiv:2612.08333","y":"2026","u":"https://arxiv.org/abs/2612.08333","f":true},
+ {"slug":"birky2026thesis","t":"The Role of Tides and Differential Rotation in the Angular Momentum Evolution of Low Mass Stars","a":["Jessica Birky"],"j":"PhD thesis, University of Washington","y":"2026","u":"https://hdl.handle.net/1773/57144","f":true},
  {"slug":"barnes2026gj1132b","t":"The Range of Cumulative XUV Flux on GJ 1132 b","a":["Rory Barnes","Laura N. R. do Amaral","Jessica Birky","James R. A. Davenport","Scott Engle","Megan Gialluca","Evgenya L. Shkolnik"],"j":"arXiv e-prints, arXiv:2605.03939","y":"2026","u":"https://arxiv.org/abs/2605.03939","f":false},
  {"slug":"2026arxiv260202267g","t":"A whole-planet model of the Earth without life for terrestrial exoplanet studies","a":["Samantha Gilbert-Janizek","Rory K. Barnes","Peter E. Driscoll","Nicholas F. Wogan","Avi M. Mandell","Jessica L. Birky","Ludmila Carone","Rodolfo Garcia"],"j":"arXiv e-prints, arXiv:2602.02267","y":"2026","u":"https://arxiv.org/abs/2602.02267","f":false},
  {"slug":"birky2026alabi","t":"ALABI: Active Learning for Accelerated Bayesian Inference","a":["Jessica Birky","Rory K. Barnes"],"j":"","y":"2026","u":"https://arxiv.org/abs/2603.18259","f":true},
  {"slug":"2025apj-992-133b","t":"Prospects of Constraining Equilibrium Tides in Low-mass Binary Stars","a":["Jessica Birky","Rory Barnes","James R. A. Davenport"],"j":"ApJ, 992, 133","y":"2025","u":"https://arxiv.org/abs/2507.12639","f":true},
- {"slug":"2025apj-990-124h","t":"Tidal Synchronization of TESS Eclipsing Binaries","a":["Marshall Hobson-Ritz","Jessica Birky","Leah Peterson","Peter Gwartney","Rachel Wong","John Delker","Tyler Gordon","Samantha Gilbert","James R. A. Davenport","Rory Barnes"],"j":"ApJ, 990, 124","y":"2025","u":"https://arxiv.org/abs/2501.04082","f":true},
+ {"slug":"2025apj-990-124h","t":"Tidal Synchronization of TESS Eclipsing Binaries","a":["Marshall Hobson-Ritz","Jessica Birky","Leah Peterson","Peter Gwartney","Rachel Wong","John Delker","Tyler Gordon","Samantha Gilbert","James R. A. Davenport","Rory Barnes"],"j":"ApJ, 990, 124","y":"2025","u":"https://arxiv.org/abs/2501.04082","f":false},
  {"slug":"2025arxiv250805862d","t":"Automated Spectroscopic Wavelength Calibration using Dynamic Time Warping","a":["James R. A. Davenport","Francisca Chabour Barra","K. Azalee Bostroem","Sarah Tuttle","Josue Torres","Jessica Birky","Anastasios Tzanidakis","Kal Kadlec","Yuankun Wang","Suzanne L. Hawley","Trevor Z. Dorn-Wallenstein","William Ketzeback","Julene Elias","Abdullah Korra","Anna Panova","Kathryn Devine","Kevin R. Covey"],"j":"arXiv e-prints, arXiv:2508.05862","y":"2025","u":"https://arxiv.org/abs/2508.05862","f":false},
  {"slug":"2025psj-6-25b","t":"History and Habitability of the LP 890-9 Planetary System","a":["Rory Barnes","Laura N. R. do Amaral","Jessica Birky","Ludmila Carone","Peter Driscoll","Joseph R. Livesey","David Graham","Juliette Becker","Kaiming Cui","Martin Schlecker","Rodolfo Garcia","Megan Gialluca","Arthur Adams","MD Redyan Ahmed","Paul Bonney","Wynter Broussard","Chetan Chawla","Mario Damasso","William C. Danchi","Russell Deitrick","Elsa Ducrot","Emeline F. Fromont","Brandt A. L. Gaches","Sakshi Gupta","Michelle L. Hill","James A. G. Jackman","Estelle M. Janin","Miko Karawacki","Matheus Daniel Koren","Roberto La Greca","Michaela Leung","Arturo Miranda-Rosete","Michael Kent A. Olohoy","Cecelia Ngo","Daria Paul","Chandan Kumar Sahu","Debajyoti Basu Sarkar","Mohammad Afzal Shadab","Edward W. Schwieterman","Melissa Sedler","Katie Texeira","Allona Vazan","Karen N. Delgado Vega","Rohit Vijayakumar","Jonathan T. Wojack"],"j":"PSJ, 6, 25","y":"2025","u":"https://arxiv.org/abs/2412.02743","f":false},
  {"slug":"2024apjs-274-40h","t":"The Brown Dwarf Kinematics Project (BDKP). VI. Ultracool Dwarf Radial and Rotational Velocities from SDSS/APOGEE High-resolution Spectroscopy","a":["Chih-Chun Hsu","Adam J. Burgasser","Christopher A. Theissen","Jessica L. Birky","Christian Aganze","Roman Gerasimov","Sarah J. Schmidt","Cullen H. Blake","Kevin R. Covey","Elizabeth Moreno-Hilario","Christopher R. Gelino","Javier Serna","Joel R. Brownstein","Katia Cunha"],"j":"ApJS, 274, 40","y":"2024","u":"https://arxiv.org/abs/2403.13760","f":false},
@@ -269,6 +288,7 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
  {"slug":"2021apjs-257-45h","t":"The Brown Dwarf Kinematics Project (BDKP). V. Radial and Rotational Velocities of T Dwarfs from Keck/NIRSPEC High-resolution Spectroscopy","a":["Chih-Chun Hsu","Adam J. Burgasser","Christopher A. Theissen","Christopher R. Gelino","Jessica L. Birky","Sharon J. M. Diamant","Daniella C. Bardalez Gagliuffi","Christian Aganze","Cullen H. Blake","Jacqueline K. Faherty"],"j":"ApJS, 257, 45","y":"2021","u":"https://arxiv.org/abs/2107.01222","f":false},
  {"slug":"2021mnras-507-4132m","t":"TOI-1259Ab - a gas giant planet with 2.7 per cent deep transits and a bound white dwarf companion","a":[""],"j":"MNRAS, 507, 4132-4148","y":"2021","u":"https://arxiv.org/abs/2101.02707","f":false},
  {"slug":"2021aj-162-189d","t":"The Rise and Fall of the Eclipsing Binary HS Hydrae","a":["James. R. A. Davenport","Diana Windemuth","Karen Warmbein","Erin L. Howard","Courtney Klein","Jessica Birky"],"j":"AJ, 162, 189","y":"2021","u":"https://arxiv.org/abs/2107.10954","f":false},
+ {"slug":"2021rnaas-5-122b","t":"Improved Constraints for the XUV Luminosity Evolution of TRAPPIST-1","a":["Jessica Birky","Rory Barnes","David P. Fleming"],"j":"RNAAS, 5, 122","y":"2021","u":"https://arxiv.org/abs/2105.12562","f":true},
  {"slug":"2020apj-892-31b","t":"Temperatures and Metallicities of M Dwarfs in the APOGEE Survey","a":["Jessica Birky","David W. Hogg","Andrew W. Mann","Adam Burgasser"],"j":"ApJ, 892, 31","y":"2020","u":"https://arxiv.org/abs/2001.04962","f":true}
 ],
 "sw":[
@@ -277,9 +297,11 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
  {"n":"alabi","c":"research","tag":"Python","d":"An open-source Python package for performing Bayesian inference with computationally expensive forward models using Gaussian processes and active learning.","repo":"jbirky/alabi","docs":"https://alabi.readthedocs.io","demo":null},
  {"n":"vplanet_inference","c":"research","tag":"Python","d":"Python tools for statistical inference and model sensitivity analysis with VPLanet, a framework for simulating planetary system evolution.","repo":"jbirky/vplanet_inference","docs":"https://vplanet-inference.readthedocs.io","demo":null},
  {"n":"apogee_tools","c":"research","tag":"Python","d":"Modeling tools for SDSS/APOGEE spectra: utilities for downloading, processing, and fitting stellar spectra from the Apache Point Observatory Galactic Evolution Experiment.","repo":"jbirky/apogee_tools","docs":null,"demo":null},
- {"n":"tikz_editor","c":"tools","tag":"HTML","d":"A graphical interface for creating and editing LaTeX TikZ diagrams.","repo":"jbirky/tikz_editor","docs":null,"demo":"https://birky.net/tikz_editor/"}
+ {"n":"tikz_editor","c":"tools","tag":"HTML","d":"A graphical interface for creating and editing LaTeX TikZ diagrams.","repo":"jbirky/tikz_editor","docs":null,"demo":"https://birky.net/tikz_editor/"},
+ {"n":"litreview","c":"research","tag":"Python","d":"Turns a research question into a literature review written only from NASA ADS papers it has read, with every citation checked against the source.","repo":"jbirky/litreview","docs":null,"demo":null},
+ {"n":"almanac","c":"tools","tag":"JavaScript","d":"A self-hosted, local-first journal and to-do list that syncs across devices and works offline, with LaTeX equations, linked notes and calendar events.","repo":"jbirky/almanac","docs":null,"demo":null}
 ],
-"featured":[{"theme":"starspots","paper":"birky2026spotgp"},{"theme":"tides","paper":"2025apj-992-133b"},{"theme":"tides","paper":"2025apj-990-124h"},{"theme":"inference","paper":"birky2026alabi"},{"theme":"habitability","title":"Improved Constraints for TRAPPIST-1 XUV Luminosity Evolution","authors":["Jessica Birky","Rory Barnes","David P. Fleming"],"pub":"RNAAS, 5, 122","year":2021,"url":"https://arxiv.org/abs/2105.12562"},{"theme":"habitability","paper":"2025psj-6-25b"}],
+"featured":[{"theme":"starspots","paper":"birky2026spotgp"},{"theme":"tides","paper":"2025apj-992-133b"},{"theme":"tides","paper":"2025apj-990-124h"},{"theme":"inference","paper":"birky2026alabi"},{"theme":"habitability","paper":"2021rnaas-5-122b"},{"theme":"spectroscopy","paper":"2020apj-892-31b"}],
 "talks":{"repo":"jbirky/presentations","branch":"main","pages":"https://birky.net/presentations/","items":[{"folder":"astro_seminar_9_22"},{"folder":"thesis"}]}
 }
 </script>
@@ -291,9 +313,18 @@ const $=s=>document.querySelector(s);
 const DATA=JSON.parse(document.getElementById('site-data').textContent);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SELF=/Birky/;
+/* "James R. A. Davenport" -> "J. R. A. Davenport". Words after the last initial are kept as the
+   surname, so compound surnames survive ("Daniella C. Bardalez Gagliuffi" -> "D. C. Bardalez Gagliuffi"). */
+const ini=w=>w.replace(/\.+$/,'').split('-').map(x=>x[0]+'.').join('-');
+const abbr=n=>{
+  const w=String(n).trim().split(/\s+/);
+  if(w.length<2||/^[A-Z]\.$/.test(w[0]))return w.join(' ');
+  let k=0;w.forEach((x,i)=>{if(i<w.length-1&&/^[A-Z]{1,2}\.?$|\.$/.test(x))k=i});
+  return [ini(w[0])].concat(w.slice(1,k+1).map(ini),w.slice(k+1)).join(' ');
+};
 /* author list: first three, plus Birky if further down, then et al. */
 const fmtAu=a=>{
-  a=Array.isArray(a)?a:[];
+  a=(Array.isArray(a)?a:[]).filter(Boolean).map(abbr);
   const si=a.findIndex(n=>SELF.test(n));
   let out=a.slice(0,3);
   if(si>=3)out=out.concat(['…',a[si]]);
@@ -394,8 +425,11 @@ function loadTalks(){
 }
 
 /* ---------- tabs ---------- */
-const IDS=['about','publications','software','talks','cv'];
+/* tabs come from the page, so a tab left out by Liquid (e.g. research) drops out of the keys too */
+const IDS=[...document.querySelectorAll('[role=tab]')].map(t=>t.id.slice(2));
 const tabs=IDS.map(id=>$('#t-'+id));
+tabs.forEach((t,i)=>t.querySelector('kbd').textContent=i+1);
+$('#nk').textContent='1–'+IDS.length;
 function show(id,focus){
   if(!IDS.includes(id))id='about';
   IDS.forEach((k,i)=>{
