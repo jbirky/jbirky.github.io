@@ -4,8 +4,8 @@
 baseurl: ""
 timezone: UTC
 
-# Show the research tab on the homepage (its text is in _includes/research.md)
-show_research: false
+# Show the research tab on the homepage (its pages are listed in _data/research.yml)
+show_research: true
 
 # Build settings
 markdown: kramdown

@@ -1,0 +1,9 @@
+# Pages of the research tab on the homepage, in order. The first one opens by default.
+# Each page has a `name` (its button) and either:
+#   include: a Markdown file in _includes/ (written as text, shown with the site's styling), or
+#   embed:   an HTML page in this repo (path from the repo root), shown full size inside the tab (it loads when first opened);
+#            `full` (optional) adds an "open full page" link to it.
+
+- name: starspot gp
+  embed: /research/starspot-gp.html
+  full: /research/starspot-gp.html

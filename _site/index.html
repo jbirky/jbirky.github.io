@@ -13,7 +13,7 @@
    IDEA   an instrument front panel: one fixed screen, labelled switches (tabs) select the readout
    PICTURE on the first tab, the bio beside a ruled column of selected papers, each tagged by theme
    COLOUR matte black ground, white ink, one solid red field (the rail) and red for the active state only
-   TYPE   JetBrains Mono throughout; weight 800 for names, 300 for long text; vertical text on rail and side
+   TYPE   JetBrains Mono throughout; 800 for names, 300 for long text; vertical text on rail and side
    LAYOUT rail | tabs over panel | vertical section label; under 820px the rail becomes a top strip */
 :root{color-scheme:dark;--spot:#121212;--bg:#1d1d1d;--panel:#262626;--ink:#efede8;--dim:#929089;--rule:#363635;--red:#c4433c;--on-red:#fff}
 :root[data-theme=light]{color-scheme:light;--bg:#f2f1ed;--panel:#e8e6e1;--ink:#151515;--dim:#66645f;--rule:#d3d1cb;--red:#205e93}
@@ -25,19 +25,19 @@ a:hover{color:var(--red);border-color:var(--red)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .app{height:100%;display:grid;grid-template-columns:72px minmax(0,1fr) 92px;grid-template-rows:60px minmax(0,1fr) 46px;grid-template-areas:"rail top top" "rail main side" "rail foot side"}
 .rail{grid-area:rail;background:var(--red);color:var(--on-red);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:22px 0}
-.rail .nm{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.rail .nm{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:600;font-size:28px;letter-spacing:-.02em;line-height:1;white-space:nowrap}
 .rail .af{writing-mode:vertical-rl;transform:rotate(180deg);font-size:16px;font-weight:500;opacity:.9;white-space:nowrap}
 .rail .dot{width:14px;height:14px;border-radius:50%;background:var(--on-red)}
 .top{grid-area:top;display:flex;align-items:stretch;justify-content:space-between;border-bottom:1px solid var(--rule)}
 .tabs{display:flex}
-.tab{font:inherit;font-size:14px;color:var(--dim);background:none;border:0;border-right:1px solid var(--rule);padding:0 22px;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px}
+.tab{font:inherit;font-size:15px;color:var(--dim);background:none;border:0;border-right:1px solid var(--rule);padding:0 22px;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px}
 .tab kbd{font:inherit;font-size:12px;color:var(--dim);opacity:.7}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected=true]{background:var(--red);color:var(--on-red)}
 .tab[aria-selected=true] kbd{color:var(--on-red)}
-.links{display:flex;align-items:center;gap:18px;padding:0 24px;font-size:13px;color:var(--dim)}
+.links{display:flex;align-items:center;gap:18px;padding:0 24px;font-size:15px;color:var(--dim)}
 .links a{border:0}
-.mode{font:inherit;font-size:13px;color:var(--dim);background:none;border:0;border-left:1px solid var(--rule);padding:0 20px;min-width:44px;cursor:pointer;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.mode{font:inherit;font-size:15px;color:var(--dim);background:none;border:0;border-left:1px solid var(--rule);padding:0 20px;min-width:44px;cursor:pointer;display:flex;align-items:center;gap:10px;white-space:nowrap}
 .mode:hover{color:var(--ink)}
 .mode i{width:14px;height:14px;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
 .tr{display:flex;align-items:stretch}
@@ -47,10 +47,10 @@ main{grid-area:main;position:relative;overflow:hidden}
 .panel.on{animation:in .35s ease-out}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 .side{grid-area:side;border-left:1px solid var(--rule);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0}
-.side .lbl{writing-mode:vertical-rl;font-weight:800;font-size:clamp(34px,7.4vh,64px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
-.side .pg{writing-mode:vertical-rl;font-size:12px;color:var(--dim);white-space:nowrap}
-.foot{grid-area:foot;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(20px,3vw,44px);font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden}
-h1{font-size:clamp(34px,6.4vh,52px);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:0}
+.side .lbl{writing-mode:vertical-rl;font-weight:600;font-size:clamp(34px,7.4vh,64px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.side .pg{writing-mode:vertical-rl;font-size:15px;color:var(--dim);white-space:nowrap}
+.foot{grid-area:foot;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(20px,3vw,44px);font-size:14px;color:var(--dim);white-space:nowrap;overflow:hidden}
+h1{font-size:clamp(34px,6.4vh,52px);line-height:1.05;letter-spacing:-.03em;font-weight:600;margin:0}
 h2{font-size:clamp(18px,2.6vh,22px);line-height:1.2;letter-spacing:-.02em;font-weight:700;margin:0}
 p{margin:0}
 .dim{color:var(--dim)}
@@ -60,7 +60,7 @@ p{margin:0}
 #p-about{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,4vw,64px)}
 .intro{display:flex;flex-direction:column;gap:clamp(10px,1.8vh,18px);align-self:center}
 .intro .role{font-size:17px;color:var(--red);font-weight:500}
-.intro p.lt{max-width:60ch;font-size:17px}
+.intro p.lt{font-size:17px}
 .intro .cvl{align-self:start;font-size:16px;color:var(--red);border:0}
 .intro .cvl:hover{color:var(--ink)}
 .kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
@@ -82,6 +82,11 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
 #p-publications{grid-template-rows:auto minmax(0,1fr)}
 /* research: rendered from _includes/research.md */
 #p-research{grid-template-rows:auto minmax(0,1fr)}
+#p-research.solo{grid-template-rows:minmax(0,1fr)}
+.rv{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.rv[hidden]{display:none}
+.rv iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
+.rfull{justify-self:end;font-size:12px;color:var(--dim);margin-top:6px}
 .prose{overflow-y:auto;min-height:0;padding-right:12px;counter-reset:sec;scrollbar-width:thin;scrollbar-color:var(--red) var(--panel)}
 .prose::-webkit-scrollbar{width:8px}
 .prose::-webkit-scrollbar-track{background:var(--panel)}
@@ -99,6 +104,7 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
 .seg{display:flex;border:1px solid var(--rule)}
 .seg button{font:inherit;font-size:13px;background:none;color:var(--dim);border:0;border-right:1px solid var(--rule);padding:0 14px;min-height:36px;cursor:pointer}
 .seg button:last-child{border-right:0}
+.seg button .n{opacity:.6;margin-left:.25em}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .pubs{list-style:none;margin:0;padding:0 12px 0 0;display:grid;align-content:start;overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:var(--red) var(--panel)}
 .pubs::-webkit-scrollbar{width:8px}
@@ -137,14 +143,14 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
 #p-cv{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:clamp(24px,3.5vw,52px)}
 #p-cv>.lede{grid-column:1/-1}
 .tl{display:grid;gap:clamp(8px,2vh,18px);align-content:start}
-.tl .row{display:grid;grid-template-columns:190px minmax(0,1fr);gap:14px;align-items:center}
-.tl .nm{font-size:13px}
+.tl .row{display:grid;grid-template-columns:250px minmax(0,1fr);gap:14px;align-items:center}
+.tl .nm{font-size:16px}
 .tl .nm b{font-weight:500;display:block}
 .tl .nm span{color:var(--dim);font-weight:300}
 .track{position:relative;height:18px;background:var(--panel)}
 .track i{position:absolute;top:0;bottom:0;background:var(--ink)}
 .track i.now{background:var(--red)}
-.axis{position:relative;height:16px;margin-left:204px;font-size:12px;color:var(--dim)}
+.axis{position:relative;height:16px;margin-left:264px;font-size:12px;color:var(--dim)}
 .axis span{position:absolute;transform:translateX(-50%)}
 .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:clamp(10px,2vh,22px)}
 .figs b{display:block;font-size:clamp(28px,5vh,42px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
@@ -171,6 +177,7 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
  .feat{border-left:0;padding-left:0}
  .pubs li{grid-template-columns:minmax(0,1fr)}.pubs .j{text-align:left}
  .foot{padding:0 16px}.foot .hint{display:none}
+ .rv iframe{height:85vh}
 }
 @media(prefers-reduced-motion:reduce){.panel.on{animation:none}}
 </style>
@@ -186,7 +193,7 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
   <header class="top">
     <nav class="tabs" role="tablist" aria-label="Sections">
       <button class="tab" role="tab" id="t-about" aria-controls="p-about">about <kbd>1</kbd></button>
-      
+      <button class="tab" role="tab" id="t-research" aria-controls="p-research">research <kbd>2</kbd></button>
       <button class="tab" role="tab" id="t-publications" aria-controls="p-publications">papers <kbd>3</kbd></button>
       <button class="tab" role="tab" id="t-software" aria-controls="p-software">software <kbd>4</kbd></button>
       <button class="tab" role="tab" id="t-talks" aria-controls="p-talks">talks <kbd>5</kbd></button>
@@ -209,7 +216,7 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
         <h1>Jess Birky</h1>
         <div class="role">Postdoctoral researcher · University of Oklahoma</div>
         <p class="lt">I completed my PhD in Astronomy at UW in 2026, and BS in physics at UCSD in 2019. I work at the intersection of theory and observation, looking for new ways to use simulations, large surveys, and probabilistic inference to measure the fundamental properties of stars.</p>
-        <p class="lt dim">I also build <a href="https://parallax-presentations.com/">Parallax</a>, open-source software for creating interactive slides for research and teaching. Check out the talks I've built with it <a href="https://birky.net/#talks">here</a>.</p>
+        <p class="lt dim">I also build <a href="https://parallax-presentations.com/">Parallax</a>, open-source software for creating interactive slides for research and teaching. Check out the talks I've made with it <a href="https://birky.net/#talks">here</a>.</p>
         <a class="cvl" href="/assets/jbirky_cv.pdf">&gt;&gt; download cv (pdf)</a>
         <div class="kw"><span>stellar variability</span><span>nonlinear dynamics</span><span>bayesian inference</span><span>data visualization</span></div>
       </div>
@@ -217,14 +224,24 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
     </section>
 
     
+    <section class="panel solo" role="tabpanel" id="p-research" aria-labelledby="t-research" hidden>
+      
+      
+      <div class="rv">
+        <iframe data-src="research/starspot-gp.html" title="starspot gp"></iframe><a class="rfull" href="research/starspot-gp.html">open full page ↗</a>
+        
+      </div>
+      
+    </section>
+    
 
     <section class="panel" role="tabpanel" id="p-publications" aria-labelledby="t-publications" hidden>
       <div class="bar">
-        <div class="seg" id="yrs" aria-label="Years"></div>
         <div class="seg" id="who" aria-label="Authorship">
           <button data-w="all" aria-pressed="true">all</button>
           <button data-w="first" aria-pressed="false">first author</button>
         </div>
+        <div class="seg" id="yrs" aria-label="Years"></div>
       </div>
       <ol class="pubs" id="pubs"></ol>
     </section>
@@ -267,7 +284,7 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
   <footer class="foot">
     <span><a href="mailto:jess@birky.net">jess@birky.net</a></span>
     <span class="hint">← → or <span id="nk">1–6</span> to switch · L for light/dark</span>
-    <span>updated Dec 2026</span>
+    <span>&copy; 2026 Jess Birky · updated Dec 2026</span>
   </footer>
 </div>
 
@@ -286,7 +303,7 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
  {"slug":"2024apjs-274-40h","t":"The Brown Dwarf Kinematics Project (BDKP). VI. Ultracool Dwarf Radial and Rotational Velocities from SDSS/APOGEE High-resolution Spectroscopy","a":["Chih-Chun Hsu","Adam J. Burgasser","Christopher A. Theissen","Jessica L. Birky","Christian Aganze","Roman Gerasimov","Sarah J. Schmidt","Cullen H. Blake","Kevin R. Covey","Elizabeth Moreno-Hilario","Christopher R. Gelino","Javier Serna","Joel R. Brownstein","Katia Cunha"],"j":"ApJS, 274, 40","y":"2024","u":"https://arxiv.org/abs/2403.13760","f":false},
  {"slug":"2024psj-5-137g","t":"The Implications of Thermal Hydrodynamic Atmospheric Escape on the TRAPPIST-1 Planets","a":["Megan T. Gialluca","Rory Barnes","Victoria S. Meadows","Rodolfo Garcia","Jessica Birky","Eric Agol"],"j":"PSJ, 5, 137","y":"2024","u":"https://arxiv.org/abs/2405.02401","f":false},
  {"slug":"2021apjs-257-45h","t":"The Brown Dwarf Kinematics Project (BDKP). V. Radial and Rotational Velocities of T Dwarfs from Keck/NIRSPEC High-resolution Spectroscopy","a":["Chih-Chun Hsu","Adam J. Burgasser","Christopher A. Theissen","Christopher R. Gelino","Jessica L. Birky","Sharon J. M. Diamant","Daniella C. Bardalez Gagliuffi","Christian Aganze","Cullen H. Blake","Jacqueline K. Faherty"],"j":"ApJS, 257, 45","y":"2021","u":"https://arxiv.org/abs/2107.01222","f":false},
- {"slug":"2021mnras-507-4132m","t":"TOI-1259Ab - a gas giant planet with 2.7 per cent deep transits and a bound white dwarf companion","a":[""],"j":"MNRAS, 507, 4132-4148","y":"2021","u":"https://arxiv.org/abs/2101.02707","f":false},
+ {"slug":"2021mnras-507-4132m","t":"TOI-1259Ab - a gas giant planet with 2.7 per cent deep transits and a bound white dwarf companion","a":["David V. Martin","Kareem El-Badry","Vedad Kunovac Hodžić","Amaury H. M. J. Triaud","Ruth Angus","Jessica Birky","Daniel Foreman-Mackey","Christina Hedges","Benjamin T. Montet","Simon J. Murphy","Alexandre Santerne","Keivan G. Stassun","Alexander P. Stephan","Ji Wang","Paul Benni","Vadim Krushinsky","Nikita Chazov","Nikolay Mishevskiy","Carl Ziegler","Abderahmane Soubkiou","Zouhair Benkhaldoun","Isabelle Boisse","Matthew Battley","Nicola J. Miller","Douglas A. Caldwell","Karen Collins","Christopher E. Henze","Natalia M. Guerrero","Jon M. Jenkins","David W. Latham","Adam Levine","Scott McDermott","Susan E. Mullally","George Ricker","Sara Seager","Avi Shporer","Andrew Vanderburg","Roland Vanderspek","Joshua N. Winn"],"j":"MNRAS, 507, 4132-4148","y":"2021","u":"https://arxiv.org/abs/2101.02707","f":false},
  {"slug":"2021aj-162-189d","t":"The Rise and Fall of the Eclipsing Binary HS Hydrae","a":["James. R. A. Davenport","Diana Windemuth","Karen Warmbein","Erin L. Howard","Courtney Klein","Jessica Birky"],"j":"AJ, 162, 189","y":"2021","u":"https://arxiv.org/abs/2107.10954","f":false},
  {"slug":"2021rnaas-5-122b","t":"Improved Constraints for the XUV Luminosity Evolution of TRAPPIST-1","a":["Jessica Birky","Rory Barnes","David P. Fleming"],"j":"RNAAS, 5, 122","y":"2021","u":"https://arxiv.org/abs/2105.12562","f":true},
  {"slug":"2020apj-892-31b","t":"Temperatures and Metallicities of M Dwarfs in the APOGEE Survey","a":["Jessica Birky","David W. Hogg","Andrew W. Mann","Adam Burgasser"],"j":"ApJ, 892, 31","y":"2020","u":"https://arxiv.org/abs/2001.04962","f":true}
@@ -372,7 +389,8 @@ function renderPubs(){
   $('#pubs').innerHTML=list.length?list.map(p=>`<li><span class="yr">${p.y}</span><div><div class="t"><a href="${esc(p.u)}">${esc(p.t)}</a></div><div class="au">${fmtAu(p.a)}</div></div><div class="j">${esc(p.j)}</div></li>`).join(''):'<li class="empty">No first-author papers in this year.</li>';
   $('#pubs').scrollTop=0;
   yrs.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===grp));
-  $('#who').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===who));
+  const inGrp=PUBS.filter(GROUPS[grp][1]),cnt={all:inGrp.length,first:inGrp.filter(p=>p.f).length};
+  $('#who').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.w===who);b.innerHTML=`${b.dataset.w==='first'?'first author':'all'} <span class="n">${cnt[b.dataset.w]}</span>`});
 }
 yrs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){grp=+b.dataset.g;renderPubs()}});
 $('#who').addEventListener('click',e=>{const b=e.target.closest('button');if(b){who=b.dataset.w;renderPubs()}});
@@ -424,6 +442,15 @@ function loadTalks(){
   });
 }
 
+/* ---------- research pages: switcher; embedded pages load when first opened ---------- */
+const rsb=[...document.querySelectorAll('#rs button')],rvs=[...document.querySelectorAll('#p-research .rv')];
+function rshow(i){
+  rsb.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  rvs.forEach((v,j)=>{v.hidden=i!==j;const f=v.querySelector('iframe[data-src]');if(i===j&&f&&!f.getAttribute('src')&&!$('#p-research').hidden)f.src=f.dataset.src});
+}
+let rcur=0;
+rsb.forEach((b,i)=>b.addEventListener('click',()=>{rcur=i;rshow(i)}));
+
 /* ---------- tabs ---------- */
 /* tabs come from the page, so a tab left out by Liquid (e.g. research) drops out of the keys too */
 const IDS=[...document.querySelectorAll('[role=tab]')].map(t=>t.id.slice(2));
@@ -443,6 +470,7 @@ function show(id,focus){
   if(focus)tabs[i].focus();
   if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);
   if(id==='talks')loadTalks();
+  if(id==='research')rshow(rcur);
 }
 tabs.forEach((t,i)=>t.addEventListener('click',()=>show(IDS[i])));
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
@@ -466,7 +494,11 @@ function setMode(m,save){
   mb.querySelector('span').textContent=m==='light'?'dark':'light';
   mb.setAttribute('aria-label','Switch to '+(m==='light'?'dark':'light')+' mode');
   if(save)try{localStorage.setItem('jb-mode',m)}catch(e){}
+  pushMode();
 }
+/* tell embedded research pages the theme (works even where the iframe can't read this document) */
+function pushMode(){document.querySelectorAll('iframe[data-src]').forEach(f=>{try{f.contentWindow.postMessage({jbMode:cur()},'*')}catch(e){}})}
+addEventListener('message',e=>{if(e.data&&e.data.jbModeReq)pushMode()});
 let saved=null;try{saved=localStorage.getItem('jb-mode')}catch(e){}
 setMode(saved==='light'?'light':'dark',false);
 mb.addEventListener('click',()=>setMode(cur()==='light'?'dark':'light',true));
