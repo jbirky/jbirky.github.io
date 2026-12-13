@@ -7,6 +7,9 @@ timezone: UTC
 # Show the research tab on the homepage (its pages are listed in _data/research.yml)
 show_research: true
 
+# Show the bio tab (and the link to it on the home page)
+show_bio: false
+
 # Build settings
 markdown: kramdown
 plugins:

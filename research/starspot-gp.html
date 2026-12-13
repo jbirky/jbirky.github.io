@@ -16,7 +16,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
     onload="window.eqReady&&window.eqReady()"></script>
   <link
-    href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap"
     rel="stylesheet">
   <style>
     /* Starspot GP: forward-model diagram, composite-kernel equation and a simulated Kepler quarter.
@@ -57,7 +57,7 @@
     body {
       background: var(--bg);
       color: var(--ink);
-      font: 20px/1.55 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font: 20px/1.55 'IBM Plex Sans', system-ui, -apple-system, "Segoe UI", sans-serif;
       overflow: hidden;
       -webkit-font-smoothing: antialiased
     }
@@ -654,7 +654,7 @@
       padding-top: 12px;
       width: 100%;
       font-size: .62em;
-      font-family: Roboto, system-ui, sans-serif
+      font-family: 'IBM Plex Sans', system-ui, sans-serif
     }
 
     .eqc {
@@ -680,7 +680,7 @@
       font-size: 1em;
       font-weight: 700;
       color: var(--red);
-      font-family: Roboto, system-ui, sans-serif
+      font-family: 'IBM Plex Sans', system-ui, sans-serif
     }
 
     .eqf {
@@ -1663,7 +1663,7 @@
         x.globalAlpha = .4; x.setLineDash([3, 3]); x.beginPath(); x.moveTo(cx, cy + R * si); x.lineTo(cx, cy - R * si); x.stroke(); x.setLineDash([]); x.globalAlpha = 1;
         const ty = cy - R * 1.3 * si; x.beginPath(); x.moveTo(cx, cy - R * si); x.lineTo(cx, ty); x.stroke();
         x.beginPath(); x.moveTo(cx, ty - 8); x.lineTo(cx - 4, ty + 1); x.lineTo(cx + 4, ty + 1); x.closePath(); x.fill();
-        x.font = '18px Roboto,sans-serif'; x.textBaseline = 'middle'; x.fillText('N', cx + 9, ty - 3);
+        x.font = '18px "IBM Plex Sans",sans-serif'; x.textBaseline = 'middle'; x.fillText('N', cx + 9, ty - 3);
         if (ci > 0.02) { x.beginPath(); x.arc(cx, cy - R * si, 4, 0, 6.2832); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 1; x.stroke() }
         /* side view inset: line of sight to the observer and the spin axis, I between them */
         const ic = $('#sti');
@@ -1672,7 +1672,7 @@
             if (ic.width !== Math.round(iw * dpr) || ic.height !== Math.round(ih * dpr)) { ic.width = Math.round(iw * dpr); ic.height = Math.round(ih * dpr) }
             const y = ic.getContext('2d'); y.setTransform(dpr, 0, 0, dpr, 0, 0); y.clearRect(0, 0, iw, ih);
             const ix = 12, iy = ih - 24, L = Math.min(iw * .36, ih - 40), I = S.inc * Math.PI / 180;
-            y.font = '18px Roboto,sans-serif';
+            y.font = '18px "IBM Plex Sans",sans-serif';
             y.lineWidth = 1.2; y.strokeStyle = dim; y.fillStyle = dim; y.beginPath(); y.moveTo(ix, iy); y.lineTo(ix + L, iy); y.stroke();
             y.beginPath(); y.moveTo(ix + L + 5, iy); y.lineTo(ix + L - 2, iy - 3.5); y.lineTo(ix + L - 2, iy + 3.5); y.closePath(); y.fill();
             y.fillText('to observer', ix + L + 10, iy + 4);

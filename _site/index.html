@@ -63,19 +63,22 @@ p{margin:0}
 .intro p.lt{font-size:17px}
 .intro .cvl{align-self:start;font-size:16px;color:var(--red);border:0}
 .intro .cvl:hover{color:var(--ink)}
+.intro p .cvl{font-size:inherit}
+.intro a.rl{color:var(--red)}
+.intro a.rl:hover{color:var(--ink)}
 .kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .kw span{border:1px solid var(--rule);padding:3px 10px;font-size:14px;color:var(--dim)}
 .feat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(12px,1.6vw,22px);border-left:1px solid var(--rule);padding-left:clamp(14px,2vw,28px);align-self:center}
-.feat .v{writing-mode:vertical-rl;transform:rotate(180deg);font-size:16px;font-weight:500;color:var(--red);white-space:nowrap;align-self:start}
+.feat .v{writing-mode:vertical-rl;transform:rotate(180deg);font-size:17px;font-weight:500;color:var(--red);white-space:nowrap;align-self:start}
 .fl{list-style:none;margin:0;padding:0}
-.fl li{padding:clamp(6px,1.3vh,12px) 0;border-top:1px solid var(--rule)}
+.fl li{padding:clamp(6px,1.05vh,10px) 0;border-top:1px solid var(--rule)}
 .fl li:first-child{border-top:0;padding-top:0}
-.fl .th{font-size:13px;color:var(--red)}
-.fl .t{font-weight:500;font-size:15px;line-height:1.35;margin:0 0 3px}
+.fl .th{font-size:14px;color:var(--red)}
+.fl .t{font-weight:500;font-size:16px;line-height:1.35;margin:0 0 3px}
 .fl .t a{border:0}
-.fl .m{font-size:13px;color:var(--dim)}
+.fl .m{font-size:14px;color:var(--dim)}
 .feat{row-gap:0}
-.feat .all{grid-column:2;justify-self:start;font-size:16px;font-weight:500;color:var(--red);border:0;padding:10px 0;border-top:1px solid var(--rule);width:100%}
+.feat .all{grid-column:2;justify-self:start;font-size:17px;font-weight:500;color:var(--red);border:0;padding:6px 0;border-top:1px solid var(--rule);width:100%}
 .feat .all:hover{color:var(--ink)}
 svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
 /* publications */
@@ -139,10 +142,13 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
 .tk:hover .shot{border-color:var(--red)}
 .tk h2{font-size:18px}
 .tk .m{font-size:12px;color:var(--dim)}
+/* bio */
+#p-bio{align-content:start}
+#p-bio .bp{max-width:72ch;font-size:18px;margin:0}
 /* cv */
 #p-cv{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:clamp(24px,3.5vw,52px)}
 #p-cv>.lede{grid-column:1/-1}
-.tl{display:grid;gap:clamp(8px,2vh,18px);align-content:start}
+.tl{display:grid;gap:clamp(4px,.7vh,8px);align-content:start}
 .tl .row{display:grid;grid-template-columns:250px minmax(0,1fr);gap:14px;align-items:center}
 .tl .nm{font-size:16px}
 .tl .nm b{font-weight:500;display:block}
@@ -152,13 +158,29 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
 .track i.now{background:var(--red)}
 .axis{position:relative;height:16px;margin-left:264px;font-size:12px;color:var(--dim)}
 .axis span{position:absolute;transform:translateX(-50%)}
+.sh{font-size:16px;color:var(--red);margin-bottom:6px}
+.rc{min-height:0;overflow-x:hidden;overflow-y:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.lc{padding-right:28px}
+.sh2{margin-top:clamp(28px,4.5vh,44px)}
+.aw.tc li{display:block;padding:4px 0}
+.aw.tc li span:last-child{display:block;font-size:14px;white-space:normal;margin-top:2px}
+.axis+.sh{margin-top:clamp(28px,4.5vh,44px)}
+.cit{margin-top:14px}
+.cth{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--dim);margin-bottom:6px}
+.cth .lgd{display:flex;align-items:center;gap:8px}
+.cth .seg button{min-height:26px;font-size:13px}
+.cth i{width:12px;height:12px;display:inline-block}
+.cth i.r{background:var(--red);margin-left:10px}
+.cth i.t{background:var(--ink);opacity:.35}
+#cit{display:block;width:100%;height:auto}
+#cit text{font-size:13px}
 .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:clamp(10px,2vh,22px)}
-.figs b{display:block;font-size:clamp(28px,5vh,42px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
-.figs span{font-size:12px;color:var(--dim)}
+.figs b{display:block;font-size:clamp(24px,3.8vh,34px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.figs span{font-size:14px;color:var(--dim)}
 .figs{margin-bottom:6px}
-.src{font-size:12px;color:var(--dim);margin-bottom:clamp(10px,2vh,22px)}
-.src a{color:var(--dim)}
-.aw{list-style:none;margin:0;padding:0;font-size:13px}
+.src{font-size:16px;color:var(--dim);margin-top:6px}
+.src a{color:var(--red)}
+.aw{list-style:none;margin:0;padding:0;font-size:16px}
 .aw li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--rule)}
 .aw li span:last-child{color:var(--dim);white-space:nowrap}
 @media(max-height:700px){.sw p{font-size:13px}.fl .au{display:none}}
@@ -173,7 +195,7 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
  .tab{padding:0 14px;flex:none}.tab kbd{display:none}
  main{overflow-y:auto}
  .panel{position:static;min-height:100%}
- #p-about,#p-software,#p-talks,#p-cv{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+ #p-about,#p-software,#p-talks,#p-cv,#p-bio{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
  .feat{border-left:0;padding-left:0}
  .pubs li{grid-template-columns:minmax(0,1fr)}.pubs .j{text-align:left}
  .foot{padding:0 16px}.foot .hint{display:none}
@@ -192,12 +214,13 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
 
   <header class="top">
     <nav class="tabs" role="tablist" aria-label="Sections">
-      <button class="tab" role="tab" id="t-about" aria-controls="p-about">about <kbd>1</kbd></button>
+      <button class="tab" role="tab" id="t-about" aria-controls="p-about">home <kbd>1</kbd></button>
       <button class="tab" role="tab" id="t-research" aria-controls="p-research">research <kbd>2</kbd></button>
       <button class="tab" role="tab" id="t-publications" aria-controls="p-publications">papers <kbd>3</kbd></button>
       <button class="tab" role="tab" id="t-software" aria-controls="p-software">software <kbd>4</kbd></button>
       <button class="tab" role="tab" id="t-talks" aria-controls="p-talks">talks <kbd>5</kbd></button>
       <button class="tab" role="tab" id="t-cv" aria-controls="p-cv">cv <kbd>6</kbd></button>
+      
     </nav>
     <div class="tr">
     <div class="links">
@@ -216,7 +239,8 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
         <h1>Jess Birky</h1>
         <div class="role">Postdoctoral researcher · University of Oklahoma</div>
         <p class="lt">I completed my PhD in Astronomy at UW in 2026, and BS in physics at UCSD in 2019. I work at the intersection of theory and observation, looking for new ways to use simulations, large surveys, and probabilistic inference to measure the fundamental properties of stars.</p>
-        <p class="lt dim">I also build <a href="https://parallax-presentations.com/">Parallax</a>, open-source software for creating interactive slides for research and teaching. Check out the talks I've made with it <a href="https://birky.net/#talks">here</a>.</p>
+        <p class="lt dim">I also build <a class="rl" href="https://parallax-presentations.com/">Parallax</a>, an open-source software for creating interactive slides for research and teaching. Check out the talks I've made with it <a class="rl" href="https://birky.net/#talks">here</a>.</p>
+        <!-- <p class="lt dim">For more info: <a class="cvl"href="/assets/jbirky_cv.pdf">&gt;&gt; download cv (pdf)</a></p> -->
         <a class="cvl" href="/assets/jbirky_cv.pdf">&gt;&gt; download cv (pdf)</a>
         <div class="kw"><span>stellar variability</span><span>nonlinear dynamics</span><span>bayesian inference</span><span>data visualization</span></div>
       </div>
@@ -258,13 +282,17 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
 
     <section class="panel" role="tabpanel" id="p-cv" aria-labelledby="t-cv" hidden>
       <div class="lede"><h1>Curriculum vitae</h1><a href="/assets/jbirky_cv.pdf">full cv (pdf) ↗</a></div>
-      <div>
+      <div class="rc lc">
+        <div class="sh">timeline</div>
         <div class="tl" id="tl"></div>
         <div class="axis" id="axis"></div>
+        <div class="sh">metrics</div>
+        <div class="figs"><div><b id="s-h">9</b><span>h-index</span></div><div><b id="s-c">290</b><span>total citations</span></div><div><b id="s-f">109</b><span>first author citations</span></div></div>
+        <div class="cit"><div class="cth"><div class="seg" id="cm" role="group" aria-label="Citation counts"><button type="button" data-m="1" aria-pressed="true">cumulative</button><button type="button" data-m="0" aria-pressed="false">per year</button></div><span class="lgd"><i class="t"></i>total <i class="r"></i>refereed</span></div><svg id="cit" viewBox="0 0 640 140" role="img" aria-label="Bar chart of citations received per year, total and from refereed papers"></svg></div>
+        <div class="src" id="s-src">source: <a href="https://scixplorer.org/search/metrics?q=author%3A%22Birky%2C+Jessica%22&amp;sort=date+desc&amp;fromADS=True&amp;ads_compat=1&amp;d=astrophysics">SciX</a> · Dec 2026</div>
       </div>
-      <div>
-        <div class="figs"><div><b id="s-h">7</b><span>h-index</span></div><div><b id="s-c">269</b><span>citations</span></div><div><b id="s-f">120</b><span>as first author</span></div></div>
-        <div class="src" id="s-src">Google Scholar · Dec 2026</div>
+      <div class="rc">
+        <div class="sh">awards</div>
         <ul class="aw">
           <li><span>Wallerstein Dissertation Fellowship</span><span>2025</span></li>
           <li><span>Washington Space Grant Fellowship</span><span>2024</span></li>
@@ -272,12 +300,21 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
           <li><span>NSF Graduate Research Fellowship</span><span>2019–24</span></li>
           <li><span>Max Planck Institute Fellowship</span><span>2017</span></li>
         </ul>
+        <div class="sh sh2">teaching <span class="dim">(8 courses)</span></div>
+        <ul class="aw tc">
+          <li><span>Lead teaching assistant</span><span>Created the UW astro TA training program · 2024 - 2025</span></li>
+          <li><span>ASTR 421: Stellar Theory and Observations</span><span>TA · Winter 2025, Winter 2024</span></li>
+          <li><span>ASTR 101/102: Introduction to Astronomy</span><span>TA · Spring 2024, Summer 2023, Fall 2020</span></li>
+          <li><span>ASTR 150: The Planets</span><span>TA · Fall 2023, Spring 2021, Winter 2021</span></li>
+          <li><span>Guest lecturer</span><span>ASTR 511 (graduate galactic dynamics), ASTR 425 (undergrad cosmology)</span></li>
+        </ul>
       </div>
     </section>
+    
   </main>
 
   <aside class="side" aria-hidden="true">
-    <div class="lbl" id="lbl">about</div>
+    <div class="lbl" id="lbl">home</div>
     <div class="pg" id="pg">1 / 6</div>
   </aside>
 
@@ -291,7 +328,7 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
 <script type="application/json" id="site-data">
 {
 "pubs":[
- {"slug":"birky2026spotgp","t":"Physically Motivated Gaussian Processes for Stellar Variability I: A Starspot Kernel with Differential Rotation","a":["Jessica Birky","Eric Agol","Rory K. Barnes"],"j":"Submitted to AAS Journals, arXiv:2612.08333","y":"2026","u":"https://arxiv.org/abs/2612.08333","f":true},
+ {"slug":"birky2026spotgp","t":"Physically Motivated Gaussian Processes for Stellar Variability I: A Starspot Kernel with Differential Rotation","a":["Jessica Birky","Eric Agol","Rory K. Barnes"],"j":"Submitted ApJS, arXiv:2612.08333","y":"2026","u":"https://arxiv.org/abs/2612.08333","f":true},
  {"slug":"birky2026thesis","t":"The Role of Tides and Differential Rotation in the Angular Momentum Evolution of Low Mass Stars","a":["Jessica Birky"],"j":"PhD thesis, University of Washington","y":"2026","u":"https://hdl.handle.net/1773/57144","f":true},
  {"slug":"barnes2026gj1132b","t":"The Range of Cumulative XUV Flux on GJ 1132 b","a":["Rory Barnes","Laura N. R. do Amaral","Jessica Birky","James R. A. Davenport","Scott Engle","Megan Gialluca","Evgenya L. Shkolnik"],"j":"arXiv e-prints, arXiv:2605.03939","y":"2026","u":"https://arxiv.org/abs/2605.03939","f":false},
  {"slug":"2026arxiv260202267g","t":"A whole-planet model of the Earth without life for terrestrial exoplanet studies","a":["Samantha Gilbert-Janizek","Rory K. Barnes","Peter E. Driscoll","Nicholas F. Wogan","Avi M. Mandell","Jessica L. Birky","Ludmila Carone","Rodolfo Garcia"],"j":"arXiv e-prints, arXiv:2602.02267","y":"2026","u":"https://arxiv.org/abs/2602.02267","f":false},
@@ -319,6 +356,7 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
  {"n":"almanac","c":"tools","tag":"JavaScript","d":"A self-hosted, local-first journal and to-do list that syncs across devices and works offline, with LaTeX equations, linked notes and calendar events.","repo":"jbirky/almanac","docs":null,"demo":null}
 ],
 "featured":[{"theme":"starspots","paper":"birky2026spotgp"},{"theme":"tides","paper":"2025apj-992-133b"},{"theme":"tides","paper":"2025apj-990-124h"},{"theme":"inference","paper":"birky2026alabi"},{"theme":"habitability","paper":"2021rnaas-5-122b"},{"theme":"spectroscopy","paper":"2020apj-892-31b"}],
+"citations":{"source":"NASA ADS","updated":"2026-12-12","years":[{"y":2020,"total":4,"refereed":4},{"y":2021,"total":20,"refereed":13},{"y":2022,"total":29,"refereed":26},{"y":2023,"total":32,"refereed":26},{"y":2024,"total":62,"refereed":53},{"y":2025,"total":55,"refereed":52},{"y":2026,"total":87,"refereed":64}]},
 "talks":{"repo":"jbirky/presentations","branch":"main","pages":"https://birky.net/presentations/","items":[{"folder":"astro_seminar_9_22"},{"folder":"thesis"}]}
 }
 </script>
@@ -379,6 +417,15 @@ $('#tl').innerHTML=TL.slice().reverse().map(r=>{
   const segs=r.seg||[[r.from,r.to]];
   return `<div class="row"><div class="nm"><b>${r.b}</b><span>${r.s}</span></div><div class="track">${segs.map(([a,b])=>`<i class="${r.now?'now':''}" style="left:${pct(a)};width:calc(${pct(b)} - ${pct(a)})"></i>`).join('')}</div></div>`;
 }).join('');
+let cumul=1;
+function drawCit(){const Y0=DATA.citations.years;let a=0,r=0;
+ const C=cumul?Y0.map(c=>({y:c.y,total:a+=c.total,refereed:r+=c.refereed})):Y0;
+ const W=640,H=140,L=40,B=26,T=18,mx=Math.max(...C.map(c=>c.total)),st=cumul?25:5,top=Math.ceil(mx/st/4)*st*4,bw=(W-L)/C.length,Y=v=>T+(H-T-B)*(1-v/top);
+ let o='';for(let v=0;v<=top;v+=top/4)o+=`<line x1="${L}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--rule)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+ C.forEach((c,i)=>{const x=L+i*bw+bw*.2,w=bw*.6;o+=`<rect x="${x}" y="${Y(c.total)}" width="${w}" height="${Y(0)-Y(c.total)}" style="fill:var(--ink);opacity:.35"/><rect x="${x}" y="${Y(c.refereed)}" width="${w}" height="${Y(0)-Y(c.refereed)}" style="fill:var(--red)"/><text x="${x+w/2}" y="${Y(c.total)-5}" text-anchor="middle" style="fill:var(--ink)">${c.total}</text><text x="${x+w/2}" y="${H-7}" text-anchor="middle">${c.y}</text>`});
+ $('#cit').innerHTML=o}
+drawCit();
+$('#cm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cumul=+b.dataset.m;$('#cm').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawCit()});
 $('#axis').innerHTML=[2015,2017,2019,2021,2023,2025,2027].map(y=>`<span style="left:${pct(y)}">${y}</span>`).join('');
 
 let grp=0,who='all';
@@ -400,13 +447,14 @@ renderPubs();
 fetch('/stats.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{
   const n=v=>Number.isFinite(+v)&&v!==null&&v!==''?(+v).toLocaleString('en-US'):null;
   [['#s-h',d.h_index],['#s-c',d.citations],['#s-f',d.first_author_citations]].forEach(([id,v])=>{const t=n(v);if(t)$(id).textContent=t});
+  if(Array.isArray(d.citations_by_year)&&d.citations_by_year.length){DATA.citations.years=d.citations_by_year;drawCit()}
   const [y,m,day]=String(d.updated||'').split('-').map(Number);
   const when=y?new Date(y,(m||1)-1,day||1).toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'}):'';
   const el=$('#s-src');el.textContent='';
   const a=document.createElement(d.url?'a':'span');
   if(d.url)a.href=String(d.url);
   a.textContent=String(d.source||'citations');
-  el.append(a,when?' · updated '+when:'');
+  el.append('source: ',a,when?' · updated '+when:'');
 }).catch(()=>{});
 
 /* selected papers: _data/featured.yml, each entry either `paper: <publication file name>` or its own title/authors/pub/year/url */
@@ -465,7 +513,7 @@ function show(id,focus){
     p.hidden=!on;p.classList.toggle('on',on);
   });
   const i=IDS.indexOf(id);
-  $('#lbl').textContent=id==='publications'?'papers':id;
+  $('#lbl').textContent=id==='publications'?'papers':id==='about'?'home':id;
   $('#pg').textContent=(i+1)+' / '+IDS.length;
   if(focus)tabs[i].focus();
   if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);

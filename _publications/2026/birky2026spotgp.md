@@ -3,7 +3,7 @@ title:          "Physically Motivated Gaussian Processes for Stellar Variability
 date:           2026-12-04 00:00:00 +0000
 selected:       true
 first_author:   true
-pub:            "Submitted to AAS Journals, arXiv:2612.08333"
+pub:            "Submitted ApJS, arXiv:2612.08333"
 pub_date:       "2026"
 cover:          /assets/images/covers/spotgp_fig5.png
 authors:

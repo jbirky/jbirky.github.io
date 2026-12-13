@@ -1,0 +1,12 @@
+# Citations received per year, from NASA ADS metrics for author:"Birky, Jessica" (Dec 2026).
+# total = every citing paper; refereed = citations coming from refereed papers.
+source: NASA ADS
+updated: 2026-12-12
+years:
+  - {y: 2020, total: 4,  refereed: 4}
+  - {y: 2021, total: 20, refereed: 13}
+  - {y: 2022, total: 29, refereed: 26}
+  - {y: 2023, total: 32, refereed: 26}
+  - {y: 2024, total: 62, refereed: 53}
+  - {y: 2025, total: 55, refereed: 52}
+  - {y: 2026, total: 87, refereed: 64}
