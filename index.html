@@ -87,13 +87,25 @@ p{margin:0}
 svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
 /* publications */
 #p-publications{grid-template-rows:auto minmax(0,1fr)}
-/* research: rendered from _includes/research.md */
-#p-research{grid-template-rows:auto minmax(0,1fr)}
-#p-research.solo{grid-template-rows:minmax(0,1fr)}
-.rv{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
-.rv[hidden]{display:none}
+/* research: a grid of project previews (#research), each opening its project (#research/slug); from _data/research.yml */
+#p-research{grid-template-rows:minmax(0,1fr)}
+.rhome{min-height:0;display:grid;grid-auto-rows:max-content;align-content:start;gap:clamp(14px,2.4vh,28px);overflow-y:auto;padding-right:12px;scrollbar-width:thin;scrollbar-color:var(--red) var(--panel)}
+.rhome .lede h2{font-size:clamp(20px,3.2vh,26px)}
+.rgrid+.lede{border-top:1px solid var(--rule);padding-top:clamp(14px,2.4vh,28px);margin-top:clamp(4px,1vh,12px)}
+.rv{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(10px,1.6vh,16px)}
+.rhome[hidden],.rv[hidden]{display:none}
+.rbar{display:flex;justify-content:space-between;gap:16px;font-size:13px}
+.rbar a{color:var(--dim)}
+.rbar a:hover{color:var(--red)}
+.talks.rgrid{grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;min-height:auto;padding-right:0}
+@media(max-width:1100px){.talks.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.talks.rgrid{grid-template-columns:minmax(0,1fr)}}
+.rgrid .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.rgrid .shot .ph{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;font-size:22px;font-weight:700;color:var(--dim)}
+.rgrid .tk p{margin:0;font-size:14px;font-weight:300;color:var(--ink)}
+.rgrid .tk:hover h2{color:var(--red)}
+:root[data-theme=light] .on-dark,:root:not([data-theme=light]) .on-light{display:none!important}
 .rv iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
-.rfull{justify-self:end;font-size:12px;color:var(--dim);margin-top:6px}
 .prose{overflow-y:auto;min-height:0;padding-right:12px;counter-reset:sec;scrollbar-width:thin;scrollbar-color:var(--red) var(--panel)}
 .prose::-webkit-scrollbar{width:8px}
 .prose::-webkit-scrollbar-track{background:var(--panel)}
@@ -245,6 +257,7 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
         <p class="lt">I completed my PhD in Astronomy at UW in 2026, and BS in physics at UCSD in 2019. I work at the intersection of theory and observation, looking for new ways to use simulations, large surveys, and probabilistic inference to measure the fundamental properties of stars.</p>
         <p class="lt dim">I also build <a class="rl" href="https://parallax-presentations.com/">Parallax</a>, an open-source software for creating interactive slides for research and teaching. Check out the talks I've made with it <a class="rl" href="https://birky.net/#talks">here</a>.</p>
         <!-- <p class="lt dim">{% if site.show_bio %}For more info see my <a href="#bio">bio</a> or {% else %}For more info: {% endif %}<a class="cvl"href="{{ '/assets/jbirky_cv.pdf' | relative_url }}">&gt;&gt; download cv (pdf)</a></p> -->
+        <p class="lt dim">Reach out if you'd like to collaborate or go for a unicycle ride!</p>
         <a class="cvl" href="{{ '/assets/jbirky_cv.pdf' | relative_url }}">&gt;&gt; download cv (pdf)</a>
         <div class="kw"><span>stellar variability</span><span>nonlinear dynamics</span><span>bayesian inference</span><span>data visualization</span></div>
       </div>
@@ -252,14 +265,29 @@ svg text{font-family:inherit;font-size:12px;fill:var(--dim)}
     </section>
 
     {% if site.show_research %}
-    <section class="panel{% if site.data.research.size < 2 %} solo{% endif %}" role="tabpanel" id="p-research" aria-labelledby="t-research" hidden>
-      {% if site.data.research.size > 1 %}<div class="lede"><h1>Research</h1><div class="seg" id="rs" aria-label="Research pages">{% for pg in site.data.research %}<button type="button" aria-pressed="false">{{ pg.name }}</button>{% endfor %}</div></div>{% endif %}
-      {% for pg in site.data.research %}
-      <div class="rv"{% unless forloop.first %} hidden{% endunless %}>
-        {% if pg.embed %}<iframe data-src="{{ pg.embed | remove_first: '/' }}" title="{{ pg.name }}"></iframe>{% if pg.full %}<a class="rfull" href="{{ pg.full | remove_first: '/' }}">open full page ↗</a>{% endif %}
+    <section class="panel" role="tabpanel" id="p-research" aria-labelledby="t-research" hidden>
+      <div class="rhome" id="rhome">
+        {% assign ongoing = site.data.research | where_exp: "pg", "pg.past != true" %}{% assign past = site.data.research | where_exp: "pg", "pg.past == true" %}
+        {% for group in (1..2) %}{% if group == 1 %}{% assign pgs = ongoing %}{% else %}{% assign pgs = past %}{% endif %}
+        <div class="lede"><h2>{% if group == 1 %}Ongoing projects{% else %}Past projects{% endif %}</h2></div>
+        <div class="talks rgrid">
+          {% for pg in pgs %}
+          <a class="tk" href="{% if pg.link %}{{ pg.link }}{% else %}#research/{{ pg.slug }}{% endif %}">
+            <div class="shot">{% if pg.image %}<img{% if pg.image_light %} class="on-dark"{% endif %} src="{{ pg.image | remove_first: '/' }}" alt="" loading="lazy">{% if pg.image_light %}<img class="on-light" src="{{ pg.image_light | remove_first: '/' }}" alt="" loading="lazy">{% endif %}{% else %}<span class="ph" aria-hidden="true">{{ pg.name }}</span>{% endif %}</div>
+            <h2>{{ pg.name }}</h2>
+            {% if pg.description %}<p>{{ pg.description }}</p>{% endif %}
+          </a>
+          {% endfor %}
+        </div>
+        {% endfor %}
+      </div>
+      {% for pg in site.data.research %}{% unless pg.link %}
+      <div class="rv" data-slug="{{ pg.slug }}" hidden>
+        <div class="rbar"><a class="rback" href="#research">← all projects</a>{% if pg.embed %}<a href="{{ pg.embed | remove_first: '/' }}">open full page ↗</a>{% endif %}</div>
+        {% if pg.embed %}<iframe data-src="{{ pg.embed | remove_first: '/' }}" title="{{ pg.name }}"></iframe>
         {% else %}{% capture research %}{% include {{ pg.include }} %}{% endcapture %}<div class="prose">{{ research | markdownify }}</div>{% endif %}
       </div>
-      {% endfor %}
+      {% endunless %}{% endfor %}
     </section>
     {% endif %}
 
@@ -477,14 +505,18 @@ function loadTalks(){
   });
 }
 
-/* ---------- research pages: switcher; embedded pages load when first opened ---------- */
-const rsb=[...document.querySelectorAll('#rs button')],rvs=[...document.querySelectorAll('#p-research .rv')];
-function rshow(i){
-  rsb.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
-  rvs.forEach((v,j)=>{v.hidden=i!==j;const f=v.querySelector('iframe[data-src]');if(i===j&&f&&!f.getAttribute('src')&&!$('#p-research').hidden)f.src=f.dataset.src});
+/* ---------- research: previews (#research) or one project (#research/slug); embedded pages load when first opened ---------- */
+const rhome=$('#rhome'),rvs=[...document.querySelectorAll('#p-research .rv')];
+/* returns the slug now open, or '' for the previews (also when the slug is unknown) */
+function rshow(slug){
+  const was=rvs.find(v=>!v.hidden),now=rvs.find(v=>v.dataset.slug===slug);
+  const inside=$('#p-research').contains(document.activeElement);
+  rhome.hidden=!!now;rvs.forEach(v=>{v.hidden=v!==now});
+  if(now){const f=now.querySelector('iframe[data-src]');if(f&&!f.getAttribute('src'))f.src=f.dataset.src}
+  /* the link just used is now hidden: move focus to its counterpart */
+  if(inside&&now!==was){const t=now?now.querySelector('.rback'):rhome.querySelector(`a[href="#research/${was.dataset.slug}"]`);if(t)t.focus()}
+  return now?slug:'';
 }
-let rcur=0;
-rsb.forEach((b,i)=>b.addEventListener('click',()=>{rcur=i;rshow(i)}));
 
 /* ---------- tabs ---------- */
 /* tabs come from the page, so a tab left out by Liquid (e.g. research) drops out of the keys too */
@@ -492,7 +524,8 @@ const IDS=[...document.querySelectorAll('[role=tab]')].map(t=>t.id.slice(2));
 const tabs=IDS.map(id=>$('#t-'+id));
 tabs.forEach((t,i)=>t.querySelector('kbd').textContent=i+1);
 $('#nk').textContent='1–'+IDS.length;
-function show(id,focus){
+function show(to,focus){
+  let [id,sub='']=to.split('/');
   if(!IDS.includes(id))id='about';
   IDS.forEach((k,i)=>{
     const on=k===id,p=$('#p-'+k);
@@ -503,15 +536,16 @@ function show(id,focus){
   $('#lbl').textContent=id==='publications'?'papers':id==='about'?'home':id;
   $('#pg').textContent=(i+1)+' / '+IDS.length;
   if(focus)tabs[i].focus();
-  if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);
   if(id==='talks')loadTalks();
-  if(id==='research')rshow(rcur);
+  sub=id==='research'?rshow(sub):'';
+  const h=id+(sub&&'/'+sub);
+  if(location.hash.slice(1)!==h)history.replaceState(null,'','#'+h);
 }
 tabs.forEach((t,i)=>t.addEventListener('click',()=>show(IDS[i])));
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey)return;
-  const cur=IDS.indexOf(location.hash.slice(1)||'about');
+  const cur=IDS.indexOf(location.hash.slice(1).split('/')[0]||'about');
   if(e.key>='1'&&e.key<=String(IDS.length)){show(IDS[+e.key-1]);return}
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
     if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;

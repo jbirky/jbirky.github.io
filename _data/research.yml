@@ -1,9 +1,54 @@
-# Pages of the research tab on the homepage, in order. The first one opens by default.
-# Each page has a `name` (its button) and either:
-#   include: a Markdown file in _includes/ (written as text, shown with the site's styling), or
-#   embed:   an HTML page in this repo (path from the repo root), shown full size inside the tab (it loads when first opened);
-#            `full` (optional) adds an "open full page" link to it.
+# Projects of the research tab on the homepage, in order. The tab opens on a grid of
+# previews; clicking one opens the project. To add a project, add an entry here.
+#
+# Fields:
+#   slug         short id used in the link: birky.net/#research/<slug> (required)
+#   name         title shown under the preview (required)
+#   description  one or two sentences shown under the title (optional)
+#   past         true puts the project under "Past projects" instead of "Ongoing projects" (optional)
+#   image        preview image, 16:9, e.g. 1280x720 (optional; a plain panel with the name is shown without it)
+#   image_light  version of the preview for light mode (optional; `image` is used in both without it)
+#
+# and one of these for what the preview opens:
+#   embed:    an HTML page in this repo (path from the repo root), shown inside the tab (it loads when first opened)
+#   include:  a Markdown file in _includes/ (written as text, shown with the site's styling)
+#   link:     any other URL; the preview goes straight there
 
-- name: starspot gp
+- slug: starspot-gp
+  name: Starspot GP
+  description: >-
+    Physically motivated Gaussian processes for inferring starspot properties from
+    stellar lightcurves, with an interactive model of what Kepler observes.
+  image: /assets/images/research/starspot-gp-dark.png
+  image_light: /assets/images/research/starspot-gp-light.png
   embed: /research/starspot-gp.html
-  full: /research/starspot-gp.html
+
+- slug: m-dwarfs
+  name: M Dwarfs in APOGEE
+  description: >-
+    Temperatures and metallicities for 5,875 M dwarfs from a data-driven model of
+    their infrared spectra, with an interactive version of the model.
+  past: true
+  image: /assets/images/research/mdwarf-cannon-dark.png
+  image_light: /assets/images/research/mdwarf-cannon-light.png
+  embed: /research/mdwarf-cannon.html
+
+- slug: binary-tides
+  name: Tides in Binary Stars
+  description: >-
+    How tides reshape the spins and orbits of low-mass binary stars, with an
+    interactive animation of the constant phase lag and constant time lag models.
+  past: true
+  image: /assets/images/research/binary-tides-dark.png
+  image_light: /assets/images/research/binary-tides-light.png
+  embed: /research/binary-tides.html
+
+- slug: alabi
+  name: Active Learning for Bayesian Inference
+  description: >-
+    alabi trains a Gaussian process to stand in for slow models, choosing each
+    training point as it learns, with an interactive diagram of the training loop.
+  past: true
+  image: /assets/images/research/alabi-loop-dark.png
+  image_light: /assets/images/research/alabi-loop-light.png
+  embed: /research/alabi.html

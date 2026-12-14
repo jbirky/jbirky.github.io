@@ -12,10 +12,6 @@ show_bio: false
 
 # Build settings
 markdown: kramdown
-plugins:
-  - jekyll-email-protect
 
 collections:
   - publications
-  - news
-  - showcase

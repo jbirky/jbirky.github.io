@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALABI</title>
+<meta name="description" content="ALABI: active learning for accelerated Bayesian inference (Birky and Barnes 2026), with an interactive diagram of the training loop: a Gaussian process surrogate that picks its own next training point.">
+<!-- Shown inside the research tab of birky.net (in an iframe, without its own rail, links bar and footer),
+     and also works as a page of its own. The Gaussian process runs in the browser; nothing is precomputed. -->
+<script>try{if(window.self!==window.top)document.documentElement.classList.add('embed')}catch(e){document.documentElement.classList.add('embed')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" onload="window.eqReady&&window.eqReady()"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* same tokens and panel layout as research/starspot-gp.html */
+:root{color-scheme:dark;--bg:#1d1d1d;--panel:#262626;--ink:#efede8;--dim:#929089;--rule:#363635;--red:#c4433c;--on-red:#fff;
+ --cool:#5b8fc7;--mid:#8b8983;--warm:#c4433c;--s0:#6b2b27;--s1:#c4433c;--s2:#fbe3d6}
+:root[data-theme=light]{color-scheme:light;--bg:#f2f1ed;--panel:#e8e6e1;--ink:#151515;--dim:#66645f;--rule:#d3d1cb;--red:#205e93;
+ --cool:#205e93;--mid:#a3a19b;--warm:#b5532a;--s0:#8fb6d6;--s1:#205e93;--s2:#0a2238}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:20px/1.55 'IBM Plex Sans',system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
+a:hover{color:var(--red);border-color:var(--red)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+button,select{font:inherit;color:inherit}
+.app{height:100%;display:grid;grid-template-columns:72px minmax(0,1fr) 92px;grid-template-rows:60px minmax(0,1fr) 46px;grid-template-areas:"rail top top" "rail main side" "rail foot side"}
+.rail{grid-area:rail;background:var(--red);color:var(--on-red);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:22px 0}
+.rail .nm{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.rail .af{writing-mode:vertical-rl;transform:rotate(180deg);font-size:16px;font-weight:500;opacity:.9;white-space:nowrap}
+.rail .dot{width:14px;height:14px;border-radius:50%;background:var(--on-red)}
+.top{grid-area:top;display:flex;align-items:stretch;justify-content:space-between;border-bottom:1px solid var(--rule)}
+.tr{display:flex;align-items:stretch;margin-left:auto}
+.links{display:flex;align-items:center;gap:18px;padding:0 24px;font-size:13px;color:var(--dim)}
+.links a{border:0}
+.mode{font-size:13px;color:var(--dim);background:none;border:0;border-left:1px solid var(--rule);padding:0 20px;min-width:44px;cursor:pointer;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.mode:hover{color:var(--ink)}
+.mode i{width:14px;height:14px;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+main{grid-area:main;position:relative;overflow:hidden}
+.panel{position:absolute;inset:0;padding:clamp(20px,3.2vh,36px) clamp(20px,3vw,44px);display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3.2vh,36px);align-content:start;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--red) var(--panel)}
+.side{grid-area:side;border-left:1px solid var(--rule);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0}
+.side .lbl{writing-mode:vertical-rl;font-weight:800;font-size:clamp(34px,7.4vh,64px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.foot{grid-area:foot;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(20px,3vw,44px);font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden}
+h1{font-size:clamp(30px,5.6vh,46px);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:0}
+p{margin:0}
+sub,sup{line-height:0;font-size:.72em}
+.dim{color:var(--dim)}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:16px}
+.lt{font-weight:300}
+.lede{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap}
+.th{font-size:22px;font-weight:500;line-height:1.25;color:var(--red)}
+.v{writing-mode:vertical-rl;transform:rotate(180deg);font-size:16px;font-weight:500;color:var(--red);white-space:nowrap;align-self:start}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--rule);justify-self:start}
+.seg button{font-size:18px;background:none;color:var(--dim);border:0;border-right:1px solid var(--rule);padding:0 14px;min-height:36px;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.stp{font-size:18px;color:var(--dim);background:none;border:1px solid var(--rule);padding:3px 12px;cursor:pointer;min-height:36px}
+.stp:hover{color:var(--ink)}
+.stp[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--on-red)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(12px,2vh,20px);align-content:start}
+.sec+.sec{border-top:1px solid var(--rule);padding-top:clamp(20px,3.2vh,36px)}
+.sec a.k{color:var(--red);border-bottom-color:var(--red)}
+.sec a.k:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.cap{font-size:18px;line-height:1.45}
+.prose{display:grid;gap:10px}
+.prose strong{font-weight:500;color:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule)}
+.figs div{padding:12px 16px;border-left:1px solid var(--rule)}
+.figs div:first-child{border-left:0}
+.figs b{display:block;font-size:clamp(26px,3vw,38px);font-weight:700;letter-spacing:-.03em;line-height:1.15}
+.figs span{display:block;font-size:17px;line-height:1.35;color:var(--dim)}
+.eq{padding:16px 22px;border:1px solid var(--rule);overflow-x:auto;font-size:clamp(17px,1.7vw,23px)}
+.eq .katex-display{margin:0;text-align:left}.eq .katex-display>.katex{text-align:left}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(20px,2.4vw,36px);align-items:start}
+.ic{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;align-content:start}
+.lg{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:16px}
+.li{display:inline-flex;align-items:center;gap:8px}
+.li[hidden]{display:none}
+.li i{display:inline-block;flex:none}
+.li .ln{width:26px;height:0;border-top:2px solid var(--ink)}
+.li .ln.r{border-color:var(--red)}
+.li .ln.d{border-top:1.5px solid var(--dim)}
+.li .ln.da{border-top:1.5px dashed var(--ink)}
+.li .pt{width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.li .pt.r{background:var(--red)}
+.li .pt.o{background:none;border:2px solid var(--red)}
+.li .bd{width:26px;height:12px;background:var(--dim);opacity:.4}
+.ramp{display:flex;align-items:center;gap:10px;font-size:16px;font-variant-numeric:tabular-nums}
+.ramp i{width:150px;height:10px;display:block}
+canvas{display:block;width:100%}
+.sq{height:clamp(300px,52vh,400px)}
+.ro{font-size:16px;min-height:1.5em;font-variant-numeric:tabular-nums}
+ul.fd{margin:0;padding-left:1.1em;display:grid;gap:6px}
+ul.fd li::marker{color:var(--red)}
+/* the training loop */
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 34px}
+.st{position:relative;border:1px solid var(--rule);background:none;padding:9px 12px 10px;text-align:left;cursor:pointer;display:grid;align-content:start;gap:2px;line-height:1.3;transition:border-color .2s}
+.st b{font-size:18px;font-weight:500}
+.st b i{font-style:normal;color:var(--dim);font-weight:400;margin-right:6px}
+.st span{font-size:16px;color:var(--dim);font-variant-numeric:tabular-nums}
+.st:hover b{color:var(--red)}
+.st[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 3px 0 var(--red)}
+.st[aria-pressed=true] b,.st[aria-pressed=true] b i{color:var(--red)}
+.st:not(:last-child)::after{content:"→";position:absolute;right:-29px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--dim);pointer-events:none}
+.back{position:relative;height:30px;margin:0 12% 0 12%;border:1px solid var(--dim);border-top:0}
+.back::before{content:"";position:absolute;left:-5px;top:0;border:4.5px solid transparent;border-top:0;border-bottom:8px solid var(--dim)}
+.back span{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);background:var(--bg);padding:0 12px;font-size:16px;line-height:20px;color:var(--dim);white-space:nowrap}
+#xg{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.34fr);gap:14px clamp(20px,2.4vw,36px);align-items:start}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:18px}
+.bar .it{flex:1 1 200px;display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar .it input{flex:1;min-width:60px;height:28px;margin:0;accent-color:var(--red)}
+#gp{height:470px;cursor:crosshair;touch-action:pan-y}
+.px{height:270px}
+#say{font-size:18px;line-height:1.45;min-height:2.9em}
+#say b{font-weight:500}
+.ct{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;border-left:1px solid var(--rule);padding-left:clamp(14px,1.6vw,22px)}
+.cb{display:grid;gap:14px;align-content:start}
+.gr{display:grid;gap:5px;font-size:18px}
+.gr .seg{justify-self:stretch;flex-wrap:nowrap}
+.gr .seg button{flex:1 1 auto;font-size:16px;padding:0 6px;min-height:34px}
+.rg{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:10px;font-size:18px}
+.rg output{font-weight:500}
+.rg input{grid-column:1/-1;width:100%;height:28px;margin:0;accent-color:var(--red)}
+.cb select{width:100%;background:var(--bg);border:1px solid var(--rule);padding:6px 8px;font-size:16px;min-height:38px}
+#aeq{font-size:clamp(16px,1.5vw,20px);padding:12px 18px;min-height:3.4em;display:flex;align-items:center}
+pre{margin:0;border:1px solid var(--rule);padding:16px 20px;overflow-x:auto;font:15px/1.6 'JetBrains Mono',ui-monospace,monospace}
+pre i{font-style:normal;color:var(--dim)}
+.li .da{width:26px;height:0;border-top:2px dashed var(--ink)}
+.li .band{width:26px;height:12px;background:var(--red);opacity:.28}
+.li .ring{width:12px;height:12px;border-radius:50%;border:2px solid var(--red)}
+html.embed .rail,html.embed .top,html.embed .side,html.embed .foot{display:none}
+html.embed .app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);grid-template-areas:"main"}
+html.embed .panel{padding:2px 14px 24px 2px}
+html.embed h1{font-size:clamp(22px,3.6vh,30px)}
+html.embed #gp{height:420px}
+button:disabled{opacity:.45;cursor:default}
+@media(max-width:1000px){#xg{grid-template-columns:minmax(0,1fr)}.ct{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:14px}}
+@media(max-width:820px){
+ #xg.d2 #gp{height:860px!important}
+ body{overflow:auto;font-size:18px}
+ .app{height:auto;min-height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) 40px;grid-template-areas:"rail" "top" "main" "foot"}
+ .rail{flex-direction:row;padding:12px 16px}.rail .nm,.rail .af{writing-mode:horizontal-tb;transform:none}.rail .nm{font-size:22px}
+ .side,.links,.rail .af{display:none}.mode span{display:none}.mode{padding:0 15px}
+ main{overflow:visible}.panel{position:static;overflow:visible;padding:20px 16px}
+ html.embed .app{height:100%;grid-template-rows:minmax(0,1fr);grid-template-areas:"main"}html.embed main{overflow:hidden}html.embed .panel{position:absolute;overflow-y:auto;padding:2px 4px 24px 2px}
+ .two{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border-left:0}.figs div:nth-child(n+3){border-top:1px solid var(--rule)}
+ .loop{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 34px}.st:nth-child(2)::after{display:none}
+ .back{border:0;margin:8px 0 0;height:auto}.back::before{display:none}.back span{position:static;transform:none;padding:0;white-space:normal}.back span::before{content:"↺ "}
+ .foot{padding:0 16px}.foot .hint{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="rail"><div class="nm">alabi</div><div class="af">Bayesian Inference</div><div class="dot" aria-hidden="true"></div></aside>
+<header class="top"><div class="tr"><div class="links">
+<a href="https://arxiv.org/abs/2603.18259">arxiv ↗</a><a href="https://github.com/jbirky/alabi">code ↗</a><a href="https://alabi.readthedocs.io">docs ↗</a><a href="https://birky.net">birky.net ↗</a></div>
+<button class="mode" id="mode" type="button" aria-label="Switch colour mode"><i aria-hidden="true"></i><span>light</span></button></div></header>
+<main><section class="panel" id="pm">
+
+<div class="sec" id="paper">
+  <div class="lede"><h1>Active learning for accelerated Bayesian inference</h1><span class="dim mono">alabi</span></div>
+  <p class="cap dim">Birky &amp; Barnes 2026, <a class="k" target="_top" href="https://arxiv.org/abs/2603.18259">arXiv:2603.18259</a> · <a class="k" target="_top" href="https://github.com/jbirky/alabi">code</a> · <a class="k" target="_top" href="https://alabi.readthedocs.io">docs</a></p>
+  <div class="prose lt dim">
+    <p>Measuring the parameters of a model with Markov chain Monte Carlo (MCMC) can take millions of likelihood evaluations. If each one runs a simulation that takes seconds or minutes, that is out of reach.</p>
+    <p><strong>alabi</strong> is an open-source Python package that gets around this with a surrogate. It trains a Gaussian process (GP) to predict the log-probability from a small number of model runs, then lets the MCMC sample the GP instead. The trick is in choosing those runs well: after each one, the GP works out where another would teach it the most.</p>
+  </div>
+  <div class="figs">
+    <div><b>10–1000×</b><span>faster MCMC when the model takes about 1 s or more to run</span></div>
+    <div><b>64</b><span>dimensions in the largest problem tested</span></div>
+    <div><b>&lt; 1%</b><span>average error in up to 64 dimensions, within 1000 iterations</span></div>
+    <div><b>4</b><span>samplers: emcee, dynesty, multinest and ultranest</span></div>
+  </div>
+</div>
+
+<div class="sec" id="train">
+  <div class="lede"><h1>The training loop</h1><span class="dim mono">fit → score → run → add</span></div>
+  <p class="lt dim">Pretend the dashed curve is a slow model, and we only learn its value where we run it. Step through the loop, or press play, and watch the GP learn it. You can also click the plot to pick the next point yourself.</p>
+  <div><div class="loop" id="loop" role="group" aria-label="Steps of the training loop">
+    <button class="st" type="button" data-s="0"><b><i>1</i>fit the GP</b><span id="b0"></span></button>
+    <button class="st" type="button" data-s="1"><b><i>2</i>score every point</b><span id="b1"></span></button>
+    <button class="st" type="button" data-s="2"><b><i>3</i>run the model</b><span id="b2"></span></button>
+    <button class="st" type="button" data-s="3"><b><i>4</i>add the point</b><span id="b3"></span></button>
+  </div><div class="back" aria-hidden="true"><span id="bk"></span></div></div>
+  <div id="xg">
+    <div class="ic" style="gap:12px">
+      <div class="bar"><button type="button" class="stp" id="stepb">step</button><button type="button" class="stp" id="play" aria-pressed="false">play</button><button type="button" class="stp" id="fast" aria-pressed="false">fast</button><button type="button" class="stp" id="rst">start over</button>
+        <div class="it"><label for="itr" id="itl"></label><input type="range" id="itr" min="0" max="25" step="1" value="0" aria-label="Active learning iteration"></div></div>
+      <p id="say" role="status"></p>
+      <canvas id="gp" role="img"></canvas>
+      <div class="lg" id="lg1"></div>
+    </div>
+    <aside class="ct"><span class="v">controls</span><div class="cb">
+      <div class="gr"><label for="fn">function to learn</label><select id="fn"><option value="peaks">two peaks (1D)</option><option value="bumpy">bumpy curve (1D)</option><option value="rosen">Rosenbrock (2D)</option><option value="gauss">Gaussian (2D)</option></select></div>
+      <div class="gr"><span>acquisition function</span><div class="seg" id="acq" role="group" aria-label="Acquisition function"><button type="button" data-v="bape">BAPE</button><button type="button" data-v="agp">AGP</button><button type="button" data-v="jones">Jones</button></div></div>
+      <div class="gr"><span>kernel</span><div class="seg" id="kernel" role="group" aria-label="Kernel"><button type="button" data-v="se">exp²</button><button type="button" data-v="m52">Matérn 5/2</button><button type="button" data-v="m32">3/2</button></div></div>
+      <div class="gr"><span>re-optimize hyperparameters every</span><div class="seg" id="every" role="group" aria-label="Iterations between hyperparameter optimizations"><button type="button" data-v="1">1</button><button type="button" data-v="5">5</button><button type="button" data-v="10">10</button><button type="button" data-v="0">never</button></div></div>
+      <div class="rg"><label for="n0">initial points</label><output for="n0" id="on0"></output><input type="range" id="n0" min="3" max="15" step="1"></div>
+      <button type="button" class="stp" id="seed" style="justify-self:start">new initial sample</button>
+    </div></aside>
+  </div>
+  <div class="ic" style="gap:10px"><div class="eq" id="aeq" role="math"></div><p class="cap dim" id="aq"></p></div>
+  <div class="two">
+    <div class="ic"><div class="th">posterior</div><canvas class="px" id="po" role="img"></canvas><div class="lg" id="lg2"></div></div>
+    <div class="ic"><div class="th">distance from the true posterior</div><canvas class="px" id="kl" role="img" aria-label="KL divergence between the true and surrogate posterior against the number of model runs, for active learning and for evenly spread points"></canvas><div class="lg"><span class="li"><i class="ln r"></i>active learning</span><span class="li"><i class="ln d"></i>the same number of evenly spread points</span></div></div>
+  </div>
+  <p class="cap dim">The distance is the Kullback–Leibler divergence, computed on a grid; lower is better, and 0 means identical. In one smooth dimension evenly spread points can do just as well. Active learning earns its keep when the posterior fills a small part of the prior: try the Rosenbrock function with a Matérn 5/2 kernel. The GP here runs live in your browser and is a small version of alabi's loop, not the package itself.</p>
+</div>
+
+<div class="sec" id="found">
+  <h1>What we found</h1>
+  <div class="prose lt dim"><ul class="fd">
+    <li><strong>Start with about 10 points per dimension.</strong> For well-behaved posteriors that is often enough. If the error on held-out test points is still too high, add active learning iterations in batches of the same size.</li>
+    <li><strong>The kernel matters.</strong> The smooth exponential squared kernel wins on broad features like the Gaussian and Rosenbrock functions. Matérn 3/2 does better on sharp or repeated ones, where the exponential squared kernel stalls.</li>
+    <li><strong>It is for slow models.</strong> Training has its own cost, so below about 1 s per evaluation it is usually faster to run the MCMC directly.</li>
+    <li><strong>Choose the sampler to suit the posterior.</strong> Nested samplers are more reliable when there are several modes or strong degeneracies; emcee is simpler to set up for a single mode.</li>
+  </ul></div>
+</div>
+
+<div class="sec" id="use">
+  <h1>Use it</h1>
+  <p class="lt dim">The two-peaks example above, in alabi:</p>
+<pre tabindex="0">import numpy as np
+from alabi import SurrogateModel
+
+def lnp(x):
+    d1 = 0.6 * np.exp(-(x + 2)**2/2)
+    d2 = 0.4 * np.exp(-(x - 2)**2/2)
+    return np.log((d1 + d2)/np.sqrt(2*np.pi))
+
+sm = SurrogateModel(lnlike_fn=lnp, bounds=[(-5,5)], savedir="results/")
+sm.init_samples(ntrain=10, sampler="sobol")                  <i># initial points</i>
+sm.init_gp(kernel="ExpSquaredKernel", fit_amp=True, fit_mean=True, white_noise=-12)
+sm.active_train(niter=20, algorithm="bape", gp_opt_freq=5)   <i># the loop</i>
+sm.run_dynesty()                                             <i># sample the surrogate</i></pre>
+</div>
+</section></main>
+<aside class="side" aria-hidden="true"><div class="lbl" id="lbl">paper</div></aside>
+<footer class="foot"><span>live GP, not a recording</span><span class="hint">L for light/dark</span><span>Birky &amp; Barnes 2026</span></footer>
+</div>
+<script>
+"use strict";
+/* ---------- a small version of alabi's training loop: GP regression + active learning ----------
+   Same steps as SurrogateModel.active_train: maximize the acquisition function, run the model there, refit the GP,
+   and re-optimize the hyperparameters every few iterations. Two simplifications: the maximum is searched on a grid and then
+   refined (alabi uses a gradient optimizer), and the GP mean and amplitude are solved in closed form for each length scale. */
+const FN={
+  bumpy:{d:1,b:[[-2,3]],f:([x])=>-Math.sin(3*x)-x*x+.7*x},                                           // Fig. 4 of the paper
+  peaks:{d:1,b:[[-5,5]],f:([x])=>Math.log((.6*Math.exp(-((x+2)**2)/2)+.4*Math.exp(-((x-2)**2)/2))/Math.sqrt(2*Math.PI))}, // Sec. 3.1
+  gauss:{d:2,b:[[-3,3],[-3,3]],f:([x,y])=>-.5*(.1*x*x+.2*x*y+.2*y*y)/.01-Math.log(2*Math.PI*.1)},    // covariance [[.2,-.1],[-.1,.1]]
+  rosen:{d:2,b:[[-5,5],[-5,5]],f:([x,y])=>-((x-1)**2)/100-(x*x-y)**2}};
+const KER={se:r2=>Math.exp(-.5*r2),m52:r2=>{const s=Math.sqrt(5*r2);return(1+s+s*s/3)*Math.exp(-s)},m32:r2=>{const s=Math.sqrt(3*r2);return(1+s)*Math.exp(-s)}};
+const halton=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b)}return r};
+const erf=x=>{const t=1/(1+.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x<0?-y:y};
+/* acquisition functions: utility.py, as functions of the predicted mean, variance and the best value so far */
+const ACQ={
+  bape:(m,v)=>v<=0?-Infinity:2*m+v+(v>30?v:Math.log(Math.expm1(v))),
+  agp:(m,v)=>v<=0?-Infinity:m+.5*Math.log(2*Math.PI*Math.E*v),
+  jones:(m,v,best)=>{if(v<=0)return 0;const s=Math.sqrt(v),a=m-best-.01,z=a/s;return Math.max(0,a*.5*(1+erf(z/Math.SQRT2))+s*Math.exp(-z*z/2)/Math.sqrt(2*Math.PI))}};
+function chol(X,ker,l,nug){const n=X.length,L=new Array(n);for(let i=0;i<n;i++){const R=L[i]=new Float64Array(i+1);for(let j=0;j<=i;j++){let r2=0;for(let k=0;k<l.length;k++){const d=(X[i][k]-X[j][k])/l[k];r2+=d*d}let s=i===j?1+nug:ker(r2);const Q=L[j];for(let k=0;k<j;k++)s-=R[k]*Q[k];if(i===j){if(!(s>0))return null;R[i]=Math.sqrt(s)}else R[j]=s/Q[j]}}return L}
+const fwd=(L,y)=>{const n=L.length,a=new Float64Array(n);for(let i=0;i<n;i++){let s=y[i];const R=L[i];for(let k=0;k<i;k++)s-=R[k]*a[k];a[i]=s/R[i]}return a};
+/* a small nugget (1e-8 of the amplitude) keeps K well conditioned, like alabi's white_noise setting */
+/* profile log marginal likelihood of the length scales; also returns the closed-form mean and amplitude */
+function prof(X,y,ker,l){const n=X.length;let nug=1e-8,L=null;while(!(L=chol(X,ker,l,nug))){nug*=10;if(nug>1e-3)return{v:-1e300}}
+  const a=fwd(L,y),o=fwd(L,new Float64Array(n).fill(1));let oo=0,oa=0;for(let i=0;i<n;i++){oo+=o[i]*o[i];oa+=o[i]*a[i]}const m=oa/oo;let q=0,ld=0;for(let i=0;i<n;i++){q+=(a[i]-m*o[i])**2;ld+=Math.log(L[i][i])}const A=Math.max(q/n,1e-12);return{v:-.5*n*Math.log(A)-ld-.5*n,m,A,nug,l}}
+const LR=[-1,1];// log10 of the length scale, for inputs scaled to [0,1]: the starting range the paper recommends
+function optimize(X,y,ker,prev){const d=X[0].length;let best={v:-Infinity},c=null;const at=p=>{const r=prof(X,y,ker,p.map(q=>10**q));if(r.v>best.v){best=r;c=p}};if(prev)at(prev.map(Math.log10));const N=d===1?25:prev?5:9,g=i=>LR[0]+(LR[1]-LR[0])*i/(N-1);
+  if(d===1)for(let i=0;i<N;i++)at([g(i)]);else for(let i=0;i<N;i++)for(let j=0;j<N;j++)at([g(i),g(j)]);
+  for(let h=(LR[1]-LR[0])/(N-1)/2;h>.008;){const v0=best.v,c0=c;for(let k=0;k<d;k++)for(const s of[-h,h]){const p=c0.slice();p[k]=Math.min(LR[1],Math.max(LR[0],p[k]+s));at(p)}if(best.v<=v0+1e-9)h/=2}return best}
+class Run{
+  constructor(o){Object.assign(this,o);this.F=FN[o.fn];const{d,b}=this.F;this.d=d;this.g=d===1?401:57;this.N=d===1?this.g:this.g*this.g;this.P=[];for(let j=0;j<this.N;j++)this.P.push(d===1?[j/(this.g-1)]:[j%this.g/(this.g-1),Math.floor(j/this.g)/(this.g-1)]);
+    this.tr=Float64Array.from(this.P,p=>this.F.f(this.un(p)));this.X=[];this.y=[];this.who=[];for(let i=0;i<o.n0;i++)this.push(this.seq(i),0);this.ker=KER[o.kernel];this.sn=[];this.fit(true);this.snap()}
+  un(p){return p.map((u,k)=>this.F.b[k][0]+u*(this.F.b[k][1]-this.F.b[k][0]))}
+  seq(i){return[2,3].slice(0,this.d).map((b,k)=>(halton(i+1,b)+this.shift[k])%1)}                  // evenly spread (shifted Halton)
+  push(p,w){this.X.push(p);this.y.push(this.F.f(this.un(p)));this.who.push(w)}
+  fit(opt){// full refit: factorize K and solve against every grid point
+    if(opt){const h=optimize(this.X,this.y,this.ker,this.l);this.l=h.l;this.re=true}else this.re=false;this.nug=1e-8;while(!(this.L=chol(this.X,this.ker,this.l,this.nug)))this.nug*=10;this.solve()}
+  solve(){const n=this.X.length,h=prof(this.X,this.y,this.ker,this.l);if(this.re){this.m=h.m;this.A=h.A}
+    const a=fwd(this.L,this.y.map(v=>v-this.m)),N=this.N,mu=new Float64Array(N).fill(this.m),va=new Float64Array(N).fill(1),w=new Float64Array(n);
+    for(let j=0;j<N;j++){const p=this.P[j];let s=0,q=0;for(let i=0;i<n;i++){let r=this.kv(this.X[i],p);const R=this.L[i];for(let k=0;k<i;k++)r-=R[k]*w[k];w[i]=r/=R[i];s+=r*a[i];q+=r*r}mu[j]+=s;va[j]=Math.max(0,1-q)*this.A}this.a=a;this.mu=mu;this.va=va}
+  kv(x,p){let r2=0;for(let k=0;k<this.d;k++){const e=(x[k]-p[k])/this.l[k];r2+=e*e}return this.ker(r2)}
+  predict(p){const n=this.X.length,w=fwd(this.L,this.X.map(x=>this.kv(x,p)));let s=this.m,q=0;for(let i=0;i<n;i++){s+=w[i]*this.a[i];q+=w[i]*w[i]}return[s,Math.max(0,1-q)*this.A]}
+  snap(){// what the GP looks like now, the acquisition function, and where it wants to go next
+    const best=Math.max(...this.y),u=ACQ[this.acq],U=new Float64Array(this.N);let j=0;for(let i=0;i<this.N;i++){U[i]=u(this.mu[i],this.va[i],best);if(U[i]>U[j])j=i}
+    let p=this.P[j].slice(),v=U[j];for(let h=.5/(this.g-1);h>2e-5;h/=2)for(let t=0;t<3;t++)for(let k=0;k<this.d;k++)for(const s of[-h,h]){const q=p.slice();q[k]=Math.min(1,Math.max(0,q[k]+s));const[m,w]=this.predict(q),z=u(m,w,best);if(z>v){v=z;p=q}}
+    const pn=this.predict(p);this.sn.push({mu:this.mu,va:this.va,U,next:p,nu:v,pm:pn[0],pv:pn[1],ny:this.F.f(this.un(p)),done:this.acq==='jones'&&v<1e-6,l:this.l.map((q,k)=>q*(this.F.b[k][1]-this.F.b[k][0])),A:this.A,h:{l:this.l,m:this.m,A:this.A},re:this.re,kl:this.kl()})}
+  cut(k){// go back to iteration k and forget everything after it
+    const n=this.n0+k;this.X.length=this.y.length=this.who.length=n;this.sn.length=k+1;Object.assign(this,this.sn[k].h);this.re=false;this.nug=1e-8;while(!(this.L=chol(this.X,this.ker,this.l,this.nug)))this.nug*=10;this.solve()}
+  kl(){// D_KL(true || surrogate), both normalized on the grid
+    const nz=a=>{let m=-Infinity;for(const v of a)if(v>m)m=v;const e=a.map(v=>Math.exp(v-m));let s=0;for(const v of e)s+=v;return[m+Math.log(s)]};const[zt]=nz(this.tr),[zg]=nz(this.mu);let s=0;for(let i=0;i<this.N;i++){const t=this.tr[i]-zt;if(t>-60)s+=Math.exp(t)*(t-(this.mu[i]-zg))}return Math.max(s,1e-12)}
+  add(p){// one iteration; p overrides the acquisition function's choice
+    const k=this.sn.length;this.push(p||this.sn[k-1].next,p?2:1);this.fit(this.every>0&&k%this.every===0);this.snap()}
+}
+const $=q=>document.querySelector(q),root=document.documentElement,cl=(x,a,b)=>Math.min(b,Math.max(a,x)),lin=(a,b,c,d)=>x=>c+(x-a)/(b-a)*(d-c);
+let K={};const css=()=>{const c=getComputedStyle(root);for(const k of['bg','panel','ink','dim','rule','red'])K[k]=c.getPropertyValue('--'+k).trim()};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>{a=rgb(a);b=rgb(b);return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t))})`},ramp3=(a,b,c)=>t=>t<.5?mix(a,b,t*2):mix(b,c,t*2-1);
+const FONT="'IBM Plex Sans',system-ui,sans-serif";
+function ctx(id){const c=$('#'+id),w=c.clientWidth,h=c.clientHeight,r=Math.min(devicePixelRatio||1,2.5),g=c.getContext('2d');if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);g.font='16px '+FONT;g.lineJoin='round';g.lineWidth=1;return[g,w,h]}
+const tx=(g,s,x,y,o={})=>{g.save();g.fillStyle=o.c||K.dim;g.textAlign=o.a||'left';g.textBaseline=o.b||'alphabetic';if(o.w)g.font=o.w+' 16px '+FONT;if(o.f)g.font=o.f+'px '+FONT;if(o.r){g.translate(x,y);g.rotate(o.r);x=y=0}g.fillText(s,x,y);g.restore()};
+const seg=(g,x0,y0,x1,y1,c,w=1,d)=>{g.save();g.strokeStyle=c;g.lineWidth=w;if(d)g.setLineDash(d);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.restore()};
+const dot=(g,x,y,r,c,ring)=>{g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=c;g.fill();if(ring){g.strokeStyle=ring;g.lineWidth=2;g.stroke()}};
+function ticks(a,b,n){const d=(b-a)/n,p=10**Math.floor(Math.log10(d)),s=[1,2,2.5,5,10].map(k=>k*p).find(k=>k>=d*.999),o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(Math.abs(v)<s*1e-6?0:v);return o}
+const num=(v,d)=>(v<0?'−':'')+Math.abs(v).toFixed(d);
+function axes(g,o){const{l,t,r,b,x,y,xt,yt,xf,yf,xl,yl}=o;for(const v of yt){seg(g,l,y(v),r,y(v),K.rule);tx(g,yf(v),l-8,y(v),{a:'right',b:'middle'})}seg(g,l,b,r,b,K.dim);let px=-1e3;for(const v of xt){const s=xf(v),W=g.measureText(s).width;if(x(v)-W/2<px+6)continue;tx(g,s,x(v),b+20,{a:'center'});px=x(v)+W/2};if(xl)tx(g,xl,(l+r)/2,b+42,{a:'center'});if(yl)tx(g,yl,14,(t+b)/2,{a:'center',b:'middle',r:-Math.PI/2})}
+
+const O={fn:'peaks',acq:'bape',kernel:'se',every:5,n0:4,shift:[.15,.4]},KM={1:25,2:60},N0={peaks:4,bumpy:4,rosen:10,gauss:10};
+const S={k:0,s:0,want:0,pick:null};let R=null,B=null,KLIM=25,two=false,an=null,hd=null;
+const AN={bape:'BAPE',agp:'AGP',jones:'Jones'},calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pw=(v,d=2)=>{if(v===0)return'0';const a=Math.abs(v);if(a>=.01&&a<1e4)return num(v,a<100?d:0);const e=Math.floor(Math.log10(a));return num(v/10**e,1)+'×10'+String(e).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c])};
+const pt=p=>{const x=R.un(p);return two?`(${num(x[0],2)}, ${num(x[1],2)})`:num(x[0],2)},nm=()=>two?'(x₁, x₂) =':'x =';
+const last=()=>R.sn[S.k].done&&S.k===R.sn.length-1?S.k:KLIM,
+  nxt=()=>S.k<R.sn.length-1?{p:R.X[O.n0+S.k],y:R.y[O.n0+S.k],u:R.who[O.n0+S.k]===2}:S.pick?{p:S.pick,y:R.F.f(R.un(S.pick)),u:true}:{p:R.sn[S.k].next,y:R.sn[S.k].ny,u:false};
+/* ---------- run control ---------- */
+function reset(){stop();two=FN[O.fn].d===2;KLIM=KM[FN[O.fn].d];R=new Run({...O});B=new Run({...O});S.k=S.s=S.want=0;S.pick=null;an=null;hd=null;HC.clear();$('#xg').classList.toggle('d2',two);$('#itr').max=KLIM}
+function ensure(k){while(R.sn.length<=k){const z=R.sn[R.sn.length-1];if(z.done&&!S.pick)return false;R.add(S.pick);S.pick=null}while(B.sn.length<R.sn.length)B.add(B.seq(O.n0+B.sn.length-1));return true}
+function show(k,s,anim){const o=S.k;S.k=k;S.s=s;S.want=k;an=anim&&k===o+1&&!calm()?{t:performance.now()}:null;dirty()}
+function step(){if(S.s<3){if(S.s===0&&!S.pick&&S.k>=last()){stop();return}show(S.k,S.s+1);return}if(S.k>=KLIM){stop();return}if(ensure(S.k+1))show(S.k+1,0,!(pl&&pl.f))}
+/* the slider can ask for an iteration that has not been computed yet: work toward it a frame at a time */
+let wr=0;function seek(k){S.want=k;S.s=0;if(wr)return;const f=()=>{wr=0;const t0=performance.now();while(R.sn.length<=S.want&&performance.now()-t0<30)if(!ensure(R.sn.length)){S.want=R.sn.length-1;break}const w=S.want;show(Math.min(w,R.sn.length-1),0);S.want=w;if(R.sn.length<=w)wr=requestAnimationFrame(f)};f()}
+let pl=null;function stop(){if(pl)clearTimeout(pl.t);pl=null;for(const[i,t]of[['play','play'],['fast','fast']]){$('#'+i).textContent=t;$('#'+i).setAttribute('aria-pressed',false)}}
+function play(f){const was=pl&&pl.f===f;stop();if(was)return;if(S.k>=last()&&!S.pick)show(0,0);pl={f};const b=$(f?'#fast':'#play');b.textContent='pause';b.setAttribute('aria-pressed',true);const t=()=>{step();if(pl)pl.t=setTimeout(t,f?(two?70:120):1150)};t()}
+$('#stepb').onclick=()=>{stop();step()};$('#play').onclick=()=>play(false);$('#fast').onclick=()=>play(true);$('#rst').onclick=()=>{stop();R.cut(0);S.pick=null;B.cut(0);show(0,0)};
+$('#itr').oninput=e=>{stop();seek(+e.target.value)};$('#loop').onclick=e=>{const b=e.target.closest('[data-s]');if(b){stop();show(S.k,+b.dataset.s)}};
+/* ---------- controls ---------- */
+const SG=['acq','kernel','every'];function ui(){for(const id of SG)for(const b of $('#'+id).children)b.setAttribute('aria-pressed',b.dataset.v===String(O[id]));$('#fn').value=O.fn;$('#n0').value=O.n0;$('#on0').textContent=O.n0}
+for(const id of SG)$('#'+id).onclick=e=>{const b=e.target.closest('button');if(!b)return;O[id]=id==='every'?+b.dataset.v:b.dataset.v;ui();const s=S.s;reset();if(id==='acq')S.s=Math.min(1,s);eq();dirty()};
+$('#fn').onchange=e=>{O.fn=e.target.value;O.n0=N0[O.fn];ui();reset();dirty()};$('#n0').oninput=e=>{O.n0=+e.target.value;ui();reset();dirty()};
+$('#seed').onclick=()=>{O.shift=[Math.random(),Math.random()];reset();dirty()};
+const EQ={bape:[String.raw`U_{\rm BAPE}=e^{2\mu+\sigma^2}\left(e^{\sigma^2}-1\right)`,'U = e<sup>2μ+σ²</sup>(e<sup>σ²</sup> − 1)','Bayesian active posterior estimation (Kandasamy et al. 2017): the variance of the predicted probability, not of its log. It goes where the probability is high and uncertain. Its log is what is plotted and maximized.'],
+ agp:[String.raw`U_{\rm AGP}=\mu+\tfrac12\ln\!\left(2\pi e\,\sigma^2\right)`,'U = μ + ½ ln(2πe σ²)','Adaptive Gaussian process (Wang & Li 2018): the predicted log-probability plus the entropy of that prediction. It balances the two a little more evenly than BAPE does.'],
+ jones:[String.raw`U_{\rm Jones}=(\mu-f_{\rm best}-\zeta)\,\Phi(z)+\sigma\,\phi(z),\quad z=\frac{\mu-f_{\rm best}-\zeta}{\sigma}`,'U = (μ − f<sub>best</sub> − ζ) Φ(z) + σ φ(z),&ensp;z = (μ − f<sub>best</sub> − ζ)/σ','Expected improvement (Jones et al. 1998): how much a point should beat the best value found so far. It hunts for the maximum rather than mapping the whole posterior, so it stops once nothing better is expected. ζ = 0.01.']};
+function eq(){const[t,h,c]=EQ[O.acq],e=$('#aeq');e.innerHTML='<span>'+h+'</span>';if(window.katex)try{katex.render(t,e,{displayMode:true})}catch(x){}$('#aq').textContent=c+' Here μ and σ are the mean and uncertainty the GP predicts at a point.'}
+/* ---------- readouts ---------- */
+function text(){const z=R.sn[S.k],n=O.n0+S.k,q=nxt(),L=z.l.map(v=>num(v,v<9.95?2:0)).join(two?' and ':', '),end=S.k>=last()&&!S.pick,sd=Math.sqrt(q.u?predict(q.p)[1]:z.pv),mu=q.u?predict(q.p)[0]:z.pm;
+  $('#b0').textContent=`${n} points, scale ${L}`;$('#b1').textContent=end&&z.done?'nothing left to gain':`best at ${pt(z.next)}`;$('#b2').textContent=S.s<2?'ln p = ?':`ln p = ${num(q.y,2)}`;$('#b3').textContent=`${n} → ${n+1} points`;
+  for(const b of $('#loop').children)b.setAttribute('aria-pressed',+b.dataset.s===S.s);$('#bk').textContent=O.every?`repeat, re-optimizing the kernel ${O.every===1?'every time':`every ${O.every} iterations`}`:'repeat';
+  $('#itl').textContent=`iteration ${S.want} of ${KLIM}`;$('#itr').value=S.want;$('#stepb').disabled=end&&S.s===0;
+  let t;if(S.s===0){t=S.k===0?`The GP is fitted to ${n} evenly spread runs of the model. ${two?'The shading is its best guess at ln p, and the solid outlines are the 68% and 95% regions it implies.':'The line is its best guess, and the band is how unsure it is. The band closes at every run.'}`:
+      `The GP is refitted with ${two?'the new point':'the new point, and the band closes there'}. ${z.re?`This time its hyperparameters were re-optimized too: the length scale${two?'s are':' is'} now ${L}.`:'The hyperparameters stay as they were.'}`;if(end)t+=z.done?' Jones expects no further improvement, so it stops here.':' That is the end of this run.'}
+  else if(S.s===1)t=q.u?`You picked ${nm()} ${pt(q.p)}. ${AN[O.acq]} would have chosen ${pt(z.next)}.`:`${AN[O.acq]} scores every possible point using only the GP, which is cheap. The highest score is at ${nm()} ${pt(q.p)}, so the model runs there next.`;
+  else if(S.s===2)t=`${q.u?'You picked this point. ':''}The real model runs once, at ${nm()} ${pt(q.p)}. The GP expected ${num(mu,2)} ± ${pw(sd)}, and the answer is ${num(q.y,2)}.`;
+  else t=`The new point joins the training set, which now has ${n+1}. Next the GP is refitted, and the loop starts again.`;
+  const e=$('#say');e.setAttribute('aria-live',pl?'off':'polite');if(e.textContent!==t)e.textContent=t;
+  $('#lg1').innerHTML=two?'<span class="li"><i class="da"></i>true 68% and 95% regions</span><span class="li"><i class="ln r"></i>from the GP</span><span class="li"><i class="pt"></i>initial point</span><span class="li"><i class="pt r"></i>active learning</span><span class="li"><i class="ring"></i>next</span>'
+   :'<span class="li"><i class="da"></i>true function</span><span class="li"><i class="ln r"></i>GP mean</span><span class="li"><i class="band"></i>± 2σ</span><span class="li"><i class="pt"></i>initial point</span><span class="li"><i class="pt r"></i>active learning</span><span class="li"><i class="ring"></i>next</span>';
+  $('#lg2').innerHTML='<span class="li"><i class="da"></i>true</span><span class="li"><i class="ln r"></i>from the GP</span>'}
+/* the GP's prediction at any point of the iteration on screen, by interpolating its grid */
+function predict(p){const z=R.sn[S.k],g=R.g,at=(a)=>{const u=p[0]*(g-1),i=Math.min(g-2,Math.floor(u)),f=u-i;if(!two)return a[i]*(1-f)+a[i+1]*f;const w=p[1]*(g-1),j=Math.min(g-2,Math.floor(w)),h=w-j;return(a[j*g+i]*(1-f)+a[j*g+i+1]*f)*(1-h)+(a[(j+1)*g+i]*(1-f)+a[(j+1)*g+i+1]*f)*h};return[at(z.mu),Math.max(0,at(z.va))]}
+/* ---------- the main plot ---------- */
+let G=null;const ease=t=>1-(1-t)**3;
+function cur1(){const z=R.sn[S.k];if(!an)return z;const t=ease(cl((performance.now()-an.t)/520,0,1)),o=R.sn[S.k-1];if(t>=1){an=null;return z}setTimeout(dirty,0);const mx=(a,b)=>a.map((v,i)=>v+(b[i]-v)*t);return{...z,mu:mx(o.mu,z.mu),va:mx(o.va,z.va)}}
+const urange=(z)=>{let hi=-Infinity;const a=[];for(const v of z.U)if(v>-1e9){if(v>hi)hi=v;a.push(v)}if(O.acq==='jones')return[0,Math.max(hi,1e-12)*1.12];a.sort((x,y)=>x-y);const lo=Math.max(a[Math.floor(a.length*.04)],hi-Math.max(40,.8*(hi-a[a.length>>1]))),d=Math.max(hi-lo,1);return[lo-d*.06,hi+d*.1]};
+const mark=(g,x,y,r=7)=>{g.beginPath();g.arc(x,y,r+2,0,7);g.strokeStyle=K.bg;g.lineWidth=2;g.stroke();g.beginPath();g.arc(x,y,r,0,7);g.strokeStyle=K.red;g.lineWidth=2.5;g.stroke()};
+const title=(g,s,x,y,on=true)=>tx(g,s,x,y,{c:on?K.ink:K.dim,w:500});
+function draw1(){const[g,w,h]=ctx('gp'),z=cur1(),q=nxt(),l=72,r=w-10,t1=28,b1=t1+(h-28-34-46)*.62,t2=b1+38,b2=h-46,[x0,x1]=R.F.b[0],x=lin(0,1,l,r),N=R.N;
+  let lo=Infinity,hi=-Infinity;for(const v of R.tr){if(v<lo)lo=v;if(v>hi)hi=v}const pd=(hi-lo)*.16;lo-=pd;hi+=pd;const y=lin(lo,hi,b1,t1);G={k:1,l,r};
+  const xt=ticks(x0,x1,w<480?5:10),X=v=>x((v-x0)/(x1-x0));axes(g,{l,t:t1,r,b:b1,x:X,y,xt:[],yt:ticks(lo,hi,5).filter(v=>v<=hi),yf:v=>num(v,Number.isInteger(v)?0:1)});title(g,'GP surrogate of ln p',l,17,S.s===0||S.s===3);
+  g.save();g.beginPath();g.rect(l,t1,r-l,b1-t1);g.clip();const line=(f,c,lw,d)=>{g.save();g.strokeStyle=c;g.lineWidth=lw;if(d)g.setLineDash(d);g.beginPath();for(let i=0;i<N;i++)g.lineTo(x(i/(N-1)),f(i));g.stroke();g.restore()};
+  g.beginPath();for(let i=0;i<N;i++)g.lineTo(x(i/(N-1)),y(z.mu[i]+2*Math.sqrt(z.va[i])));for(let i=N-1;i>=0;i--)g.lineTo(x(i/(N-1)),y(z.mu[i]-2*Math.sqrt(z.va[i])));g.fillStyle=K.red;g.globalAlpha=.26;g.fill();g.globalAlpha=1;
+  line(i=>y(R.tr[i]),K.ink,1.8,[7,5]);line(i=>y(z.mu[i]),K.red,2.4);g.restore();
+  // acquisition function
+  const[ul,uh]=urange(z),v=lin(ul,uh,b2,t2),act=S.s>0,ut=ticks(ul,uh,3).filter(a=>a<=uh);axes(g,{l,t:t2,r,b:b2,x:X,y:v,xt,yt:ut,xf:a=>num(a,Number.isInteger(a)?0:1),yf:a=>O.acq==='jones'?pw(a,1):num(a,Number.isInteger(a)?0:1)});title(g,O.acq==='jones'?'Jones: expected improvement':`ln ${AN[O.acq]}`.replace('ln AGP','AGP')+': where to look next',l,t2-11,act);tx(g,'x',r,h-4,{a:'right'});
+  g.save();g.beginPath();g.rect(l,t2,r-l,b2-t2);g.clip();line(i=>v(Math.max(z.U[i],ul-1e3)),act?K.red:K.dim,act?2.2:1.5);g.restore();
+  const n=O.n0+S.k,P=x(q.p[0]),has=!(z.done&&!q.u&&S.k===R.sn.length-1);
+  if(act&&has){seg(g,P,S.s===1?t1:y(cl(q.y,lo,hi)),P,b2,K.red,1.4,[4,4]);const[m]=predict(q.p);mark(g,P,v(cl(O.acq==='jones'?ACQ.jones(...predict(q.p),Math.max(...R.y.slice(0,n))):q.u?ACQ[O.acq](...predict(q.p)):z.nu,ul,uh)));if(S.s===1)mark(g,P,y(cl(m,lo,hi)))}
+  for(let i=0;i<n;i++)dot(g,x(R.X[i][0]),y(cl(R.y[i],lo,hi)),5.5,R.who[i]?K.red:K.ink,K.bg);
+  if(act&&has&&S.s>=2){const Y=y(cl(q.y,lo,hi));S.s===2?mark(g,P,Y):dot(g,P,Y,8,K.red,K.bg);if(S.s===2){const a=P>r-130;tx(g,'model says '+num(q.y,2),P+(a?-10:10),b1-10,{c:K.ink,w:500,a:a?'right':'left'})}}
+  if(hd&&S.s<2){const H=x(hd[0]);seg(g,H,t1,H,b2,K.dim);tx(g,'click to run the model at '+pt(hd),cl(H,l+120,r-120),b1-10,{a:'center',c:K.ink})}}
+/* heat maps are painted once per iteration and color mode */
+const HC=new Map();function heat(key,a,f,c0,c1){let c=HC.get(key);if(c)return c;if(HC.size>24)HC.clear();const n=R.g,A=rgb(c0),C=rgb(c1);c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),d=x.createImageData(n,n);for(let j=0;j<n;j++)for(let i=0;i<n;i++){const t=cl(f(a[(n-1-j)*n+i]),0,1),o=4*(j*n+i);for(let k=0;k<3;k++)d.data[o+k]=A[k]+(C[k]-A[k])*t;d.data[o+3]=255}x.putImageData(d,0,0);HC.set(key,c);return c}
+/* ln p levels that enclose 68% and 95% of the probability */
+function hpd(a,o){if(o.lv)return o.lv;let m=-Infinity;for(const v of a)if(v>m)m=v;const s=Float64Array.from(a).sort().reverse();let t=0;for(const v of s)t+=Math.exp(v-m);let c=0,r=[];for(const v of s){c+=Math.exp(v-m);if(r.length<1&&c>=.68*t)r.push(v);if(c>=.95*t){r.push(v);break}}return o.lv=r}
+function contour(g,a,lv,x,y,c,lw,d){const n=R.g;g.save();g.strokeStyle=c;g.lineWidth=lw;g.beginPath();for(const L of lv){const P=new Map(),ad=(p,q)=>{for(const[u,v]of[[p,q],[q,p]]){const e=P.get(u[2]);e?e.n.push(v):P.set(u[2],{p:u,n:[v]})}};
+    for(let j=0;j<n-1;j++)for(let i=0;i<n-1;i++){const k=j*n+i,v=[a[k],a[k+1],a[k+n+1],a[k+n]].map(q=>q-L),e=[],f=(p,q)=>p/(p-q);if(v[0]>0!==v[1]>0)e.push([i+f(v[0],v[1]),j,'h'+k]);if(v[1]>0!==v[2]>0)e.push([i+1,j+f(v[1],v[2]),'v'+(k+1)]);if(v[3]>0!==v[2]>0)e.push([i+f(v[3],v[2]),j+1,'h'+(k+n)]);if(v[0]>0!==v[3]>0)e.push([i,j+f(v[0],v[3]),'v'+k]);for(let q=0;q+1<e.length;q+=2)ad(e[q],e[q+1])}
+    // join the pieces into long lines, so that dashes come out even
+    const seen=new Set(),walk=s=>{let u=s;g.moveTo(x(u.p[0]/(n-1)),y(u.p[1]/(n-1)));seen.add(u.p[2]);for(;;){const w=u.n.find(q=>!seen.has(q[2]));if(!w){if(u!==s&&s.n.length>1&&u.n.some(q=>q[2]===s.p[2]))g.lineTo(x(s.p[0]/(n-1)),y(s.p[1]/(n-1)));return}u=P.get(w[2]);seen.add(w[2]);g.lineTo(x(u.p[0]/(n-1)),y(u.p[1]/(n-1)))}};for(const e of P.values())if(e.n.length===1&&!seen.has(e.p[2]))walk(e);for(const e of P.values())if(!seen.has(e.p[2]))walk(e)}
+  if(d)g.setLineDash(d);g.stroke();g.restore()}
+function draw2(){const[g,w,h]=ctx('gp'),z=R.sn[S.k],q=nxt(),st=w<620,l0=46,gp=62,sz=st?Math.min(w-l0-14,(h-2*74)/2):Math.min((w-l0-gp-14)/2,h-28-48),n=O.n0+S.k,[x0,x1]=R.F.b[0],act=S.s>0;
+  const P=[[l0,28],st?[l0,28+sz+74]:[l0+sz+gp,28]],tk=ticks(x0,x1,5);G={k:2,P,sz};let tm=-Infinity;for(const v of R.tr)if(v>tm)tm=v;const[ul,uh]=urange(z),th=root.dataset.theme;
+  P.forEach(([l,t],j)=>{const x=lin(0,1,l,l+sz),y=lin(0,1,t+sz,t),on=j?act:S.s===0||S.s===3;const im=j?heat('u'+S.k+th,z.U,v=>(v-ul)/(uh-ul),K.bg,K.red):heat('m'+S.k+th,z.mu,v=>1+(v-tm)/25,K.bg,K.dim);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';if(j&&!act)g.globalAlpha=.45;g.drawImage(im,.5,.5,R.g-1,R.g-1,l,t,sz,sz);g.globalAlpha=1;
+    g.strokeStyle=K.dim;g.lineWidth=1;g.strokeRect(l,t,sz,sz);title(g,j?(O.acq==='jones'?'Jones':O.acq==='bape'?'ln BAPE':'AGP')+(sz<250?': next':': where to look next'):'GP surrogate of ln p',l,t-11,on);
+    for(const v of tk){const u=(v-x0)/(x1-x0);tx(g,num(v,0),x(u),t+sz+20,{a:'center'});tx(g,num(v,0),l-8,y(u),{a:'right',b:'middle'})}tx(g,'x₁',l+sz,t+sz+40,{a:'right'});tx(g,'x₂',l-30,t+10,{a:'center'});
+    if(!j){contour(g,z.mu,hpd(z.mu,z),x,y,K.red,2.4);contour(g,R.tr,hpd(R.tr,R),x,y,K.ink,1.8,[7,5])}
+    for(let i=0;i<n;i++)dot(g,x(R.X[i][0]),y(R.X[i][1]),j?3:4.5,R.who[i]&&!j?K.red:K.ink,j?null:K.bg);
+    if(act&&!(z.done&&!q.u&&S.k===R.sn.length-1)){const a=x(q.p[0]),b=y(q.p[1]);if(j){g.beginPath();g.arc(a,b,9,0,7);g.strokeStyle=K.bg;g.lineWidth=5;g.stroke();g.strokeStyle=K.ink;g.lineWidth=2.5;g.stroke()}else if(S.s<3)mark(g,a,b,8);else dot(g,a,b,7,K.red,K.bg)}
+    if(hd&&S.s<2){seg(g,x(hd[0]),t,x(hd[0]),t+sz,K.ink,.8);seg(g,l,y(hd[1]),l+sz,y(hd[1]),K.ink,.8)}})}
+/* ---------- posterior and convergence ---------- */
+const dens=(a,n)=>{let m=-Infinity;for(const v of a)if(v>m)m=v;const e=Float64Array.from(a,v=>Math.exp(v-m));let s=0;for(const v of e)s+=v;return e.map(v=>v/s)};
+function poDraw(){const z=two?R.sn[S.k]:cur1(),[g,w,h]=ctx('po'),b=h-46,t=12,D=[dens(R.tr),dens(z.mu)],n=R.g,J=two?2:1,W=(w-12-(J-1)*28)/J;
+  for(let k=0;k<J;k++){const[x0,x1]=R.F.b[k],l=6+k*(W+28),r=l+W,f=D.map(a=>{if(!two)return a;const o=new Float64Array(n);for(let i=0;i<n*n;i++)o[k?Math.floor(i/n):i%n]+=a[i];return o}),hi=Math.max(...f[0])*1.3,x=lin(0,n-1,l,r),y=lin(0,hi,b,t);seg(g,l,b,r,b,K.dim);
+    for(const v of ticks(x0,x1,two?4:6))tx(g,num(v,Number.isInteger(v)?0:1),cl(l+(v-x0)/(x1-x0)*(r-l),l+8,r-8),b+20,{a:'center'});tx(g,two?(k?'x₂':'x₁'):'x',(l+r)/2,b+40,{a:'center'});
+    g.save();g.beginPath();g.rect(l,t,r-l,b-t+1);g.clip();g.beginPath();g.moveTo(l,b);for(let i=0;i<n;i++)g.lineTo(x(i),y(f[1][i]));g.lineTo(r,b);g.fillStyle=K.red;g.globalAlpha=.2;g.fill();g.globalAlpha=1;
+    [[f[1],K.red,2.4],[f[0],K.ink,1.8,[7,5]]].forEach(([a,c,lw,d])=>{g.strokeStyle=c;g.lineWidth=lw;g.setLineDash(d||[]);g.beginPath();for(let i=0;i<n;i++)g.lineTo(x(i),y(a[i]));g.stroke()});g.restore()}
+  $('#po').setAttribute('aria-label',`Posterior from the GP compared with the true one after ${O.n0+S.k} model runs. KL divergence ${pw(R.sn[S.k].kl)}.`)}
+let KG=null;function klDraw(){const[g,w,h]=ctx('kl'),l=56,r=w-12,t=12,b=h-46,y0=-8,y1=2,x=lin(O.n0,O.n0+KLIM,l,r),y=lin(y0,y1,b,t),yv=v=>y(cl(Math.log10(v),y0,y1)),sp=e=>'10'+String(e).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);KG={l,r};
+  axes(g,{l,t,r,b,x,y,xt:ticks(O.n0,O.n0+KLIM,6).filter(v=>Number.isInteger(v)),yt:[-8,-6,-4,-2,0,2],xf:v=>v.toFixed(0),yf:sp,xl:'model runs'});
+  const ln=(s,c,lw)=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();s.forEach((z,i)=>g.lineTo(x(O.n0+i),yv(z.kl)));g.stroke()};ln(B.sn,K.dim,1.8);ln(R.sn,K.red,2.2);const z=R.sn[S.k],X=x(O.n0+S.k);dot(g,X,yv(z.kl),6,K.red,K.bg);tx(g,`${O.n0+S.k} runs: ${pw(z.kl)}`,r-4,t+14,{a:'right',c:K.ink,w:500})}
+/* ---------- pointing ---------- */
+{const c=$('#gp'),at=e=>{const b=c.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(!G)return null;if(G.k===1)return x<G.l-4||x>G.r+4?null:[cl((x-G.l)/(G.r-G.l),0,1)];for(const[l,t]of G.P){const u=(x-l)/G.sz,v=1-(y-t)/G.sz;if(u>=0&&u<=1&&v>=0&&v<=1)return[u,v]}return null};
+ c.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;hd=pl?null:at(e);dirty()});c.addEventListener('pointerleave',()=>{hd=null;dirty()});
+ c.addEventListener('click',e=>{const p=at(e);if(!p||S.k>=KLIM)return;stop();if(S.k<R.sn.length-1){R.cut(S.k);B.cut(S.k)}S.pick=p;hd=null;show(S.k,2)})}
+$('#kl').addEventListener('click',e=>{const c=$('#kl'),k=Math.round(lin(KG.l,KG.r,0,KLIM)(e.clientX-c.getBoundingClientRect().left));stop();seek(cl(k,0,R.sn.length-1))});
+let raf=0;const dirty=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;upd()})};
+function upd(){if(!R||!K.bg)return;text();two?draw2():draw1();poDraw();klDraw();$('#gp').setAttribute('aria-label',`${two?'Maps':'Plots'} of the GP surrogate and the ${AN[O.acq]} acquisition function at iteration ${S.k}. ${$('#say').textContent}`)}
+
+/* ---------- colour mode, shared with birky.net (same 'jb-mode' setting); inside the research tab it follows the site's toggle ---------- */
+const mb=$('#mode'),inFrame=root.classList.contains('embed'),host=()=>{try{return inFrame?window.parent.document.documentElement:null}catch(e){return null}},cur=()=>root.dataset.theme==='light'?'light':'dark';
+function all(){HC.clear();upd()}
+function setMode(m,keep){root.dataset.theme=m;const o=m==='light'?'dark':'light';mb.querySelector('span').textContent=o;mb.setAttribute('aria-label',`Switch to ${o} mode`);if(keep)try{localStorage.setItem('jb-mode',m)}catch(e){}css();all()}
+let saved=null;try{saved=host()?host().dataset.theme:localStorage.getItem('jb-mode')}catch(e){}
+ui();reset();setMode(saved==='light'?'light':'dark',false);
+if(host())new MutationObserver(()=>setMode(host().dataset.theme==='light'?'light':'dark',false)).observe(host(),{attributes:true,attributeFilter:['data-theme']});
+mb.addEventListener('click',()=>setMode(cur()==='light'?'dark':'light',true));
+if(inFrame){addEventListener('message',e=>{if(e.source===window.parent&&e.data&&(e.data.jbMode==='light'||e.data.jbMode==='dark'))setMode(e.data.jbMode,false)});try{window.parent.postMessage({jbModeReq:1},'*')}catch(e){}}
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))return;if(e.key==='l'||e.key==='L'){const b=host()&&window.parent.document.getElementById('mode');(b||mb).click()}});
+const go=id=>{const e=$('#'+id);if(e)e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();go(a.getAttribute('href').slice(1))}});
+{const s=[...document.querySelectorAll('.sec')],n={paper:'paper',train:'train',found:'results',use:'use'},f=()=>{let c=s[0];for(const x of s)if(x.getBoundingClientRect().top<innerHeight*.4)c=x;$('#lbl').textContent=n[c.id]};$('#pm').addEventListener('scroll',f,{passive:true});addEventListener('scroll',f,{passive:true})}
+new ResizeObserver(()=>all()).observe($('#pm'));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);
+window.eqReady=eq;if(window.katex)eq();
+if(location.hash==='#train')setTimeout(()=>go('train'),150);
+</script>
+</body>
+</html>

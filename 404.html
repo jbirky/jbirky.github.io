@@ -1,7 +1,30 @@
 ---
-layout: prompt
-title: 404 - Page Not Found
+layout: null
 ---
-<h1 class="mt-5">404</h1>
-<p class="lead">The requested page could not be found.</p>
-<p><a href="{{ '/' | relative_url }}">Go home</a></p>
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Jess Birky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;500;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('jb-mode')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<style>
+/* same colours and type as index.html */
+:root{color-scheme:dark;--bg:#1d1d1d;--ink:#efede8;--dim:#929089;--red:#c4433c}
+:root[data-theme=light]{color-scheme:light;--bg:#f2f1ed;--ink:#151515;--dim:#66645f;--red:#205e93}
+body{margin:0;min-height:100vh;box-sizing:border-box;border-left:clamp(16px,5vw,72px) solid var(--red);padding:clamp(20px,5vw,44px);background:var(--bg);color:var(--ink);font:300 16px/1.55 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+h1{margin:0 0 12px;font-size:clamp(34px,6vw,52px);line-height:1.1;font-weight:700}
+p{margin:0 0 20px;color:var(--dim)}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--red)}
+a:hover{color:var(--red)}
+</style>
+</head>
+<body>
+<h1>404</h1>
+<p>This page doesn't exist, or has moved.</p>
+<a href="/">← birky.net</a>
+</body>
+</html>

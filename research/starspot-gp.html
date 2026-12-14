@@ -778,6 +778,16 @@
       margin-top: 4px
     }
 
+    .ref a {
+      color: var(--red);
+      border-bottom-color: var(--red)
+    }
+
+    .ref a:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink)
+    }
+
     .ch {
       display: flex;
       flex-wrap: wrap;
@@ -1176,8 +1186,9 @@
       <section class="panel" id="pm">
         <div id="projects">
           <div class="lede">
-            <h1>Ongoing projects</h1>
+            <h1>Starspot GP</h1>
           </div>
+          <p class="cap dim ref">Birky, Agol &amp; Barnes 2026, <a target="_top" href="https://arxiv.org/abs/2612.08333">arXiv:2612.08333</a> · <a target="_top" href="https://github.com/jbirky/starspot_gp_paper1">code</a></p>
           <p class="lt dim">These days I am most excited about modeling stellar variability.
             Stellar lightcurves encode an enormous amount of information about the starspot properties, inclination, differential rotation, and activity patterns on low-mass stars.
             However, extracting individual spot information from 1-dimensional lightcurves has long been a challenging, ill-posed problem with many degeneracies. 
